@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1439.371325802515,
+            "y": 554.95069771621309
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "baf518b1-2d75-5701-a940-5bdfb4541cdb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.28889234317785,
+            "y": 1087.9013954324259
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "a088a4a4-a4eb-5b52-b8c6-28d551f3f5ae",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 913.1866462434931,
+            "y": 1068.3469879459433
+          },
+          "nodeIndex": "DimMatchweek",
+          "nodeLineageTag": "f275bc4c-ab2c-53c1-87ab-07383da502bf",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 984.10247410498209,
+            "y": 434.479592203175
+          },
+          "nodeIndex": "DimOpponent",
+          "nodeLineageTag": "df41ddac-2dc5-55a8-a636-965dc51706af",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 593.85859558688139
+          },
+          "nodeIndex": "DimPlayer",
+          "nodeLineageTag": "9dfe1833-e46a-57ef-84a2-b11ee47b12a4",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 691.97877034741543,
+            "y": 364.720257907459
+          },
+          "nodeIndex": "DimSeason",
+          "nodeLineageTag": "ea74e341-ac73-5c03-bc8d-b5291706ab3e",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 984.1109916739199,
+            "y": 119.86036196770806
+          },
+          "nodeIndex": "DimSituation",
+          "nodeLineageTag": "d3f3f26a-b5e8-51b1-ae8b-268642b88b5b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 396.9602119653581,
+            "y": 255.27347288392457
+          },
+          "nodeIndex": "DimTeam",
+          "nodeLineageTag": "c21c5042-18f1-5a14-afee-715fe0cabf12",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1205.3713258025152,
+            "y": 738.83232087722683
+          },
+          "nodeIndex": "FactGoal",
+          "nodeLineageTag": "4a47fb83-959a-54a6-979d-7e70df547a28",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 401.79429376021437,
+            "y": 712.14475726066928
+          },
+          "nodeIndex": "FactPlayerMatch",
+          "nodeLineageTag": "7d45e1be-40be-5b4c-b6a9-6dce4f0a61e1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 697.28118829213247,
+            "y": 712.10424226878615
+          },
+          "nodeIndex": "FactTeamMatch",
+          "nodeLineageTag": "6f2975b1-b9f8-520f-8435-0fcff01a5b96",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 691.97605000857288,
+            "y": -50
+          },
+          "nodeIndex": "FactTeamSeason",
+          "nodeLineageTag": "928bd9f7-7cc9-5369-8d21-9be1f2831abf",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 42.651791828801016,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

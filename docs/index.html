@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Title Season · Why Arsenal won the 2025/26 Premier League</title>
+<meta name="description" content="Team study guide for our Power BI project: why Arsenal won the 2025/26 Premier League.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .pitch-svg { width: 100%; height: auto; }
+  .pitch-svg .l { fill: none; stroke: rgba(255,255,255,.75); stroke-width: 2; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.6s cubic-bezier(.2,.8,.2,1) forwards; }
+  .pitch-svg .l:nth-child(2) { animation-delay: .25s } .pitch-svg .l:nth-child(3) { animation-delay: .5s }
+  .pitch-svg .l:nth-child(4) { animation-delay: .75s } .pitch-svg .l:nth-child(5) { animation-delay: 1s }
+  .pitch-svg .l:nth-child(6) { animation-delay: 1.2s } .pitch-svg .l:nth-child(7) { animation-delay: 1.4s }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .ball { animation: roll 6s ease-in-out 2.4s infinite; }
+  @keyframes roll { 0%,100% { transform: translate(0,0) } 25% { transform: translate(120px,-40px) } 50% { transform: translate(220px,20px) } 75% { transform: translate(80px,60px) } }
+  .hero-card { background: var(--pitch); border-radius: 22px; padding: 20px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .hero-card::after { content: ""; position: absolute; inset: 40% 0 0 0; background: linear-gradient(transparent, rgba(14,46,29,.92)); }
+  .hero-card .score { position: absolute; left: 22px; bottom: 18px; color: #fff; z-index: 1; }
+  .hero-card .score .bignum { color: #fff; font-size: clamp(90px, 12vw, 150px); }
+  .route { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .route { grid-template-columns: 1fr 1fr; } }
+  .route a.card { padding: 20px; }
+  .route .n { font: 900 40px/1 var(--serif); color: transparent; -webkit-text-stroke: 1.5px var(--red); }
+  .reasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  @media (max-width: 900px) { .reasons { grid-template-columns: 1fr 1fr; } }
+  .reasons .card { padding: 22px; }
+  .reasons .big { font: 900 54px/1 var(--serif); color: var(--red); letter-spacing: -.03em; }
+  .clock { display: flex; gap: 18px; flex-wrap: wrap; }
+  .clock .card { padding: 18px 22px; min-width: 220px; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">Data Visualization project · Topic A · Power BI</div>
+      <h1>Why did <em>Arsenal</em> win the 2025/26 league?</h1>
+      <p class="lede">This is our team's study guide. It starts from zero (no football, no Power BI needed), walks through every
+        step of the project, and prepares each of us to explain <b>any part</b> of the report and answer the examiners' questions.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+        <a class="btn" href="learn.html">Start from zero →</a>
+        <a class="btn ghost" href="findings.html">Jump to the answers</a>
+      </div>
+    </div>
+    <div class="hero-card reveal">
+      <svg class="pitch-svg" viewBox="0 0 400 260" aria-hidden="true">
+        <rect class="l" x="10" y="10" width="380" height="240" rx="2"/>
+        <line class="l" x1="200" y1="10" x2="200" y2="250"/>
+        <circle class="l" cx="200" cy="130" r="36"/>
+        <rect class="l" x="10" y="70" width="56" height="120"/>
+        <rect class="l" x="334" y="70" width="56" height="120"/>
+        <rect class="l" x="10" y="104" width="20" height="52"/>
+        <rect class="l" x="370" y="104" width="20" height="52"/>
+        <circle class="ball" cx="120" cy="150" r="6" fill="#fff"/>
+      </svg>
+      <div class="score"><div class="bignum" data-count="85">0</div><div class="bignum-label" style="color:#d9eadf">points · champions · 7 clear</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Arsenal's 38 league results"><div class="ticker-track" id="ticker"></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">The answer in one breath</div>
+    <h2 class="narrow">Arsenal won the league with the best defence in years, set pieces and a fortress at home.</h2>
+    <p class="lede">Not by beating the big teams (they took only 11 points from 10 games against the top 6), but by almost never
+      slipping against everyone else.</p>
+    <div class="reasons mt2">
+      <div class="card red reveal"><div class="big"><span data-count="27">0</span></div><b>goals conceded</b><p class="muted mb0">Fewest in the league, 8 fewer than anyone. League average: 52.</p></div>
+      <div class="card red reveal d1"><div class="big"><span data-count="23">0</span></div><b>set-piece goals</b><p class="muted mb0">Most in the league. One goal in three came from a corner, free kick or throw-in.</p></div>
+      <div class="card red reveal d2"><div class="big"><span data-count="47">0</span></div><b>home points of 57</b><p class="muted mb0">15 wins in 19 at home, 8 more points than the season before.</p></div>
+      <div class="card red reveal d3"><div class="big"><span data-count="2.64" data-dec="2">0</span></div><b>points per game vs the rest</b><p class="muted mb0">Best in the league. Against the top 6: only 1.10.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#e9c46a">How to use this site</div>
+    <h2>Five stops, in order</h2>
+    <p class="lede">Each stop builds on the one before. If you only have one evening, read stops 1, 3 and 5.</p>
+    <div class="route mt2">
+      <a class="card reveal" href="learn.html"><div class="n">1</div><h4>Learn the basics</h4><p class="muted mb0">Football in 5 minutes, then charts, Power Query, star schema, DAX, slicers, drill-through…</p></a>
+      <a class="card reveal d1" href="build.html"><div class="n">2</div><h4>How we built it</h4><p class="muted mb0">Data sources, every cleaning step, the data model and all 86 DAX measures.</p></a>
+      <a class="card reveal d2" href="findings.html"><div class="n">3</div><h4>The 8 answers</h4><p class="muted mb0">Each question with an interactive chart, the finding, and how the Power BI page shows it.</p></a>
+      <a class="card reveal d3" href="report.html"><div class="n">4</div><h4>Report tour</h4><p class="muted mb0">Page-by-page tour of the .pbix file and how to change anything live.</p></a>
+      <a class="card reveal" href="defend.html"><div class="n">5</div><h4>Defend it</h4><p class="muted mb0">Who presents what, 54 exam questions with answers, flashcards and limits.</p></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow">The season at a glance</div>
+        <h2>38 games, one square each</h2>
+        <p class="lede">Red = win, gold = draw, black = loss. Hover a square to see the match. Notice how few black squares there are, and how they cluster in spring.</p>
+        <div class="toggle" id="stripToggle"><button class="on" data-k="res">Result</button><button data-k="venue">Home / away</button></div>
+        <p class="muted" id="stripNote">26 wins, 7 draws, 5 losses.</p>
+      </div>
+      <div class="chart reveal"><div id="strip"></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="eyebrow">Deadlines</div>
+    <h2>What we hand in, and when</h2>
+    <div class="clock mt2">
+      <div class="card ink"><div class="tag ink">Dec 9, 2026</div><h4 class="mt2">Team submission</h4><p class="muted mb0">Team form.</p></div>
+      <div class="card red"><div class="tag red">Dec 12, 2026</div><h4 class="mt2">Project submission</h4><p class="muted mb0"><code>Football_DataVizProject_PowerBI.pbix</code> + written report PDF (5–7 pages).</p></div>
+      <div class="card gold"><div class="tag gold">Discussion</div><h4 class="mt2">Every member</h4><p class="muted mb0">Must explain any part and may be asked to change something live. See <a href="defend.html">Defend it</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="assets/site.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+loadData().then(d => {
+  const chips = d.race.arsenal_results.map(r => `<span class="chip ${r.res}"><b>${r.res}</b>MW${r.mw} ${r.venue === "Home" ? "vs" : "at"} ${NAME(d, r.opp)} ${r.gf}-${r.ga}</span>`).join("");
+  document.getElementById("ticker").innerHTML = chips + chips;
+  const el = document.getElementById("strip");
+  resultStrip(el, d, "res");
+  document.querySelectorAll("#stripToggle button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#stripToggle button").forEach(x => x.classList.toggle("on", x === b));
+    resultStrip(el, d, b.dataset.k);
+    document.getElementById("stripNote").textContent = b.dataset.k === "venue"
+      ? "Red = home game, black = away game. Arsenal won 15 of 19 at home and 11 of 19 away."
+      : "26 wins, 7 draws, 5 losses.";
+  });
+});
+</script>
+</body>
+</html>

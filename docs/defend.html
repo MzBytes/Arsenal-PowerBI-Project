@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defend it · The Title Season</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin: 26px 0 10px; border-radius: 12px; overflow: hidden; }
+  .timeline div { padding: 12px; color: #fff; font: 700 13px/1.3 var(--sans); }
+  .timeline small { display: block; font-weight: 500; opacity: .8; }
+  .m1 { background: #DB0007 } .m2 { background: #1B1A17 } .m3 { background: #B08D3C } .m4 { background: #1F3A5F } .m5 { background: #6E695E }
+  .drill { counter-reset: d; }
+  .drill ol { margin: 6px 0 0; padding-left: 20px; }
+  .drill li { margin-bottom: 4px; }
+  .quiz-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+  .cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+  .cat-tabs button { border: 1px solid var(--line); background: var(--card); padding: 7px 12px; border-radius: 999px; font: 600 13px var(--sans); cursor: pointer; }
+  .cat-tabs button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .script { font-size: 15px; }
+  .script li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<section class="hero" style="padding-bottom:30px">
+  <div class="wrap narrow">
+    <div class="eyebrow">Stop 5 of 5</div>
+    <h1 style="font-size:clamp(40px,6vw,76px)">Defend it.</h1>
+    <p class="lede">"Every team member must be able to explain any part of the report. Each member will be asked questions and may be asked to change something in the discussion." Here is how we split the talk, how to do any live change, and every question we could think of, with answers.</p>
+  </div>
+</section>
+
+<div class="wrap with-toc">
+  <aside class="toc">
+    <div class="h">Prepare</div>
+    <a href="#plan">Presentation plan</a><a href="#live">Live-change drills</a><a href="#bank">Question bank</a><a href="#cards">Flashcards</a><a href="#check">Final checklist</a>
+  </aside>
+  <main>
+
+  <section id="plan" style="padding-top:10px">
+    <div class="eyebrow">Who says what</div><h2>A 12-minute talk for 5 people</h2>
+    <p class="lede">Each member owns a part but must be able to answer about all of it. Swap names in as you like.</p>
+    <div class="timeline"><div class="m1">Member 1<small>0:00–2:30</small></div><div class="m2">Member 2<small>2:30–5:00</small></div><div class="m3">Member 3<small>5:00–7:30</small></div><div class="m4">Member 4<small>7:30–10:00</small></div><div class="m5">Member 5<small>10:00–12:00</small></div></div>
+    <div class="grid-2 mt2">
+      <div class="card red"><div class="member"><div class="badge m1">1</div><div><h4>The question, the data, the title race</h4>
+        <ul class="script"><li>Our question and the short answer (Home page: 85 pts, 26-7-5, 71-27).</li><li>Three sources and why FotMob replaced Understat.</li><li>Page 1: running points line, position line, "top for good from MW 34". Click the two <b>bookmarks</b>.</li></ul></div></div></div>
+      <div class="card ink"><div class="member"><div class="badge m2">2</div><div><h4>Power Query and the star schema</h4>
+        <ul class="script"><li>Open Transform data: show the Applied Steps of <code>Results_Long</code>; explain the home/away "unpivot" and the <b>Matchweek</b> index.</li><li>Model view: 4 facts, 7 dimensions, one-to-many; why DimOpponent exists.</li><li>Page 2: attack vs defence.</li></ul></div></div></div>
+      <div class="card gold"><div class="member"><div class="badge m3">3</div><div><h4>DAX, xG and set pieces</h4>
+        <ul class="script"><li>Measures table: <code>Running Points</code> (running total) and <code>League Position</code> / <code>Goals Against Rank</code> (RANKX).</li><li>Page 3: what xG is; 71 vs 65, 27 vs 28.</li><li>Page 4: 23 set-piece goals, 32%.</li></ul></div></div></div>
+      <div class="card" style="border-top:4px solid #1F3A5F"><div class="member"><div class="badge m4">4</div><div><h4>Home &amp; away, players, interactivity</h4>
+        <ul class="script"><li>Page 5: +8 at home vs 2024/25, gauge 47/57.</li><li>Page 6: Gyökeres, Ødegaard/Trossard, Raya; <b>right-click → Drill through</b> to the Player profile.</li><li>Hover Arsenal's position line on the title race → the <b>Match tooltip</b> page.</li></ul></div></div></div>
+      <div class="card" style="border-top:4px solid #6E695E"><div class="member"><div class="badge m5">5</div><div><h4>Big games, our questions, conclusion and limits</h4>
+        <ul class="script"><li>Page 7: 1.1 ppg vs top 6, 2.64 vs the rest; decomposition tree.</li><li>Page 8: clean sheets = 62% of points, 14 one-goal wins.</li><li>The verdict and the limits (correlation ≠ cause, xG model, small samples).</li></ul></div></div></div>
+      <div class="card"><h4>Opening line (Member 1)</h4><div class="say">Arsenal won the 2025/26 league with 85 points. Our report shows they won it mainly with defence: they conceded only 27 goals and allowed the fewest chances in the league, scored the most set-piece goals, and dropped almost no points at home or against teams outside the top six.</div></div>
+    </div>
+  </section>
+
+  <section id="live">
+    <div class="eyebrow">"Can you change …?"</div><h2>Live-change drills</h2>
+    <p class="lede">Practise each one in Power BI Desktop until you can do it without looking. Panes: <b>Visualizations</b> and <b>Data</b> on the right, <b>Filters</b> next to them.</p>
+    <div class="grid-2 drill" id="drills"></div>
+  </section>
+
+  <section id="bank">
+    <div class="eyebrow">Practice</div><h2>Question bank</h2>
+    <p class="lede">Click a question to see the answer. Use "Random question" to drill each other.</p>
+    <div class="quiz-bar"><button class="btn" id="randomQ">🎲 Random question</button><input class="search" id="qSearch" placeholder="Search questions…" style="max-width:360px"></div>
+    <div class="cat-tabs" id="qTabs"></div>
+    <div id="qList"></div>
+  </section>
+
+  <section id="cards">
+    <div class="eyebrow">Memorise</div><h2>Numbers flashcards</h2>
+    <p class="lede">Click a card to flip it.</p>
+    <div class="grid-3" id="flashGrid"></div>
+  </section>
+
+  <section id="check">
+    <div class="eyebrow">Before the discussion</div><h2>Final checklist</h2>
+    <ul class="mt2" style="font-size:17px;line-height:2">
+      <li>☐ Everyone has Power BI Desktop installed and the .pbix opens on their laptop.</li>
+      <li>☐ If refresh fails: Transform data → Edit parameters → <code>DataFolder</code> = your path to <code>data\raw\</code>.</li>
+      <li>☐ Each member did every live-change drill once.</li>
+      <li>☐ Everyone can say the six numbers: 85 · 27 · 23 · 47 · 1.1 vs 2.64 · MW 34.</li>
+      <li>☐ Everyone can define: fact, dimension, star schema, measure, filter context, CALCULATE, RANKX, running total, xG, set piece, drill-through, tooltip page, bookmark.</li>
+      <li>☐ Report PDF (5–7 pages) and file name <code>Football_DataVizProject_PowerBI.pbix</code> checked.</li>
+    </ul>
+  </section>
+  </main>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+const DRILLS = [
+  ["Change a chart's type", "e.g. turn the 'set pieces by club' bar chart into a column chart.", ["Click the visual once to select it.", "In <b>Visualizations</b>, click the new chart icon (clustered column).", "Fields stay in place; check the title still fits."]],
+  ["Change a title", "Titles must state the finding.", ["Select the visual → <b>Format visual</b> (paint-brush) → <b>General</b> → <b>Title</b>.", "Edit <b>Text</b>. Keep it a finding: 'Arsenal …', not 'Goals by team'."]],
+  ["Add a slicer", "e.g. a Matchweek range slicer on the title race.", ["Click empty canvas → Visualizations → <b>Slicer</b>.", "Drag <code>DimMatchweek[Matchweek]</code> into <b>Field</b>.", "Format → Slicer settings → Style <b>Between</b> to get a range."]],
+  ["Write a new measure", "e.g. shots on target.", ["Data pane → right-click <code>_Measures</code> → <b>New measure</b>.", "Type <code>Shots on Target = SUM ( FactTeamMatch[ShotsOnTarget] )</code> and press Enter.", "Set format in Measure tools; drag it onto a card or chart."]],
+  ["Running total of something else", "e.g. running clean sheets.", ["New measure, copy the Running Points pattern:", "<code>Running Clean Sheets = VAR w = MAX(DimMatchweek[Matchweek]) RETURN CALCULATE([Clean Sheets], FILTER(ALL(DimMatchweek[Matchweek]), DimMatchweek[Matchweek] &lt;= w))</code>", "Put it on a line chart with Matchweek on the X-axis."]],
+  ["Rank something", "e.g. rank clubs by points per game.", ["<code>PPG Rank = RANKX(FILTER(ALL(DimTeam), NOT ISBLANK([Matches Played])), [Points per Game], , DESC, DENSE)</code>", "Add it to the final table on the Home page."]],
+  ["Change a filter", "e.g. show the top 6 instead of the top 4 on the title race.", ["Select the line chart → <b>Filters</b> pane → 'Filters on this visual'.", "Remove <code>IsTop4 is Top 4</code> and add <code>DimTeam[TableGroup]</code> = Top 6."]],
+  ["Change colours", "e.g. Man City line.", ["Select visual → Format → <b>Lines</b> (or Columns / Data colors).", "Pick the series and set its colour. Keep Arsenal red only for Arsenal."]],
+  ["Sort a chart", "e.g. sort players by assists.", ["Hover the visual → <b>…</b> (More options) → <b>Sort axis</b> → pick the measure and Descending."]],
+  ["Show data labels", "", ["Select visual → Format → <b>Data labels</b> → On."]],
+  ["Edit a Power Query step", "e.g. change the clean-sheet rule to 45 minutes.", ["Home → <b>Transform data</b> → query <code>FactPlayerMatch</code>.", "Click step <code>AddedCleanSheet</code> → edit 60 to 45 in the formula bar.", "<b>Close &amp; Apply</b>."]],
+  ["Add a column in Power Query", "e.g. a 'Big win' flag.", ["Transform data → query FactTeamMatch → <b>Add Column</b> → <b>Custom column</b>.", "Formula: <code>if [GoalsFor] - [GoalsAgainst] &gt;= 3 then \"Big win\" else \"Other\"</code>.", "Close &amp; Apply, then use it in a chart."]],
+  ["Create a bookmark", "", ["Set the page the way you want (filters, visible visuals).", "<b>View</b> → <b>Bookmarks</b> → <b>Add</b> → rename it.", "Insert → Buttons → Blank → Format → <b>Action</b> on → Type Bookmark → choose it. (Ctrl+click a button in Desktop.)"]],
+  ["Set up drill-through", "", ["Open the target page → Visualizations → <b>Build</b> → <b>Drill through</b> well → drag <code>DimPlayer[Player]</code>.", "Power BI adds a Back button. On any visual showing players: right-click → Drill through → that page."]],
+  ["Use a tooltip page", "", ["Tooltip page: Format page → <b>Page information</b> → Allow use as tooltip = On; canvas size Tooltip.", "On the chart: Format visual → General → <b>Tooltips</b> → Type <b>Report page</b> → Page = Match tooltip."]],
+  ["Edit a relationship", "", ["<b>Model view</b> → double-click the line between two tables.", "Check columns, cardinality (Many to one) and cross-filter direction (Single)."]],
+  ["Point the data to a new folder", "", ["Home → Transform data → <b>Edit parameters</b> → DataFolder → paste the new path ending in <code>\\</code>.", "Apply changes → Refresh."]],
+  ["Add a new page with navigation", "", ["New page (+) → name it.", "Insert → Buttons → <b>Navigator</b> → Page navigator (auto buttons), or a Blank button with Action = Page navigation."]],
+];
+document.getElementById("drills").innerHTML = DRILLS.map(([t, s, steps], i) => `<details class="qa"><summary>${i + 1}. ${t}${s ? ` <span class="muted" style="font-weight:400">— ${s}</span>` : ""}</summary><div class="a"><ol>${steps.map(x => `<li>${x}</li>`).join("")}</ol></div></details>`).join("");
+
+const Q = [
+  // project & data
+  ["Project", "What is the main question of your report and your answer?", "Why did Arsenal win the 2025/26 Premier League? Mainly defence: fewest goals conceded (27) and fewest chances allowed (xGA 28), plus the most set-piece goals (23) and 47/57 home points. They were weak against the top 6 (1.1 ppg) but dominant against the rest (2.64 ppg)."],
+  ["Project", "Which data sources did you use and why?", "football-data.co.uk for all 2025/26 and 2024/25 results and match stats; FotMob (Opta data) for xG/xGA per match, the situation of every goal and Arsenal's player stats; a lookup table we made to match club names."],
+  ["Project", "The brief says Understat for xG. Why FotMob?", "Understat was offline when we collected the data (it showed 'we will come back soon') and FBref no longer has xG. FotMob gives xG per match and per shot from Opta's model, plus goal situations, so it answers the same questions."],
+  ["Project", "How did you check the data is right?", "Arsenal's computed table matches the brief exactly (85 pts, 26-7-5, 71-27, 7 ahead of City). FotMob's goals add up to the real score in all 380 matches and total 1,045, the same as football-data. We also recomputed every headline number in Python (scripts/analysis.py)."],
+  ["Project", "How many rows does each table have?", "FactTeamMatch 1,520 (2 seasons × 380 matches × 2 teams), FactGoal 1,045, FactPlayerMatch 586, FactTeamSeason 40, DimTeam 23, DimDate 699, DimMatchweek 38, DimPlayer 25, DimSituation 9, DimSeason 2."],
+  // power query
+  ["Power Query", "Where did you create the Matchweek column and how?", "In Power Query (query Results_Long): Group by Season and Team, inside each group sort by Date and Time and add an index column starting at 1, then expand. So Matchweek = each team's game number 1-38 in date order, as the brief defines."],
+  ["Power Query", "Why did you turn one row per match into two rows?", "Questions are about a team. With one row per team per match (home row + away row, with a Venue column), a team's season is simply its 38 rows, and Goals For/Against, Points and Venue are in the same columns for every team."],
+  ["Power Query", "What cleaning steps did you do?", "Kept 16 of 130+ columns, removed blank rows, typed dates with the en-GB locale, appended two seasons, created home and away views and appended them, added Points/Result/Matchweek, mapped club names to codes with a merge, merged xG, flipped own goals to the benefiting team, replaced rating 0 with null, added a clean-sheet flag and labels (Score, Margin)."],
+  ["Power Query", "Why en-GB when you change the Date type?", "The CSV writes dates day-first (15/08/2025). With a US locale Power Query would read it as month 15 and fail or swap day and month."],
+  ["Power Query", "How did you join xG to results when the sources have different names?", "A lookup table maps both spellings to one code (ARS, MCI…). Then we merge on Season + HomeKey + AwayKey, which is unique because each club hosts each opponent once per season."],
+  ["Power Query", "What happens with own goals?", "FotMob lists an own goal under the team of the player who scored it, but the goal counts for the other team. We added BenefitTeamId: if IsOwnGoal then the other team, else the scorer's team."],
+  ["Power Query", "What is the DataFolder parameter?", "A text parameter with the folder of the CSVs. Every query reads files as DataFolder & file name, so moving the project only needs one change (Edit parameters)."],
+  ["Power Query", "What's the difference between Merge and Append?", "Append stacks tables on top of each other (more rows: 2024/25 under 2025/26). Merge joins tables side by side on a key (more columns: xG added to each match)."],
+  // model
+  ["Model", "What is a star schema? Show it in your model.", "Fact tables with events and numbers in the middle, dimension tables with descriptive attributes around them, each connected one-to-many. Ours: FactTeamMatch, FactGoal, FactPlayerMatch, FactTeamSeason with DimTeam, DimOpponent, DimDate, DimMatchweek, DimSeason, DimPlayer, DimSituation."],
+  ["Model", "What is the grain of FactTeamMatch?", "One team in one match. Each match appears twice: once for the home team, once for the away team."],
+  ["Model", "Why do you have DimOpponent as well as DimTeam?", "FactTeamMatch has two club columns. Only one relationship between two tables can be active, so a second copy of the club table plays the opponent role (a role-playing dimension). It lets us filter Arsenal's games by opponent group (top 6 vs rest)."],
+  ["Model", "What cardinality and direction are your relationships?", "All many-to-one (fact * → 1 dimension) with single cross-filter direction, so filters flow from dimensions to facts. 19 relationships."],
+  ["Model", "Why is there a _Measures table?", "It holds all measures in display folders so they are easy to find; it has no real data."],
+  ["Model", "Did you mark a date table?", "DimDate is a generated calendar (1 Aug 2024 – 30 Jun 2026) with a key Date column related to the facts' Date."],
+  // DAX
+  ["DAX", "What's the difference between a measure and a calculated column?", "A calculated column is computed per row when the data is loaded and stored. A measure is computed when a visual asks for it, for the current filter context, and isn't stored. We did row logic in Power Query and aggregations as measures."],
+  ["DAX", "Explain filter context.", "The set of filters that apply to one cell of a visual: the row/axis value, slicers, page and visual filters. SUM(FactTeamMatch[Points]) for the 'Arsenal' bar only sees Arsenal's rows."],
+  ["DAX", "Explain the Running Points measure.", "VAR CurrentWeek = MAX(DimMatchweek[Matchweek]); then CALCULATE([Points], FILTER(ALL(DimMatchweek[Matchweek]), Matchweek <= CurrentWeek)). ALL removes the 'this week only' filter and FILTER puts back every week up to the current one, so the result is the cumulative total."],
+  ["DAX", "Explain the League Position measure.", "RANKX over all clubs that played this season of a score = Running Points × 10000 + Running Goal Difference × 100 + Running Goals For, descending. That orders by points, then goal difference, then goals, like the real table, at each matchweek."],
+  ["DAX", "What does CALCULATE do?", "Evaluates an expression in a modified filter context, e.g. CALCULATE([Points], FactTeamMatch[Venue] = \"Home\") gives home points only."],
+  ["DAX", "What does ALL do?", "Removes filters from a table or column. Used in averages (ALL(DimTeam) to average over every club) and running totals."],
+  ["DAX", "How is 'League Avg Goals Against' computed?", "AVERAGEX(FILTER(ALL(DimTeam), NOT ISBLANK([Matches Played])), [Goals Against]): for every club that played this season, compute its goals against, then average."],
+  ["DAX", "How is 'Top for Good from Matchweek' computed?", "Find the last matchweek where League Position ≠ 1 (MAXX over FILTER of all matchweeks), add 1, and only return it if the team finished 1st. For Arsenal: last week not top = 33, so 34."],
+  ["DAX", "Why '+ 0' in some measures?", "So they show 0 instead of blank (e.g. Wins for a team that never won), which matters in tables."],
+  ["DAX", "What is DIVIDE and why use it?", "DIVIDE(a, b) returns blank instead of an error when b is 0. Used for per-game and share measures."],
+  ["DAX", "What is the difference between RANKX DENSE and SKIP?", "With ties, SKIP leaves gaps (1,1,3), DENSE doesn't (1,1,2). League Position uses SKIP like a real table."],
+  // visuals
+  ["Visuals", "Which visual types did you use?", "KPI cards, line charts, clustered bar and column charts, scatter plots, table and matrix, donut, treemap, gauge, decomposition tree and slicers (12 types, 6 required)."],
+  ["Visuals", "Why a line chart for the title race?", "It's change over time: points accumulating over 38 matchweeks. Lines make it easy to see who leads and when the gap opens."],
+  ["Visuals", "Why a scatter plot for goals for vs against?", "It shows the relationship between two numbers for every club at once, so Arsenal's position (good attack, best defence) stands out from the cloud."],
+  ["Visuals", "Why do your titles look like sentences?", "The brief requires titles to state the finding. A finding title tells the reader what to see; the chart is the evidence."],
+  ["Visuals", "Why is the league-position axis inverted?", "So 1st place is at the top, which matches how people read a league table."],
+  ["Visuals", "Why use red only for Arsenal?", "One colour = one meaning. Highlighting Arsenal and greying others makes the comparison instant and keeps every page consistent (same theme)."],
+  ["Visuals", "Why a gauge on Home & away?", "It shows a value against a maximum: 47 of the 57 possible home points."],
+  ["Visuals", "What does the decomposition tree show?", "Points dropped broken down step by step: by opponent group, then venue, then opponent. It shows that most dropped points came against the top 6."],
+  // interactivity
+  ["Interactivity", "Where are your slicers?", "Title race: Club. Attack & defence: Season (defaults to 2025/26). Set pieces: Goal type. Home & away: Venue. Key players: Position. Big games: Opponent group."],
+  ["Interactivity", "How does the drill-through work?", "Player profile has DimPlayer[Player] as its drill-through field. Right-click a player in any visual → Drill through → Player profile opens filtered to him, with a back button."],
+  ["Interactivity", "What is your tooltip page?", "'Match tooltip', a small page (320×232) set as a tooltip. Hovering a week on Arsenal's position line (title race page) shows the match: opponent, score, xG, xGA, points."],
+  ["Interactivity", "Which bookmarks do you have?", "On the title race: 'Arsenal vs City' (two lines) and 'Whole top 4'. Buttons switch between them."],
+  ["Interactivity", "How do users move between pages?", "Navigation buttons on every page (header bar) and a menu on the Home page; buttons use Action = Page navigation."],
+  // football findings
+  ["Findings", "When did Arsenal go top for good?", "From matchweek 34. They were top from MW 7 to 32, City overtook them at MW 33 after beating Arsenal 2-1, then Arsenal won their last five."],
+  ["Findings", "Attack or defence?", "Defence. 71 scored is 2nd (City 77); 27 conceded is 1st by 8 goals. Versus league average: +19 scored but −25 conceded."],
+  ["Findings", "Did Arsenal overperform xG?", "Slightly in attack: 71 goals from 65.0 xG (+6). In defence they conceded 27 from 28.2 xGA (+1.2), about as expected. The key is the very low xGA: they allowed few chances."],
+  ["Findings", "What share of goals came from set pieces?", "23 of 71 = 32% (17 corners, 4 free kicks, 2 throw-ins); 40 open play (56%), 4 penalties, 4 own goals. 38% if penalties are counted as set pieces. 23 is the most in the league."],
+  ["Findings", "Home or away?", "Home: 47 points (15-2-2), away 38 (11-5-3). Compared with 2024/25: home +8 (39 → 47), away +3 (35 → 38). Total 74 → 85."],
+  ["Findings", "Key players?", "Goals: Gyökeres 14. Assists: Ødegaard and Trossard 6. Clean sheets: Raya 19. Minutes: Raya 3,330, Rice 3,099, Zubimendi 3,001."],
+  ["Findings", "How did Arsenal do in big games?", "11 points from 10 games vs the top 6 (3W 2D 5L), 1.10 per game. Against the rest: 74 from 28, 2.64 per game, the best of any club."],
+  ["Findings", "What were your own questions?", "(a) Clean sheets: 17 of 26 wins came with a clean sheet, 53 points = 62% of the total. (b) 14 wins by one goal. (c) 45 points in games 1-19 and 40 in 20-38: steady."],
+  // limits
+  ["Limits", "What are the limits of your conclusions?", "Correlation not causation; xG depends on the model provider; FotMob's set-piece labels; small samples (10 big games); our own clean-sheet rule; top 6 defined from the final table, not at the time of each game."],
+  ["Limits", "Could Arsenal have just been lucky?", "xG suggests not much: their goal difference is close to their xG difference (xG 65 − xGA 28 = +37 vs actual +44). About +7 came from finishing/goalkeeping; the rest is the quality of chances created and prevented."],
+  ["Limits", "Why compare only with 2024/25?", "The brief asks for 2024/25, and it is Arsenal's previous season with mostly the same squad, so differences are easier to interpret."],
+];
+const cats = ["All", ...new Set(Q.map(q => q[0]))];
+let cat = "All";
+const qList = document.getElementById("qList"), qTabs = document.getElementById("qTabs"), qs = document.getElementById("qSearch");
+qTabs.innerHTML = cats.map(c => `<button class="${c === "All" ? "on" : ""}" data-c="${c}">${c}${c === "All" ? ` (${Q.length})` : ""}</button>`).join("");
+const renderQ = () => {
+  const t = qs.value.toLowerCase();
+  qList.innerHTML = Q.filter(q => (cat === "All" || q[0] === cat) && (!t || (q[1] + q[2]).toLowerCase().includes(t)))
+    .map(q => `<details class="qa"><summary><span class="tag" style="margin-right:8px">${q[0]}</span>${q[1]}</summary><div class="a">${q[2]}</div></details>`).join("");
+};
+qTabs.onclick = e => { if (!e.target.dataset.c) return; cat = e.target.dataset.c; qTabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === e.target)); renderQ(); };
+qs.oninput = renderQ; renderQ();
+document.getElementById("randomQ").onclick = () => {
+  cat = "All"; qs.value = ""; qTabs.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === 0)); renderQ();
+  const all = qList.querySelectorAll("details"); all.forEach(d => d.open = false);
+  const pick = all[Math.floor(Math.random() * all.length)]; pick.scrollIntoView({ behavior: "smooth", block: "center" });
+  pick.style.outline = "3px solid #DB0007"; setTimeout(() => pick.style.outline = "", 2500);
+};
+
+const FLASH = [["Arsenal's points", "85 (26 W, 7 D, 5 L), 7 more than Man City (78)."], ["Goals scored / conceded", "71 scored (2nd), 27 conceded (1st, next best 35)."],
+  ["League average goals per club", "52.25 scored = 52.25 conceded. Top-4 average: 68.3 scored, 40.3 conceded."], ["Arsenal xG and xGA", "xG 65.0 (goals 71, +6); xGA 28.2 (conceded 27, +1.2)."],
+  ["Set-piece goals", "23 (17 corners, 4 free kicks, 2 throw-ins) = 32% of 71. Most in the league."], ["Top for good from", "Matchweek 34. Top in 32 of 38 weeks; only lost 1st at MW 33."],
+  ["Home vs away", "Home 47 (15-2-2), away 38 (11-5-3). 2024/25: 39 home, 35 away."], ["Against the top 6", "11 points from 10 games (3-2-5), 1.10 per game. Vs the rest 2.64."],
+  ["Top scorer / assists", "Gyökeres 14 goals. Ødegaard & Trossard 6 assists."], ["Clean sheets", "19 team clean sheets; Raya 19, Gabriel 17, Saliba 15."],
+  ["Most minutes", "Raya 3,330, Rice 3,099, Zubimendi 3,001."], ["Model size", "4 facts, 7 dimensions, 19 relationships, 86 measures, 11 pages."]];
+document.getElementById("flashGrid").innerHTML = FLASH.map(([q, a]) => `<div class="flash"><div class="in"><div class="face front"><div class="hint">Question</div><div class="q">${q}</div><div class="muted" style="font-size:13px">click to flip</div></div><div class="face back"><div class="hint">Answer</div><p style="margin-top:auto;margin-bottom:auto;font:600 19px/1.4 Fraunces,serif">${a}</p></div></div></div>`).join("");
+document.querySelectorAll(".flash").forEach(c => c.addEventListener("click", () => c.classList.toggle("flip")));
+</script>
+</body>
+</html>

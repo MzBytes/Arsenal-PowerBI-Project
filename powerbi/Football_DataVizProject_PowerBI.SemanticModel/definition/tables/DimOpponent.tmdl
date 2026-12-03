@@ -1,0 +1,74 @@
+/// Dimension. The same clubs as DimTeam, playing the role of the opponent (a role-playing dimension).
+table DimOpponent
+	lineageTag: df41ddac-2dc5-55a8-a636-965dc51706af
+
+	column OpponentKey
+		dataType: string
+		lineageTag: d70f2e52-e59e-543c-9927-d4cd996c40f4
+		summarizeBy: none
+		sourceColumn: OpponentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Opponent
+		dataType: string
+		lineageTag: a54c2310-bf75-5224-9a04-cd08b30b7fa2
+		summarizeBy: none
+		sourceColumn: Opponent
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpponentFullName
+		dataType: string
+		lineageTag: aeb46127-4ae5-5fa6-b2ee-89b2d64fb6c2
+		summarizeBy: none
+		sourceColumn: OpponentFullName
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpponentFinalPosition
+		dataType: int64
+		lineageTag: c835a308-621f-5ddd-879c-2b86de8940d7
+		summarizeBy: none
+		sourceColumn: OpponentFinalPosition
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpponentGroup
+		dataType: string
+		lineageTag: 82bcfd1d-7b25-5728-ac49-ccca35db71a0
+		summarizeBy: none
+		sourceColumn: OpponentGroup
+		sortByColumn: OpponentGroupOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpponentGroupOrder
+		dataType: int64
+		isHidden
+		lineageTag: 6387d889-e861-5cb0-bb20-97ce2f243b4d
+		summarizeBy: none
+		sourceColumn: OpponentGroupOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpponentIsTop4
+		dataType: string
+		lineageTag: 6f10f0cd-ac2a-5d84-bdd8-e2896afbae25
+		summarizeBy: none
+		sourceColumn: OpponentIsTop4
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimOpponent = m
+		mode: import
+		source =
+				let
+				    Source = DimTeam,
+				    Renamed = Table.RenameColumns(Source, {{"TeamKey", "OpponentKey"}, {"Team", "Opponent"}, {"FullName", "OpponentFullName"}, {"FinalPosition", "OpponentFinalPosition"}, {"TableGroup", "OpponentGroup"}, {"TableGroupOrder", "OpponentGroupOrder"}, {"IsTop4", "OpponentIsTop4"}}),
+				    Kept = Table.SelectColumns(Renamed, {"OpponentKey", "Opponent", "OpponentFullName", "OpponentFinalPosition", "OpponentGroup", "OpponentGroupOrder", "OpponentIsTop4"})
+				in
+				    Kept
+
+	annotation PBI_ResultType = Table
+

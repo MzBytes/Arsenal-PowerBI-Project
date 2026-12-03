@@ -1,0 +1,70 @@
+/// Dimension. How a goal was created (FotMob situation codes) and its group: open play, set piece, penalty, own goal.
+table DimSituation
+	lineageTag: d3f3f26a-b5e8-51b1-ae8b-268642b88b5b
+
+	column SituationKey
+		dataType: string
+		lineageTag: ff087662-3583-5e36-b263-8677df0ab3c8
+		summarizeBy: none
+		sourceColumn: SituationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Situation
+		dataType: string
+		lineageTag: 04f471ac-4f1b-55c8-a4e5-ef175a98fb5b
+		summarizeBy: none
+		sourceColumn: Situation
+		sortByColumn: SituationOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SituationGroup
+		dataType: string
+		lineageTag: fc67671b-1571-57f1-b31b-cf09ae962a71
+		summarizeBy: none
+		sourceColumn: SituationGroup
+		sortByColumn: GroupOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SituationOrder
+		dataType: int64
+		isHidden
+		lineageTag: 05198607-86b9-55a3-b5e6-69f00f75ddca
+		summarizeBy: none
+		sourceColumn: SituationOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupOrder
+		dataType: int64
+		isHidden
+		lineageTag: 6f12a718-1152-55b7-9d70-818ac8ede328
+		summarizeBy: none
+		sourceColumn: GroupOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSituation = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [SituationKey = text, Situation = text, SituationGroup = text, SituationOrder = Int64.Type, GroupOrder = Int64.Type],
+				        {
+				            {"RegularPlay", "Open play", "Open play", 1, 1},
+				            {"FastBreak", "Counter-attack", "Open play", 2, 1},
+				            {"IndividualPlay", "Solo run", "Open play", 3, 1},
+				            {"FromCorner", "Corner", "Set piece", 4, 2},
+				            {"SetPiece", "Indirect free kick", "Set piece", 5, 2},
+				            {"FreeKick", "Direct free kick", "Set piece", 6, 2},
+				            {"ThrowInSetPiece", "Long throw-in", "Set piece", 7, 2},
+				            {"Penalty", "Penalty", "Penalty", 8, 3},
+				            {"OwnGoal", "Own goal by opponent", "Own goal", 9, 4}
+				        })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,202 @@
+/// Fact table. One row per Arsenal player per 2025/26 league match he played (FotMob player stats).
+table FactPlayerMatch
+	lineageTag: 7d45e1be-40be-5b4c-b6a9-6dce4f0a61e1
+
+	column PlayerMatchKey
+		dataType: string
+		isHidden
+		lineageTag: fa119506-937a-5f89-b0f1-2a2af6ba4335
+		summarizeBy: none
+		sourceColumn: PlayerMatchKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MatchID
+		dataType: int64
+		isHidden
+		lineageTag: 45e2402b-8710-50fc-a610-95e53323e7ec
+		summarizeBy: none
+		sourceColumn: MatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlayerID
+		dataType: int64
+		isHidden
+		lineageTag: 1ef4ebe6-2aae-5eb3-9f7c-65d4110982a5
+		summarizeBy: none
+		sourceColumn: PlayerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TeamKey
+		dataType: string
+		isHidden
+		lineageTag: 2885ac78-8404-55ed-bb1e-bd431bf78354
+		summarizeBy: none
+		sourceColumn: TeamKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		dataType: string
+		lineageTag: b5832548-e19e-527a-8619-420c6a71d3e5
+		summarizeBy: none
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 2c71ac92-4aa0-5bb9-9dc6-bb10a1d3773a
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Matchweek
+		dataType: int64
+		lineageTag: 7f1847c9-b0bd-598d-9b7d-a0bdb369ce9e
+		summarizeBy: none
+		sourceColumn: Matchweek
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpponentKey
+		dataType: string
+		isHidden
+		lineageTag: a435942c-205e-5ab2-b90c-9b17e11df485
+		summarizeBy: none
+		sourceColumn: OpponentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Venue
+		dataType: string
+		lineageTag: b16c870c-09f0-5bb7-9ed1-bc09862f7c4e
+		summarizeBy: none
+		sourceColumn: Venue
+
+		annotation SummarizationSetBy = Automatic
+
+	column FixtureLabel
+		dataType: string
+		lineageTag: a4521689-b075-5e9a-9506-cd01045e6f07
+		summarizeBy: none
+		sourceColumn: FixtureLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Started
+		dataType: int64
+		lineageTag: 28ff3b7e-c4c5-5929-8cac-76e6ecc80937
+		summarizeBy: sum
+		sourceColumn: Started
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minutes
+		dataType: int64
+		lineageTag: 95ef852e-ae20-5cb6-b6bf-205c62e165dc
+		summarizeBy: sum
+		sourceColumn: Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Goals
+		dataType: int64
+		lineageTag: 1d970a42-352b-5450-b353-987be2b4dda0
+		summarizeBy: sum
+		sourceColumn: Goals
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assists
+		dataType: int64
+		lineageTag: b2976fac-f894-597b-8107-bc3f0a2d1a8f
+		summarizeBy: sum
+		sourceColumn: Assists
+
+		annotation SummarizationSetBy = Automatic
+
+	column xG
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1d35ae72-b6d4-51d6-99ba-22dec82de00c
+		summarizeBy: sum
+		sourceColumn: xG
+
+		annotation SummarizationSetBy = Automatic
+
+	column xA
+		dataType: double
+		formatString: 0.00
+		lineageTag: b0fc385f-19be-520d-a8b4-6df59f0c21ba
+		summarizeBy: sum
+		sourceColumn: xA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rating
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5751ae8b-a8fc-5b9e-bde4-da14f6ba0273
+		summarizeBy: average
+		sourceColumn: Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shots
+		dataType: int64
+		lineageTag: cb3d4a28-fc5d-5f68-87ac-05741f61222d
+		summarizeBy: sum
+		sourceColumn: Shots
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChancesCreated
+		dataType: int64
+		lineageTag: 3945a928-8492-5872-a8c7-3204585a18a8
+		summarizeBy: sum
+		sourceColumn: ChancesCreated
+
+		annotation SummarizationSetBy = Automatic
+
+	column TeamConceded
+		dataType: int64
+		lineageTag: 5ca7872f-22c7-5961-9c5d-95f8084cc372
+		summarizeBy: sum
+		sourceColumn: TeamConceded
+
+		annotation SummarizationSetBy = Automatic
+
+	column CleanSheet
+		dataType: int64
+		lineageTag: 160601f4-79c4-555b-9ae2-6f22ce2e590b
+		summarizeBy: sum
+		sourceColumn: CleanSheet
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactPlayerMatch = m
+		mode: import
+		source =
+				let
+				    Source = fnReadCsv("fotmob_arsenal_player_match.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"MatchID", Int64.Type}, {"PlayerID", Int64.Type}, {"Player", type text}, {"Position", type text}, {"Started", Int64.Type}, {"IsGoalkeeper", Int64.Type}, {"Minutes", Int64.Type}, {"Goals", Int64.Type}, {"Assists", Int64.Type}, {"Shots", Int64.Type}, {"ChancesCreated", Int64.Type}}),
+				    TypedDecimals = Table.TransformColumnTypes(Typed, {{"xG", type number}, {"xA", type number}, {"Rating", type number}}, "en-US"),
+				    // FotMob gives a rating of 0 to players who came on too late to be rated: that is "no rating", not a score of zero.
+				    RatingZeroToNull = Table.ReplaceValue(TypedDecimals, 0, null, Replacer.ReplaceValue, {"Rating"}),
+				    ArsenalGames = Table.SelectColumns(Table.SelectRows(FactTeamMatch, each [TeamKey] = "ARS" and [Season] = "2025/26"), {"MatchID", "TeamKey", "Season", "Date", "Matchweek", "OpponentKey", "Venue", "FixtureLabel", "GoalsAgainst"}),
+				    MergedGame = Table.ExpandTableColumn(Table.NestedJoin(RatingZeroToNull, {"MatchID"}, ArsenalGames, {"MatchID"}, "G", JoinKind.Inner), "G", {"TeamKey", "Season", "Date", "Matchweek", "OpponentKey", "Venue", "FixtureLabel", "GoalsAgainst"}),
+				    Renamed = Table.RenameColumns(MergedGame, {{"GoalsAgainst", "TeamConceded"}}),
+				    // Clean sheet credit (Fantasy Premier League rule): goalkeeper or defender, played 60+ minutes, team conceded 0.
+				    AddedCleanSheet = Table.AddColumn(Renamed, "CleanSheet", each if [TeamConceded] = 0 and [Minutes] >= 60 and List.Contains({"GK", "DEF"}, [Position]) then 1 else 0, Int64.Type),
+				    AddedKey = Table.AddColumn(AddedCleanSheet, "PlayerMatchKey", each Text.From([MatchID]) & "-" & Text.From([PlayerID]), type text),
+				    Removed = Table.RemoveColumns(AddedKey, {"Player", "Position", "IsGoalkeeper"})
+				in
+				    Removed
+
+	annotation PBI_ResultType = Table
+

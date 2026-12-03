@@ -1,0 +1,41 @@
+/// Dimension. Matchweek 1 to 38 = a team's game number in date order.
+table DimMatchweek
+	lineageTag: f275bc4c-ab2c-53c1-87ab-07383da502bf
+
+	column Matchweek
+		dataType: int64
+		lineageTag: 0a9e0a27-5677-5820-9055-ec7a39bdd5ae
+		summarizeBy: none
+		sourceColumn: Matchweek
+
+		annotation SummarizationSetBy = Automatic
+
+	column MatchweekLabel
+		dataType: string
+		lineageTag: fca37107-fd7d-554e-aa88-581a3dc48a70
+		summarizeBy: none
+		sourceColumn: MatchweekLabel
+		sortByColumn: Matchweek
+
+		annotation SummarizationSetBy = Automatic
+
+	column SeasonHalf
+		dataType: string
+		lineageTag: 85faa4fe-2feb-5771-b2cc-0bdfa8e67fcf
+		summarizeBy: none
+		sourceColumn: SeasonHalf
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMatchweek = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromList({1..38}, Splitter.SplitByNothing(), type table [Matchweek = Int64.Type]),
+				    AddedLabel = Table.AddColumn(Source, "MatchweekLabel", each "MW " & Text.PadStart(Text.From([Matchweek]), 2, "0"), type text),
+				    AddedHalf = Table.AddColumn(AddedLabel, "SeasonHalf", each if [Matchweek] <= 19 then "First half (MW 1-19)" else "Second half (MW 20-38)", type text)
+				in
+				    AddedHalf
+
+	annotation PBI_ResultType = Table
+

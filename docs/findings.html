@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 8 answers · The Title Season</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .q-head { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: end; margin-bottom: 26px; }
+  .q-head .n { font: 900 clamp(80px, 11vw, 150px)/.78 var(--serif); color: var(--red); letter-spacing: -.05em; }
+  .q-head .q { font: 600 clamp(22px, 2.6vw, 32px)/1.2 var(--serif); }
+  .pbi { background: var(--paper-2); border-radius: var(--radius); padding: 18px 20px; font-size: 15px; }
+  .pbi::before { content: "IN POWER BI"; display: block; font: 800 11px/1 var(--sans); letter-spacing: .16em; color: var(--ink); margin-bottom: 10px; }
+  .pbi ul { margin: 0; padding-left: 18px; }
+  .two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 26px; align-items: start; }
+  @media (max-width: 960px) { .two { grid-template-columns: 1fr; } }
+  .verdict { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
+  .meter { height: 12px; background: var(--paper-2); border-radius: 999px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--red); width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .players-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .players-grid { grid-template-columns: 1fr 1fr; } }
+  .shirt { width: 54px; height: 54px; }
+</style>
+</head>
+<body>
+
+<section class="hero" style="padding-bottom:30px">
+  <div class="wrap narrow">
+    <div class="eyebrow">Stop 3 of 5</div>
+    <h1 style="font-size:clamp(40px,6vw,76px)">The 8 answers.</h1>
+    <p class="lede">Each question from the brief: the answer in one sentence, an interactive chart (hover everything), the numbers to remember, and exactly how the Power BI page shows it.</p>
+  </div>
+</section>
+
+<div class="wrap with-toc">
+  <aside class="toc">
+    <div class="h">Questions</div>
+    <a href="#q1">1 · Title race</a><a href="#q2">2 · Attack vs defence</a><a href="#q3">3 · xG</a><a href="#q4">4 · Set pieces</a>
+    <a href="#q5">5 · Home &amp; away</a><a href="#q6">6 · Key players</a><a href="#q7">7 · Big games</a><a href="#q8">8 · Our questions</a>
+    <div class="h">Wrap-up</div><a href="#verdict">The verdict</a>
+  </aside>
+  <main>
+
+  <section id="q1" style="padding-top:10px">
+    <div class="q-head"><div class="n">1</div><div><div class="eyebrow">Title race</div><div class="q">How did Arsenal's points grow week by week compared with their rivals? When did they go top for good?</div></div></div>
+    <div class="answer">Arsenal went top at game 7 and stayed there for 32 of 38 matchweeks. They were overtaken once, at MW 33 after losing 2-1 at Manchester City, then won their last five games and were <b>top for good from MW 34</b>, finishing 7 points clear.</div>
+    <div class="toggle" id="raceToggle"><button class="on" data-t="ARS,MCI">Bookmark: Arsenal vs City</button><button data-t="ARS,MCI,MUN,AVL">Bookmark: whole top 4</button></div>
+    <div class="chart"><h4>Arsenal pulled clear in the autumn and held on in the spring</h4><div class="sub">Running total of points after each game (hover for the match)</div><div id="race"></div></div>
+    <div class="chart mt2"><h4>Arsenal were 1st in every week but one from MW 7</h4><div class="sub">League position after each game (1 = top)</div><div id="pos"></div></div>
+    <div class="grid-3 mt2">
+      <div class="card kpi"><div class="v" style="color:var(--red)">32</div><div class="l">matchweeks top</div></div>
+      <div class="card kpi"><div class="v">MW 34</div><div class="l">top for good</div></div>
+      <div class="card kpi"><div class="v">+7</div><div class="l">final gap to City</div></div>
+    </div>
+    <div class="pbi mt2"><ul>
+      <li><b>Line chart</b>: axis <code>DimMatchweek[Matchweek]</code>, value <code>[Running Points]</code>, legend <code>DimTeam[Team]</code>, visual filter <code>IsTop4 = "Top 4"</code>.</li>
+      <li><b>Line chart</b> of <code>[League Position]</code> (RANKX) for Arsenal with the y-axis inverted so 1st is at the top.</li>
+      <li>Cards: <code>[Weeks Top of the Table]</code>, <code>[Top for Good from Matchweek]</code>. Slicer: Club. <b>Bookmarks</b> "Arsenal vs City" / "Whole top 4" switch the legend (the buttons above copy that).</li>
+      <li>Hovering Arsenal's position line (or the race line) shows the <b>Match tooltip page</b>.</li></ul></div>
+  </section>
+
+  <section id="q2">
+    <div class="q-head"><div class="n">2</div><div><div class="eyebrow">Attack and defence</div><div class="q">Did Arsenal win because they scored more or because they conceded less?</div></div></div>
+    <div class="answer"><b>Because they conceded less.</b> Arsenal's attack was 2nd (71, City scored 77), but their defence was 1st by a distance: 27 conceded vs 35 for the next best, 40.3 for the top-4 average and 52.3 for the league average.</div>
+    <div class="two">
+      <div class="chart"><h4>Arsenal sit alone in the low-conceding corner</h4><div class="sub">Each dot is a club (lower = concedes less, right = scores more)</div><div id="gfga"></div></div>
+      <div>
+        <div class="chart"><h4>Goals per season: Arsenal vs benchmarks</h4><div id="bench"></div></div>
+        <div class="note mt2">Against the league average Arsenal scored <b>+19</b> but conceded <b>−25</b>. The defensive gap is bigger, and it's the one no rival came close to.</div>
+      </div>
+    </div>
+    <div class="chart mt2"><h4>Arsenal conceded 27: 8 fewer than any other club</h4><div class="sub">Goals conceded, every club</div><div id="ga"></div></div>
+    <div class="pbi mt2"><ul><li><b>Bar chart</b> Goals Against by club sorted ascending, Arsenal red. <b>Scatter</b> Goals For (x) vs Goals Against (y).</li>
+      <li><b>Column charts</b> with <code>[League Avg Goals For]</code>, <code>[Top 4 Avg Goals For]</code> (AVERAGEX over clubs) next to Arsenal.</li>
+      <li>Cards with <code>[Goals Against Rank]</code> and <code>[Goals For Rank]</code> (RANKX). Slicer: Season.</li></ul></div>
+  </section>
+
+  <section id="q3">
+    <div class="q-head"><div class="n">3</div><div><div class="eyebrow">Expected goals</div><div class="q">Did Arsenal score more or concede fewer goals than expected (xG and xGA)?</div></div></div>
+    <div class="answer">A little of both: <b>71 goals from 65.0 xG (+6)</b> and <b>27 conceded from 28.2 xGA (+1.2)</b>. But the key fact is the xGA itself: opponents created only 28 xG against Arsenal, by far the lowest (next: City 44.9). The defence wasn't lucky; it stopped chances being created.</div>
+    <div class="two">
+      <div class="chart"><h4>Arsenal allowed the least chance quality in the league</h4><div class="sub">xG created (x) vs xG allowed (y), every club</div><div id="xgxga"></div></div>
+      <div>
+        <div class="chart"><h4>Goals ran slightly ahead of xG</h4><div id="cumg"></div></div>
+        <div class="chart mt2"><h4>Goals conceded tracked xGA almost exactly</h4><div id="cumga"></div></div>
+      </div>
+    </div>
+    <div class="pbi mt2"><ul><li><b>Scatter</b> <code>[xG]</code> vs <code>[xGA]</code> by club. Two <b>line charts</b> of running totals (<code>[Running Goals For]</code> vs <code>[Running xG]</code>, <code>[Running Goals Against]</code> vs <code>[Running xGA]</code>).</li>
+      <li><b>Bar chart</b> <code>[Goals minus xG]</code> by club. Cards: xG, Goals minus xG, xGA, Goals Prevented.</li>
+      <li>Note: sum of FotMob match xG = 65.0; FotMob's season page shows 65.2 (rounding of per-match values).</li></ul></div>
+  </section>
+
+  <section id="q4">
+    <div class="q-head"><div class="n">4</div><div><div class="eyebrow">Set pieces</div><div class="q">What share of Arsenal's goals came from set pieces and what share from open play?</div></div></div>
+    <div class="answer"><b>23 of 71 goals (32%) came from set pieces</b>, 17 of them from corners: the most set-piece goals in the league. 40 (56%) came from open play, 4 from penalties, 4 were opponents' own goals. Counting penalties as set pieces: 27 (38%).</div>
+    <div class="two">
+      <div class="chart"><h4>About 1 in 3 Arsenal goals came from a set piece</h4><div class="sub">Arsenal goals by how they were created (hover)</div><div id="donut" style="max-width:380px;margin:auto"></div><div id="donutLegend"></div></div>
+      <div class="chart"><h4>No club scored more set-piece goals</h4><div class="sub">Set-piece goals (corners, free kicks, throw-ins), every club</div><div id="sp"></div></div>
+    </div>
+    <div class="pbi mt2"><ul><li><b>Donut</b> of <code>[Goals Scored (events)]</code> by <code>DimSituation[SituationGroup]</code>; <b>treemap</b> by <code>DimSituation[Situation]</code> (shows "Corner 17").</li>
+      <li><b>Bar chart</b> <code>[Set-Piece Goals]</code> by club. Slicer: Goal type. Cards <code>[Set-Piece Share]</code>, <code>[Set-Piece Goals Conceded]</code> (Arsenal conceded only 7, also among the fewest).</li>
+      <li>Data: FactGoal (every goal with its situation) and DimSituation (our grouping).</li></ul></div>
+  </section>
+
+  <section id="q5">
+    <div class="q-head"><div class="n">5</div><div><div class="eyebrow">Home and away</div><div class="q">Where did Arsenal win their points? How does this compare with 2024/25?</div></div></div>
+    <div class="answer">Mostly at home: <b>47 of 85 points</b> (15 W, 2 D, 2 L, only 11 conceded). Compared with 2024/25 the total rose by 11 (74 → 85): <b>+8 at home</b> (39 → 47) and +3 away (35 → 38). The big change: home draws fell from 6 to 2.</div>
+    <div class="two">
+      <div class="chart"><h4>The 11-point jump came mostly from home games</h4><div id="ha"></div></div>
+      <div class="scroll-x"><table class="tbl" id="haT"></table>
+        <p class="mt2"><b>Home points taken:</b> 47 of 57</p><div class="meter"><i id="gauge"></i></div><p class="figure-cap">This is the Power BI gauge: value 47, maximum 57 (19 home games × 3).</p></div>
+    </div>
+    <div class="pbi mt2"><ul><li><b>Clustered column</b>: Points by Venue, legend Season. <b>Gauge</b>: <code>[Home Points]</code> with max <code>[Max Home Points]</code> = 57.</li>
+      <li><b>Matrix</b>: Season (rows) × Venue (columns) with W, D, L, Pts. A column chart of points in each of the 38 games coloured by venue.</li>
+      <li>This page has <b>no</b> page-level season filter (it compares both seasons). Slicer: Venue.</li></ul></div>
+  </section>
+
+  <section id="q6">
+    <div class="q-head"><div class="n">6</div><div><div class="eyebrow">Key players</div><div class="q">Which players gave the most goals, assists, clean sheets and minutes?</div></div></div>
+    <div class="answer"><b>Goals:</b> Viktor Gyökeres 14 (next: Saka and Eze, 7). <b>Assists:</b> Ødegaard and Trossard 6, Rice, Timber and Saka 5. <b>Clean sheets:</b> David Raya 19 (Gabriel 17, Saliba 15). <b>Minutes:</b> Raya 3,330 (37 of 38 games), Rice 3,099, Zubimendi 3,001.</div>
+    <div class="players-grid" id="stars"></div>
+    <div class="grid-2 mt2">
+      <div class="chart"><h4>Gyökeres scored twice as many as anyone else</h4><div id="pg"></div></div>
+      <div class="chart"><h4>Assists were shared around</h4><div id="pa"></div></div>
+    </div>
+    <div class="pbi mt2"><ul><li>Three <b>bar charts</b> (goals, assists, clean sheets), a <b>treemap</b> of minutes by position and a <b>table</b> of every player. Slicer: Position.</li>
+      <li><b>Drill-through</b>: right-click a player → Drill through → <i>Player profile</i> (cards, running goals line, his match-by-match table).</li>
+      <li>Clean sheet rule (ours, stated in the report): goalkeeper or defender, 60+ minutes, team conceded 0.</li></ul></div>
+  </section>
+
+  <section id="q7">
+    <div class="q-head"><div class="n">7</div><div><div class="eyebrow">Big games</div><div class="q">How did Arsenal do against the top 6 compared with the other teams?</div></div></div>
+    <div class="answer">Surprisingly ordinary: <b>11 points from 10 games against the top 6</b> (3 wins, 2 draws, 5 losses), <b>1.10 points per game</b>. Against the other 14 clubs: <b>74 points from 28 games, 2.64 per game</b>, the best record of any club. Arsenal won the league by beating everyone else, almost without fail.</div>
+    <div class="two">
+      <div class="chart"><h4>Against the rest: best in the league by far</h4><div class="sub">Points per game against the 14 clubs outside the top 6</div><div id="ppg"></div></div>
+      <div class="scroll-x"><table class="tbl" id="bigT"></table></div>
+    </div>
+    <div class="pbi mt2"><ul><li><b>Column chart</b> <code>[Points per Game]</code> by <code>DimOpponent[OpponentGroup]</code> (possible only because of the role-playing DimOpponent table).</li>
+      <li><b>Matrix</b> opponent × venue showing the score. <b>Decomposition tree</b> of <code>[Points Dropped]</code> → opponent group → venue → opponent.</li>
+      <li>Column chart <code>[PPG vs Rest]</code> for the six best clubs. Slicer: Opponent group.</li></ul></div>
+  </section>
+
+  <section id="q8">
+    <div class="q-head"><div class="n">8</div><div><div class="eyebrow">Our questions</div><div class="q">(a) How much did clean sheets matter? (b) How close were the wins? (c) When were the points won?</div></div></div>
+    <div class="answer"><b>(a)</b> 19 clean sheets; 17 of the 26 wins came without conceding, worth 53 points (62% of the total). <b>(b)</b> 14 wins by a single goal: Arsenal won tight games. <b>(c)</b> Steady: 45 points in the first 19 games, 40 in the last 19.</div>
+    <div class="grid-2">
+      <div class="chart"><h4>Arsenal won 14 games by a single goal</h4><div id="margin"></div></div>
+      <div class="chart"><h4>62% of Arsenal's points came from clean-sheet games</h4><div id="csDonut" style="max-width:340px;margin:auto"></div></div>
+    </div>
+    <div class="pbi mt2"><ul><li>Column chart of games by <code>FactTeamMatch[Margin]</code> (a column we built in Power Query), cards <code>[Points from Clean Sheets]</code> and <code>[Share of Points from Clean Sheets]</code>, column chart of points per game by month (<code>DimDate[MonthYear]</code>), and a table of all 38 games.</li></ul></div>
+  </section>
+
+  <section id="verdict" class="dark" style="border-radius:22px;margin:40px 0;padding:56px 40px">
+    <div class="eyebrow" style="color:#e9c46a">The verdict</div>
+    <h2>Arsenal won the 2025/26 league because they were almost impossible to score against, and they turned that solidity into wins against the clubs below them.</h2>
+    <p class="lede">Three things made it happen: the fewest chances conceded (xGA 28), the most set-piece goals (23) and a near-perfect home record (47 of 57 points). Against the very best they were ordinary (1.1 points per game); against everyone else nobody came close (2.64).</p>
+    <h3 class="mt2" style="color:#fff">Limits of the data (say these before they ask)</h3>
+    <ul style="color:#d9d1c1">
+      <li>Correlation is not cause: a good defence explains the points statistically; it doesn't prove why the defence was good (coaching, injuries, fixtures).</li>
+      <li>xG depends on the provider's model (we used FotMob/Opta, not Understat). Different models give slightly different numbers.</li>
+      <li>"Set piece" follows FotMob's labels; a goal a few passes after a corner may be labelled differently by another source.</li>
+      <li>One season is a small sample: 10 big games is too few to say Arsenal "can't win big games".</li>
+      <li>Player clean sheets use our own rule (GK/DEF, 60+ minutes).</li>
+      <li>Top 4/top 6 are defined from the final table, so they ignore how strong those teams were at the time of each game.</li>
+    </ul>
+  </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="assets/site.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+loadData().then(d => {
+  const nm = c => NAME(d, c);
+  // Q1
+  const raceEl = document.getElementById("race");
+  raceChart(raceEl, d, ["ARS", "MCI"]);
+  legend(raceEl, [["#DB0007", "Arsenal"], ["#6CABDD", "Man City"], ["#1B1A17", "Man United"], ["#B08D3C", "Aston Villa"]]);
+  document.querySelectorAll("#raceToggle button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#raceToggle button").forEach(x => x.classList.toggle("on", x === b));
+    raceChart(raceEl, d, b.dataset.t.split(","));
+    legend(raceEl, [["#DB0007", "Arsenal"], ["#6CABDD", "Man City"], ["#1B1A17", "Man United"], ["#B08D3C", "Aston Villa"]]);
+  });
+  positionChart(document.getElementById("pos"), d);
+
+  // Q2
+  const teams = d.attack_defence.teams.map(t => ({ ...t, _name: nm(t.team) }));
+  scatter(document.getElementById("gfga"), teams, { x: t => t.gf, y: t => t.ga, xLabel: "Goals scored", yLabel: "Goals conceded", invertY: false, fmt: d3.format("d") });
+  const ad = d.attack_defence, ars = teams.find(t => t.team === "ARS");
+  groupedColumns(document.getElementById("bench"), [
+    { k: "Goals scored", Arsenal: ars.gf, "League avg": ad.league_avg_gf, "Top-4 avg": ad.top4_avg_gf },
+    { k: "Goals conceded", Arsenal: ars.ga, "League avg": ad.league_avg_ga, "Top-4 avg": ad.top4_avg_ga }],
+    [{ n: "Arsenal", c: C.red }, { n: "Top-4 avg", c: C.ink }, { n: "League avg", c: C.grey }], { fmt: d3.format(".0f") });
+  hbar(document.getElementById("ga"), teams, { value: t => t.ga, label: t => t._name, ascending: true });
+
+  // Q3
+  const xg = d.xg.teams.map(t => ({ ...t, _name: nm(t.team) }));
+  scatter(document.getElementById("xgxga"), xg, { x: t => t.xg, y: t => t.xga, xLabel: "xG created", yLabel: "xG allowed (xGA)" });
+  const cum = d.xg.arsenal_cumulative;
+  cumLines(document.getElementById("cumg"), cum, [{ n: "Goals", v: r => r.goals, c: C.red }, { n: "xG", v: r => r.xg, c: C.ink, w: 2, dash: "5 4" }]);
+  cumLines(document.getElementById("cumga"), cum, [{ n: "Conceded", v: r => r.ga, c: C.red }, { n: "xGA", v: r => r.xga, c: C.ink, w: 2, dash: "5 4" }]);
+
+  // Q4
+  const det = d.set_pieces.arsenal_detail;
+  const parts = [
+    { k: "Open play", v: (det["Open play"] || 0) + (det["Counter-attack"] || 0) + (det["Individual play"] || 0), c: C.ink },
+    { k: "Corner", v: det["Corner"] || 0, c: C.red }, { k: "Free kick", v: (det["Free kick (indirect)"] || 0) + (det["Direct free kick"] || 0), c: "#E5524B" },
+    { k: "Throw-in", v: det["Throw-in"] || 0, c: "#F29C94" }, { k: "Penalty", v: det["Penalty"] || 0, c: C.gold }, { k: "Own goal", v: det["Own goal by opponent"] || 0, c: C.grey }];
+  donut(document.getElementById("donut"), parts, { center: "32%", sub: "from set pieces" });
+  legend(document.getElementById("donutLegend"), parts.map(p => [p.c, `${p.k} ${p.v}`]));
+  const sp = Object.entries(d.set_pieces.by_team).map(([t, v]) => ({ team: t, _name: nm(t), v: v["Set piece"] || 0 }));
+  hbar(document.getElementById("sp"), sp, { value: r => r.v, label: r => r._name });
+
+  // Q5
+  const ha = d.home_away;
+  groupedColumns(document.getElementById("ha"), [
+    { k: "Home", "2024/25": ha["2024/25"].Home.pts, "2025/26": ha["2025/26"].Home.pts },
+    { k: "Away", "2024/25": ha["2024/25"].Away.pts, "2025/26": ha["2025/26"].Away.pts }],
+    [{ n: "2024/25", c: C.grey }, { n: "2025/26", c: C.red }]);
+  document.getElementById("haT").innerHTML = `<tr><th>Season</th><th>Venue</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>Pts</th></tr>` +
+    ["2024/25", "2025/26"].flatMap(s => ["Home", "Away"].map(v => { const r = ha[s][v];
+      return `<tr class="${s === "2025/26" && v === "Home" ? "hl" : ""}"><td>${s}</td><td>${v}</td><td class="n">${r.w}</td><td class="n">${r.d}</td><td class="n">${r.l}</td><td class="n">${r.gf}</td><td class="n">${r.ga}</td><td class="n">${r.pts}</td></tr>`; })).join("");
+  onVisible(document.getElementById("gauge"), () => document.getElementById("gauge").style.width = (47 / 57 * 100) + "%");
+
+  // Q6
+  const P = d.players;
+  const top = (k) => P.slice().sort((a, b) => b[k] - a[k])[0];
+  const stars = [["g", "goals", "Top scorer"], ["a", "assists", "Most assists"], ["cs", "clean sheets", "Most clean sheets"], ["min", "minutes", "Most minutes"]];
+  document.getElementById("stars").innerHTML = stars.map(([k, u, l], i) => { const p = top(k);
+    return `<div class="card red reveal in" style="animation:pop .5s ${i * .12}s both"><div class="eyebrow">${l}</div><svg class="shirt" viewBox="0 0 60 60"><path d="M18 8 L8 16 L13 26 L18 23 L18 54 L42 54 L42 23 L47 26 L52 16 L42 8 L36 12 Q30 16 24 12 Z" fill="#DB0007"/><path d="M8 16 L13 26 L18 23 L18 14 Z M52 16 L47 26 L42 23 L42 14 Z" fill="#fff"/></svg><h4 class="mt2">${p.name}</h4><div class="num">${d3.format(",")(p[k])}</div><div class="muted">${u}</div></div>`; }).join("");
+  const pl = P.map(p => ({ ...p, team: p.name === top("g").name ? "ARS" : "x", _name: p.name }));
+  hbar(document.getElementById("pg"), pl.filter(p => p.g > 0), { value: p => p.g, label: p => p.name });
+  hbar(document.getElementById("pa"), P.filter(p => p.a > 0).map(p => ({ ...p, _name: p.name, team: p.a === 6 ? "ARS" : "x" })), { value: p => p.a, label: p => p.name });
+
+  // Q7
+  const ppg = Object.entries(d.big_games.top6_ppg_vs_rest).map(([t, v]) => ({ team: t, _name: nm(t), v }));
+  hbar(document.getElementById("ppg"), ppg, { value: r => r.v, label: r => r._name, fmt: d3.format(".2f") });
+  const bg = d.big_games.matches;
+  const w = bg.filter(m => m.pts === 3).length, dr = bg.filter(m => m.pts === 1).length, l = bg.filter(m => m.pts === 0).length;
+  document.querySelector("#q7 .answer").innerHTML = `Surprisingly ordinary: <b>11 points from 10 games against the top 6</b> (${w} wins, ${dr} draws, ${l} losses), <b>1.10 points per game</b>. Against the other 14 clubs: <b>74 points from 28 games, 2.64 per game</b>, the best record of any club. Arsenal won the league by beating everyone else, almost without fail.`;
+  document.getElementById("bigT").innerHTML = `<tr><th>MW</th><th>Opponent</th><th>Venue</th><th>Score</th><th>Pts</th></tr>` +
+    bg.map(m => `<tr class="${m.pts === 3 ? "hl" : ""}"><td class="n">${m.mw}</td><td>${nm(m.opp)}</td><td>${m.venue}</td><td>${m.gf}-${m.ga}</td><td class="n">${m.pts}</td></tr>`).join("");
+
+  // Q8
+  const res = d.race.arsenal_results;
+  const lab = r => { const m = r.gf - r.ga; return m >= 3 ? "Won by 3+" : m === 2 ? "Won by 2" : m === 1 ? "Won by 1" : m === 0 ? "Draw" : m === -1 ? "Lost by 1" : "Lost by 2+"; };
+  const order = ["Won by 3+", "Won by 2", "Won by 1", "Draw", "Lost by 1", "Lost by 2+"];
+  const counts = order.map(k => ({ k, Games: res.filter(r => lab(r) === k).length }));
+  groupedColumns(document.getElementById("margin"), counts, [{ n: "Games", c: C.red }]);
+  const cs = res.filter(r => r.ga === 0).reduce((s, r) => s + (r.res === "W" ? 3 : 1), 0);
+  donut(document.getElementById("csDonut"), [{ k: "Points from clean-sheet games", v: cs, c: C.red }, { k: "Other points", v: 85 - cs, c: C.grey }], { center: Math.round(cs / 85 * 100) + "%", sub: cs + " of 85 points" });
+});
+</script>
+</body>
+</html>

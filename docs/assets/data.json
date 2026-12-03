@@ -1,0 +1,2095 @@
+{
+ "teams": {
+  "ARS": {
+   "name": "Arsenal",
+   "colour": "#DB0007"
+  },
+  "AVL": {
+   "name": "Aston Villa",
+   "colour": "#670E36"
+  },
+  "BOU": {
+   "name": "Bournemouth",
+   "colour": "#B50E12"
+  },
+  "BRE": {
+   "name": "Brentford",
+   "colour": "#E30613"
+  },
+  "BHA": {
+   "name": "Brighton",
+   "colour": "#0057B8"
+  },
+  "BUR": {
+   "name": "Burnley",
+   "colour": "#6C1D45"
+  },
+  "CHE": {
+   "name": "Chelsea",
+   "colour": "#034694"
+  },
+  "CRY": {
+   "name": "Crystal Palace",
+   "colour": "#1B458F"
+  },
+  "EVE": {
+   "name": "Everton",
+   "colour": "#003399"
+  },
+  "FUL": {
+   "name": "Fulham",
+   "colour": "#000000"
+  },
+  "IPS": {
+   "name": "Ipswich",
+   "colour": "#3A64A3"
+  },
+  "LEE": {
+   "name": "Leeds",
+   "colour": "#FFCD00"
+  },
+  "LEI": {
+   "name": "Leicester",
+   "colour": "#003090"
+  },
+  "LIV": {
+   "name": "Liverpool",
+   "colour": "#C8102E"
+  },
+  "MCI": {
+   "name": "Man City",
+   "colour": "#6CABDD"
+  },
+  "MUN": {
+   "name": "Man United",
+   "colour": "#DA291C"
+  },
+  "NEW": {
+   "name": "Newcastle",
+   "colour": "#241F20"
+  },
+  "NFO": {
+   "name": "Nott'm Forest",
+   "colour": "#DD0000"
+  },
+  "SOU": {
+   "name": "Southampton",
+   "colour": "#D71920"
+  },
+  "SUN": {
+   "name": "Sunderland",
+   "colour": "#EB172B"
+  },
+  "TOT": {
+   "name": "Tottenham",
+   "colour": "#132257"
+  },
+  "WHU": {
+   "name": "West Ham",
+   "colour": "#7A263A"
+  },
+  "WOL": {
+   "name": "Wolves",
+   "colour": "#FDB913"
+  }
+ },
+ "table": [
+  {
+   "pos": 1,
+   "team": "ARS",
+   "p": 85,
+   "gf": 71,
+   "ga": 27,
+   "w": 26,
+   "d": 7,
+   "l": 5,
+   "mp": 38,
+   "gd": 44
+  },
+  {
+   "pos": 2,
+   "team": "MCI",
+   "p": 78,
+   "gf": 77,
+   "ga": 35,
+   "w": 23,
+   "d": 9,
+   "l": 6,
+   "mp": 38,
+   "gd": 42
+  },
+  {
+   "pos": 3,
+   "team": "MUN",
+   "p": 71,
+   "gf": 69,
+   "ga": 50,
+   "w": 20,
+   "d": 11,
+   "l": 7,
+   "mp": 38,
+   "gd": 19
+  },
+  {
+   "pos": 4,
+   "team": "AVL",
+   "p": 65,
+   "gf": 56,
+   "ga": 49,
+   "w": 19,
+   "d": 8,
+   "l": 11,
+   "mp": 38,
+   "gd": 7
+  },
+  {
+   "pos": 5,
+   "team": "LIV",
+   "p": 60,
+   "gf": 63,
+   "ga": 53,
+   "w": 17,
+   "d": 9,
+   "l": 12,
+   "mp": 38,
+   "gd": 10
+  },
+  {
+   "pos": 6,
+   "team": "BOU",
+   "p": 57,
+   "gf": 58,
+   "ga": 54,
+   "w": 13,
+   "d": 18,
+   "l": 7,
+   "mp": 38,
+   "gd": 4
+  },
+  {
+   "pos": 7,
+   "team": "SUN",
+   "p": 54,
+   "gf": 42,
+   "ga": 48,
+   "w": 14,
+   "d": 12,
+   "l": 12,
+   "mp": 38,
+   "gd": -6
+  },
+  {
+   "pos": 8,
+   "team": "BHA",
+   "p": 53,
+   "gf": 52,
+   "ga": 46,
+   "w": 14,
+   "d": 11,
+   "l": 13,
+   "mp": 38,
+   "gd": 6
+  },
+  {
+   "pos": 9,
+   "team": "BRE",
+   "p": 53,
+   "gf": 55,
+   "ga": 52,
+   "w": 14,
+   "d": 11,
+   "l": 13,
+   "mp": 38,
+   "gd": 3
+  },
+  {
+   "pos": 10,
+   "team": "CHE",
+   "p": 52,
+   "gf": 58,
+   "ga": 52,
+   "w": 14,
+   "d": 10,
+   "l": 14,
+   "mp": 38,
+   "gd": 6
+  },
+  {
+   "pos": 11,
+   "team": "FUL",
+   "p": 52,
+   "gf": 47,
+   "ga": 51,
+   "w": 15,
+   "d": 7,
+   "l": 16,
+   "mp": 38,
+   "gd": -4
+  },
+  {
+   "pos": 12,
+   "team": "NEW",
+   "p": 49,
+   "gf": 53,
+   "ga": 55,
+   "w": 14,
+   "d": 7,
+   "l": 17,
+   "mp": 38,
+   "gd": -2
+  },
+  {
+   "pos": 13,
+   "team": "EVE",
+   "p": 49,
+   "gf": 47,
+   "ga": 50,
+   "w": 13,
+   "d": 10,
+   "l": 15,
+   "mp": 38,
+   "gd": -3
+  },
+  {
+   "pos": 14,
+   "team": "LEE",
+   "p": 47,
+   "gf": 49,
+   "ga": 56,
+   "w": 11,
+   "d": 14,
+   "l": 13,
+   "mp": 38,
+   "gd": -7
+  },
+  {
+   "pos": 15,
+   "team": "CRY",
+   "p": 45,
+   "gf": 41,
+   "ga": 51,
+   "w": 11,
+   "d": 12,
+   "l": 15,
+   "mp": 38,
+   "gd": -10
+  },
+  {
+   "pos": 16,
+   "team": "NFO",
+   "p": 44,
+   "gf": 48,
+   "ga": 51,
+   "w": 11,
+   "d": 11,
+   "l": 16,
+   "mp": 38,
+   "gd": -3
+  },
+  {
+   "pos": 17,
+   "team": "TOT",
+   "p": 41,
+   "gf": 48,
+   "ga": 57,
+   "w": 10,
+   "d": 11,
+   "l": 17,
+   "mp": 38,
+   "gd": -9
+  },
+  {
+   "pos": 18,
+   "team": "WHU",
+   "p": 39,
+   "gf": 46,
+   "ga": 65,
+   "w": 10,
+   "d": 9,
+   "l": 19,
+   "mp": 38,
+   "gd": -19
+  },
+  {
+   "pos": 19,
+   "team": "BUR",
+   "p": 22,
+   "gf": 38,
+   "ga": 75,
+   "w": 4,
+   "d": 10,
+   "l": 24,
+   "mp": 38,
+   "gd": -37
+  },
+  {
+   "pos": 20,
+   "team": "WOL",
+   "p": 20,
+   "gf": 27,
+   "ga": 68,
+   "w": 3,
+   "d": 11,
+   "l": 24,
+   "mp": 38,
+   "gd": -41
+  }
+ ],
+ "top4": [
+  "ARS",
+  "MCI",
+  "MUN",
+  "AVL"
+ ],
+ "top6": [
+  "ARS",
+  "MCI",
+  "MUN",
+  "AVL",
+  "LIV",
+  "BOU"
+ ],
+ "race": {
+  "points": {
+   "ARS": [
+    3,
+    6,
+    6,
+    9,
+    10,
+    13,
+    16,
+    19,
+    22,
+    25,
+    26,
+    29,
+    30,
+    33,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    49,
+    50,
+    50,
+    53,
+    56,
+    57,
+    58,
+    61,
+    64,
+    67,
+    70,
+    70,
+    70,
+    73,
+    76,
+    79,
+    82,
+    85
+   ],
+   "MCI": [
+    3,
+    3,
+    3,
+    6,
+    7,
+    10,
+    13,
+    16,
+    16,
+    19,
+    22,
+    22,
+    25,
+    28,
+    31,
+    34,
+    37,
+    40,
+    41,
+    42,
+    43,
+    43,
+    46,
+    47,
+    50,
+    53,
+    56,
+    59,
+    60,
+    61,
+    64,
+    67,
+    70,
+    71,
+    74,
+    77,
+    78,
+    78
+   ],
+   "MUN": [
+    0,
+    1,
+    4,
+    4,
+    7,
+    7,
+    10,
+    13,
+    16,
+    17,
+    18,
+    18,
+    21,
+    22,
+    25,
+    26,
+    26,
+    29,
+    30,
+    31,
+    32,
+    35,
+    38,
+    41,
+    44,
+    45,
+    48,
+    51,
+    51,
+    54,
+    55,
+    55,
+    58,
+    61,
+    64,
+    65,
+    68,
+    71
+   ],
+   "AVL": [
+    1,
+    1,
+    1,
+    2,
+    3,
+    6,
+    9,
+    12,
+    15,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    39,
+    42,
+    43,
+    43,
+    46,
+    46,
+    47,
+    50,
+    51,
+    51,
+    51,
+    51,
+    54,
+    55,
+    58,
+    58,
+    58,
+    59,
+    62,
+    65
+   ]
+  },
+  "arsenal_position": [
+   6,
+   1,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "top_for_good_from": 34,
+  "weeks_top": 32,
+  "arsenal_results": [
+   {
+    "mw": 1,
+    "opp": "MUN",
+    "venue": "Away",
+    "gf": 1,
+    "ga": 0,
+    "res": "W",
+    "date": "17 Aug 2025",
+    "xg": 1.31,
+    "xga": 1.52
+   },
+   {
+    "mw": 2,
+    "opp": "LEE",
+    "venue": "Home",
+    "gf": 5,
+    "ga": 0,
+    "res": "W",
+    "date": "23 Aug 2025",
+    "xg": 2.88,
+    "xga": 0.17
+   },
+   {
+    "mw": 3,
+    "opp": "LIV",
+    "venue": "Away",
+    "gf": 0,
+    "ga": 1,
+    "res": "L",
+    "date": "31 Aug 2025",
+    "xg": 0.49,
+    "xga": 0.52
+   },
+   {
+    "mw": 4,
+    "opp": "NFO",
+    "venue": "Home",
+    "gf": 3,
+    "ga": 0,
+    "res": "W",
+    "date": "13 Sep 2025",
+    "xg": 1.84,
+    "xga": 0.2
+   },
+   {
+    "mw": 5,
+    "opp": "MCI",
+    "venue": "Home",
+    "gf": 1,
+    "ga": 1,
+    "res": "D",
+    "date": "21 Sep 2025",
+    "xg": 0.89,
+    "xga": 0.91
+   },
+   {
+    "mw": 6,
+    "opp": "NEW",
+    "venue": "Away",
+    "gf": 2,
+    "ga": 1,
+    "res": "W",
+    "date": "28 Sep 2025",
+    "xg": 2.02,
+    "xga": 0.61
+   },
+   {
+    "mw": 7,
+    "opp": "WHU",
+    "venue": "Home",
+    "gf": 2,
+    "ga": 0,
+    "res": "W",
+    "date": "04 Oct 2025",
+    "xg": 2.78,
+    "xga": 0.43
+   },
+   {
+    "mw": 8,
+    "opp": "FUL",
+    "venue": "Away",
+    "gf": 1,
+    "ga": 0,
+    "res": "W",
+    "date": "18 Oct 2025",
+    "xg": 1.87,
+    "xga": 0.4
+   },
+   {
+    "mw": 9,
+    "opp": "CRY",
+    "venue": "Home",
+    "gf": 1,
+    "ga": 0,
+    "res": "W",
+    "date": "26 Oct 2025",
+    "xg": 0.92,
+    "xga": 0.5
+   },
+   {
+    "mw": 10,
+    "opp": "BUR",
+    "venue": "Away",
+    "gf": 2,
+    "ga": 0,
+    "res": "W",
+    "date": "01 Nov 2025",
+    "xg": 2.5,
+    "xga": 0.35
+   },
+   {
+    "mw": 11,
+    "opp": "SUN",
+    "venue": "Away",
+    "gf": 2,
+    "ga": 2,
+    "res": "D",
+    "date": "08 Nov 2025",
+    "xg": 1.91,
+    "xga": 0.43
+   },
+   {
+    "mw": 12,
+    "opp": "TOT",
+    "venue": "Home",
+    "gf": 4,
+    "ga": 1,
+    "res": "W",
+    "date": "23 Nov 2025",
+    "xg": 1.93,
+    "xga": 0.07
+   },
+   {
+    "mw": 13,
+    "opp": "CHE",
+    "venue": "Away",
+    "gf": 1,
+    "ga": 1,
+    "res": "D",
+    "date": "30 Nov 2025",
+    "xg": 1.06,
+    "xga": 0.79
+   },
+   {
+    "mw": 14,
+    "opp": "BRE",
+    "venue": "Home",
+    "gf": 2,
+    "ga": 0,
+    "res": "W",
+    "date": "03 Dec 2025",
+    "xg": 1.76,
+    "xga": 0.31
+   },
+   {
+    "mw": 15,
+    "opp": "AVL",
+    "venue": "Away",
+    "gf": 1,
+    "ga": 2,
+    "res": "L",
+    "date": "06 Dec 2025",
+    "xg": 1.92,
+    "xga": 2.16
+   },
+   {
+    "mw": 16,
+    "opp": "WOL",
+    "venue": "Home",
+    "gf": 2,
+    "ga": 1,
+    "res": "W",
+    "date": "13 Dec 2025",
+    "xg": 1.13,
+    "xga": 0.31
+   },
+   {
+    "mw": 17,
+    "opp": "EVE",
+    "venue": "Away",
+    "gf": 1,
+    "ga": 0,
+    "res": "W",
+    "date": "20 Dec 2025",
+    "xg": 2.0,
+    "xga": 0.19
+   },
+   {
+    "mw": 18,
+    "opp": "BHA",
+    "venue": "Home",
+    "gf": 2,
+    "ga": 1,
+    "res": "W",
+    "date": "27 Dec 2025",
+    "xg": 3.08,
+    "xga": 0.85
+   },
+   {
+    "mw": 19,
+    "opp": "AVL",
+    "venue": "Home",
+    "gf": 4,
+    "ga": 1,
+    "res": "W",
+    "date": "30 Dec 2025",
+    "xg": 3.04,
+    "xga": 2.52
+   },
+   {
+    "mw": 20,
+    "opp": "BOU",
+    "venue": "Away",
+    "gf": 3,
+    "ga": 2,
+    "res": "W",
+    "date": "03 Jan 2026",
+    "xg": 1.13,
+    "xga": 1.36
+   },
+   {
+    "mw": 21,
+    "opp": "LIV",
+    "venue": "Home",
+    "gf": 0,
+    "ga": 0,
+    "res": "D",
+    "date": "08 Jan 2026",
+    "xg": 0.57,
+    "xga": 0.31
+   },
+   {
+    "mw": 22,
+    "opp": "NFO",
+    "venue": "Away",
+    "gf": 0,
+    "ga": 0,
+    "res": "D",
+    "date": "17 Jan 2026",
+    "xg": 2.1,
+    "xga": 0.34
+   },
+   {
+    "mw": 23,
+    "opp": "MUN",
+    "venue": "Home",
+    "gf": 2,
+    "ga": 3,
+    "res": "L",
+    "date": "25 Jan 2026",
+    "xg": 1.2,
+    "xga": 0.72
+   },
+   {
+    "mw": 24,
+    "opp": "LEE",
+    "venue": "Away",
+    "gf": 4,
+    "ga": 0,
+    "res": "W",
+    "date": "31 Jan 2026",
+    "xg": 2.19,
+    "xga": 0.11
+   },
+   {
+    "mw": 25,
+    "opp": "SUN",
+    "venue": "Home",
+    "gf": 3,
+    "ga": 0,
+    "res": "W",
+    "date": "07 Feb 2026",
+    "xg": 1.49,
+    "xga": 0.16
+   },
+   {
+    "mw": 26,
+    "opp": "BRE",
+    "venue": "Away",
+    "gf": 1,
+    "ga": 1,
+    "res": "D",
+    "date": "12 Feb 2026",
+    "xg": 0.6,
+    "xga": 1.51
+   },
+   {
+    "mw": 27,
+    "opp": "WOL",
+    "venue": "Away",
+    "gf": 2,
+    "ga": 2,
+    "res": "D",
+    "date": "18 Feb 2026",
+    "xg": 1.6,
+    "xga": 0.29
+   },
+   {
+    "mw": 28,
+    "opp": "TOT",
+    "venue": "Away",
+    "gf": 4,
+    "ga": 1,
+    "res": "W",
+    "date": "22 Feb 2026",
+    "xg": 2.07,
+    "xga": 0.7
+   },
+   {
+    "mw": 29,
+    "opp": "CHE",
+    "venue": "Home",
+    "gf": 2,
+    "ga": 1,
+    "res": "W",
+    "date": "01 Mar 2026",
+    "xg": 1.09,
+    "xga": 1.07
+   },
+   {
+    "mw": 30,
+    "opp": "BHA",
+    "venue": "Away",
+    "gf": 1,
+    "ga": 0,
+    "res": "W",
+    "date": "04 Mar 2026",
+    "xg": 0.47,
+    "xga": 0.82
+   },
+   {
+    "mw": 31,
+    "opp": "EVE",
+    "venue": "Home",
+    "gf": 2,
+    "ga": 0,
+    "res": "W",
+    "date": "14 Mar 2026",
+    "xg": 2.7,
+    "xga": 1.18
+   },
+   {
+    "mw": 32,
+    "opp": "BOU",
+    "venue": "Home",
+    "gf": 1,
+    "ga": 2,
+    "res": "L",
+    "date": "11 Apr 2026",
+    "xg": 2.32,
+    "xga": 1.34
+   },
+   {
+    "mw": 33,
+    "opp": "MCI",
+    "venue": "Away",
+    "gf": 1,
+    "ga": 2,
+    "res": "L",
+    "date": "19 Apr 2026",
+    "xg": 1.41,
+    "xga": 1.36
+   },
+   {
+    "mw": 34,
+    "opp": "NEW",
+    "venue": "Home",
+    "gf": 1,
+    "ga": 0,
+    "res": "W",
+    "date": "25 Apr 2026",
+    "xg": 0.49,
+    "xga": 1.0
+   },
+   {
+    "mw": 35,
+    "opp": "FUL",
+    "venue": "Home",
+    "gf": 3,
+    "ga": 0,
+    "res": "W",
+    "date": "02 May 2026",
+    "xg": 3.22,
+    "xga": 0.37
+   },
+   {
+    "mw": 36,
+    "opp": "WHU",
+    "venue": "Away",
+    "gf": 1,
+    "ga": 0,
+    "res": "W",
+    "date": "10 May 2026",
+    "xg": 1.18,
+    "xga": 1.15
+   },
+   {
+    "mw": 37,
+    "opp": "BUR",
+    "venue": "Home",
+    "gf": 1,
+    "ga": 0,
+    "res": "W",
+    "date": "18 May 2026",
+    "xg": 1.29,
+    "xga": 0.19
+   },
+   {
+    "mw": 38,
+    "opp": "CRY",
+    "venue": "Away",
+    "gf": 2,
+    "ga": 1,
+    "res": "W",
+    "date": "24 May 2026",
+    "xg": 2.54,
+    "xga": 0.98
+   }
+  ]
+ },
+ "attack_defence": {
+  "league_avg_gf": 52.25,
+  "league_avg_ga": 52.25,
+  "top4_avg_gf": 68.25,
+  "top4_avg_ga": 40.25,
+  "teams": [
+   {
+    "team": "ARS",
+    "gf": 71,
+    "ga": 27
+   },
+   {
+    "team": "MCI",
+    "gf": 77,
+    "ga": 35
+   },
+   {
+    "team": "MUN",
+    "gf": 69,
+    "ga": 50
+   },
+   {
+    "team": "AVL",
+    "gf": 56,
+    "ga": 49
+   },
+   {
+    "team": "LIV",
+    "gf": 63,
+    "ga": 53
+   },
+   {
+    "team": "BOU",
+    "gf": 58,
+    "ga": 54
+   },
+   {
+    "team": "SUN",
+    "gf": 42,
+    "ga": 48
+   },
+   {
+    "team": "BHA",
+    "gf": 52,
+    "ga": 46
+   },
+   {
+    "team": "BRE",
+    "gf": 55,
+    "ga": 52
+   },
+   {
+    "team": "CHE",
+    "gf": 58,
+    "ga": 52
+   },
+   {
+    "team": "FUL",
+    "gf": 47,
+    "ga": 51
+   },
+   {
+    "team": "NEW",
+    "gf": 53,
+    "ga": 55
+   },
+   {
+    "team": "EVE",
+    "gf": 47,
+    "ga": 50
+   },
+   {
+    "team": "LEE",
+    "gf": 49,
+    "ga": 56
+   },
+   {
+    "team": "CRY",
+    "gf": 41,
+    "ga": 51
+   },
+   {
+    "team": "NFO",
+    "gf": 48,
+    "ga": 51
+   },
+   {
+    "team": "TOT",
+    "gf": 48,
+    "ga": 57
+   },
+   {
+    "team": "WHU",
+    "gf": 46,
+    "ga": 65
+   },
+   {
+    "team": "BUR",
+    "gf": 38,
+    "ga": 75
+   },
+   {
+    "team": "WOL",
+    "gf": 27,
+    "ga": 68
+   }
+  ]
+ },
+ "xg": {
+  "teams": [
+   {
+    "team": "ARS",
+    "gf": 71,
+    "ga": 27,
+    "xg": 64.99,
+    "xga": 28.2
+   },
+   {
+    "team": "MCI",
+    "gf": 77,
+    "ga": 35,
+    "xg": 71.67,
+    "xga": 44.84
+   },
+   {
+    "team": "MUN",
+    "gf": 69,
+    "ga": 50,
+    "xg": 65.52,
+    "xga": 48.88
+   },
+   {
+    "team": "AVL",
+    "gf": 56,
+    "ga": 49,
+    "xg": 48.28,
+    "xga": 54.05
+   },
+   {
+    "team": "LIV",
+    "gf": 63,
+    "ga": 53,
+    "xg": 61.19,
+    "xga": 47.96
+   },
+   {
+    "team": "BOU",
+    "gf": 58,
+    "ga": 54,
+    "xg": 62.2,
+    "xga": 56.77
+   },
+   {
+    "team": "SUN",
+    "gf": 42,
+    "ga": 48,
+    "xg": 38.83,
+    "xga": 54.16
+   },
+   {
+    "team": "BHA",
+    "gf": 52,
+    "ga": 46,
+    "xg": 57.81,
+    "xga": 49.08
+   },
+   {
+    "team": "BRE",
+    "gf": 55,
+    "ga": 52,
+    "xg": 60.31,
+    "xga": 54.07
+   },
+   {
+    "team": "CHE",
+    "gf": 58,
+    "ga": 52,
+    "xg": 66.25,
+    "xga": 51.77
+   },
+   {
+    "team": "FUL",
+    "gf": 47,
+    "ga": 51,
+    "xg": 48.42,
+    "xga": 53.58
+   },
+   {
+    "team": "NEW",
+    "gf": 53,
+    "ga": 55,
+    "xg": 57.27,
+    "xga": 51.14
+   },
+   {
+    "team": "EVE",
+    "gf": 47,
+    "ga": 50,
+    "xg": 46.56,
+    "xga": 56.34
+   },
+   {
+    "team": "LEE",
+    "gf": 49,
+    "ga": 56,
+    "xg": 54.94,
+    "xga": 55.72
+   },
+   {
+    "team": "CRY",
+    "gf": 41,
+    "ga": 51,
+    "xg": 58.37,
+    "xga": 51.68
+   },
+   {
+    "team": "NFO",
+    "gf": 48,
+    "ga": 51,
+    "xg": 45.72,
+    "xga": 57.96
+   },
+   {
+    "team": "TOT",
+    "gf": 48,
+    "ga": 57,
+    "xg": 40.09,
+    "xga": 52.43
+   },
+   {
+    "team": "WHU",
+    "gf": 46,
+    "ga": 65,
+    "xg": 46.09,
+    "xga": 59.64
+   },
+   {
+    "team": "BUR",
+    "gf": 38,
+    "ga": 75,
+    "xg": 32.52,
+    "xga": 75.01
+   },
+   {
+    "team": "WOL",
+    "gf": 27,
+    "ga": 68,
+    "xg": 35.75,
+    "xga": 59.5
+   }
+  ],
+  "arsenal_cumulative": [
+   {
+    "mw": 1,
+    "goals": 1,
+    "xg": 1.31,
+    "ga": 0,
+    "xga": 1.52
+   },
+   {
+    "mw": 2,
+    "goals": 6,
+    "xg": 4.19,
+    "ga": 0,
+    "xga": 1.69
+   },
+   {
+    "mw": 3,
+    "goals": 6,
+    "xg": 4.68,
+    "ga": 1,
+    "xga": 2.21
+   },
+   {
+    "mw": 4,
+    "goals": 9,
+    "xg": 6.52,
+    "ga": 1,
+    "xga": 2.41
+   },
+   {
+    "mw": 5,
+    "goals": 10,
+    "xg": 7.41,
+    "ga": 2,
+    "xga": 3.32
+   },
+   {
+    "mw": 6,
+    "goals": 12,
+    "xg": 9.43,
+    "ga": 3,
+    "xga": 3.93
+   },
+   {
+    "mw": 7,
+    "goals": 14,
+    "xg": 12.21,
+    "ga": 3,
+    "xga": 4.36
+   },
+   {
+    "mw": 8,
+    "goals": 15,
+    "xg": 14.08,
+    "ga": 3,
+    "xga": 4.76
+   },
+   {
+    "mw": 9,
+    "goals": 16,
+    "xg": 15.0,
+    "ga": 3,
+    "xga": 5.26
+   },
+   {
+    "mw": 10,
+    "goals": 18,
+    "xg": 17.5,
+    "ga": 3,
+    "xga": 5.61
+   },
+   {
+    "mw": 11,
+    "goals": 20,
+    "xg": 19.41,
+    "ga": 5,
+    "xga": 6.04
+   },
+   {
+    "mw": 12,
+    "goals": 24,
+    "xg": 21.34,
+    "ga": 6,
+    "xga": 6.11
+   },
+   {
+    "mw": 13,
+    "goals": 25,
+    "xg": 22.4,
+    "ga": 7,
+    "xga": 6.9
+   },
+   {
+    "mw": 14,
+    "goals": 27,
+    "xg": 24.16,
+    "ga": 7,
+    "xga": 7.21
+   },
+   {
+    "mw": 15,
+    "goals": 28,
+    "xg": 26.08,
+    "ga": 9,
+    "xga": 9.37
+   },
+   {
+    "mw": 16,
+    "goals": 30,
+    "xg": 27.21,
+    "ga": 10,
+    "xga": 9.68
+   },
+   {
+    "mw": 17,
+    "goals": 31,
+    "xg": 29.21,
+    "ga": 10,
+    "xga": 9.87
+   },
+   {
+    "mw": 18,
+    "goals": 33,
+    "xg": 32.29,
+    "ga": 11,
+    "xga": 10.72
+   },
+   {
+    "mw": 19,
+    "goals": 37,
+    "xg": 35.33,
+    "ga": 12,
+    "xga": 13.24
+   },
+   {
+    "mw": 20,
+    "goals": 40,
+    "xg": 36.46,
+    "ga": 14,
+    "xga": 14.6
+   },
+   {
+    "mw": 21,
+    "goals": 40,
+    "xg": 37.03,
+    "ga": 14,
+    "xga": 14.91
+   },
+   {
+    "mw": 22,
+    "goals": 40,
+    "xg": 39.13,
+    "ga": 14,
+    "xga": 15.25
+   },
+   {
+    "mw": 23,
+    "goals": 42,
+    "xg": 40.33,
+    "ga": 17,
+    "xga": 15.97
+   },
+   {
+    "mw": 24,
+    "goals": 46,
+    "xg": 42.52,
+    "ga": 17,
+    "xga": 16.08
+   },
+   {
+    "mw": 25,
+    "goals": 49,
+    "xg": 44.01,
+    "ga": 17,
+    "xga": 16.24
+   },
+   {
+    "mw": 26,
+    "goals": 50,
+    "xg": 44.61,
+    "ga": 18,
+    "xga": 17.75
+   },
+   {
+    "mw": 27,
+    "goals": 52,
+    "xg": 46.21,
+    "ga": 20,
+    "xga": 18.04
+   },
+   {
+    "mw": 28,
+    "goals": 56,
+    "xg": 48.28,
+    "ga": 21,
+    "xga": 18.74
+   },
+   {
+    "mw": 29,
+    "goals": 58,
+    "xg": 49.37,
+    "ga": 22,
+    "xga": 19.81
+   },
+   {
+    "mw": 30,
+    "goals": 59,
+    "xg": 49.84,
+    "ga": 22,
+    "xga": 20.63
+   },
+   {
+    "mw": 31,
+    "goals": 61,
+    "xg": 52.54,
+    "ga": 22,
+    "xga": 21.81
+   },
+   {
+    "mw": 32,
+    "goals": 62,
+    "xg": 54.86,
+    "ga": 24,
+    "xga": 23.15
+   },
+   {
+    "mw": 33,
+    "goals": 63,
+    "xg": 56.27,
+    "ga": 26,
+    "xga": 24.51
+   },
+   {
+    "mw": 34,
+    "goals": 64,
+    "xg": 56.76,
+    "ga": 26,
+    "xga": 25.51
+   },
+   {
+    "mw": 35,
+    "goals": 67,
+    "xg": 59.98,
+    "ga": 26,
+    "xga": 25.88
+   },
+   {
+    "mw": 36,
+    "goals": 68,
+    "xg": 61.16,
+    "ga": 26,
+    "xga": 27.03
+   },
+   {
+    "mw": 37,
+    "goals": 69,
+    "xg": 62.45,
+    "ga": 26,
+    "xga": 27.22
+   },
+   {
+    "mw": 38,
+    "goals": 71,
+    "xg": 64.99,
+    "ga": 27,
+    "xga": 28.2
+   }
+  ]
+ },
+ "set_pieces": {
+  "by_team": {
+   "LIV": {
+    "Open play": 42,
+    "Set piece": 18,
+    "Penalty": 1,
+    "Own goal": 2
+   },
+   "BOU": {
+    "Open play": 38,
+    "Penalty": 5,
+    "Set piece": 14,
+    "Own goal": 1
+   },
+   "BHA": {
+    "Penalty": 3,
+    "Open play": 37,
+    "Set piece": 11,
+    "Own goal": 1
+   },
+   "FUL": {
+    "Set piece": 10,
+    "Open play": 28,
+    "Own goal": 4,
+    "Penalty": 5
+   },
+   "SUN": {
+    "Open play": 25,
+    "Set piece": 9,
+    "Penalty": 4,
+    "Own goal": 4
+   },
+   "TOT": {
+    "Open play": 29,
+    "Set piece": 18,
+    "Own goal": 1
+   },
+   "MCI": {
+    "Open play": 60,
+    "Own goal": 3,
+    "Set piece": 11,
+    "Penalty": 3
+   },
+   "NFO": {
+    "Set piece": 11,
+    "Open play": 33,
+    "Penalty": 3,
+    "Own goal": 1
+   },
+   "BRE": {
+    "Penalty": 8,
+    "Open play": 35,
+    "Set piece": 10,
+    "Own goal": 2
+   },
+   "ARS": {
+    "Set piece": 23,
+    "Open play": 40,
+    "Penalty": 4,
+    "Own goal": 4
+   },
+   "LEE": {
+    "Penalty": 6,
+    "Open play": 26,
+    "Set piece": 16,
+    "Own goal": 1
+   },
+   "WHU": {
+    "Open play": 27,
+    "Penalty": 3,
+    "Set piece": 14,
+    "Own goal": 2
+   },
+   "CHE": {
+    "Set piece": 13,
+    "Open play": 37,
+    "Penalty": 7,
+    "Own goal": 1
+   },
+   "BUR": {
+    "Open play": 26,
+    "Set piece": 7,
+    "Penalty": 2,
+    "Own goal": 3
+   },
+   "CRY": {
+    "Open play": 22,
+    "Penalty": 8,
+    "Set piece": 10,
+    "Own goal": 1
+   },
+   "EVE": {
+    "Open play": 31,
+    "Set piece": 12,
+    "Penalty": 2,
+    "Own goal": 2
+   },
+   "MUN": {
+    "Own goal": 3,
+    "Open play": 43,
+    "Penalty": 4,
+    "Set piece": 19
+   },
+   "NEW": {
+    "Set piece": 15,
+    "Open play": 32,
+    "Penalty": 6
+   },
+   "WOL": {
+    "Open play": 16,
+    "Set piece": 7,
+    "Own goal": 1,
+    "Penalty": 3
+   },
+   "AVL": {
+    "Set piece": 18,
+    "Open play": 35,
+    "Own goal": 3
+   }
+  },
+  "arsenal_detail": {
+   "Corner": 17,
+   "Open play": 36,
+   "Penalty": 4,
+   "Free kick (indirect)": 4,
+   "Counter-attack": 4,
+   "Own goal by opponent": 4,
+   "Throw-in": 2
+  }
+ },
+ "home_away": {
+  "2025/26": {
+   "Home": {
+    "pts": 47,
+    "w": 15,
+    "d": 2,
+    "l": 2,
+    "gf": 41,
+    "ga": 11
+   },
+   "Away": {
+    "pts": 38,
+    "w": 11,
+    "d": 5,
+    "l": 3,
+    "gf": 30,
+    "ga": 16
+   }
+  },
+  "2024/25": {
+   "Home": {
+    "pts": 39,
+    "w": 11,
+    "d": 6,
+    "l": 2,
+    "gf": 35,
+    "ga": 17
+   },
+   "Away": {
+    "pts": 35,
+    "w": 9,
+    "d": 8,
+    "l": 2,
+    "gf": 34,
+    "ga": 17
+   }
+  }
+ },
+ "players": [
+  {
+   "name": "David Raya",
+   "apps": 37,
+   "starts": 37,
+   "min": 3330,
+   "g": 0,
+   "a": 0,
+   "cs": 19,
+   "xg": 0.0,
+   "xa": 0.08,
+   "pos": "GK"
+  },
+  {
+   "name": "Declan Rice",
+   "apps": 36,
+   "starts": 35,
+   "min": 3099,
+   "g": 4,
+   "a": 5,
+   "cs": 0,
+   "xg": 3.0,
+   "xa": 6.97,
+   "pos": "MID"
+  },
+  {
+   "name": "Mart\u00edn Zubimendi",
+   "apps": 38,
+   "starts": 34,
+   "min": 3001,
+   "g": 5,
+   "a": 1,
+   "cs": 0,
+   "xg": 2.85,
+   "xa": 2.27,
+   "pos": "MID"
+  },
+  {
+   "name": "Gabriel",
+   "apps": 32,
+   "starts": 30,
+   "min": 2751,
+   "g": 3,
+   "a": 4,
+   "cs": 17,
+   "xg": 2.92,
+   "xa": 1.84,
+   "pos": "DEF"
+  },
+  {
+   "name": "William Saliba",
+   "apps": 31,
+   "starts": 30,
+   "min": 2615,
+   "g": 1,
+   "a": 0,
+   "cs": 15,
+   "xg": 0.85,
+   "xa": 1.4,
+   "pos": "DEF"
+  },
+  {
+   "name": "Jurri\u00ebn Timber",
+   "apps": 30,
+   "starts": 28,
+   "min": 2457,
+   "g": 3,
+   "a": 5,
+   "cs": 12,
+   "xg": 4.68,
+   "xa": 1.6,
+   "pos": "DEF"
+  },
+  {
+   "name": "Viktor Gy\u00f6keres",
+   "apps": 36,
+   "starts": 26,
+   "min": 2230,
+   "g": 14,
+   "a": 1,
+   "cs": 0,
+   "xg": 12.4,
+   "xa": 1.94,
+   "pos": "FWD"
+  },
+  {
+   "name": "Bukayo Saka",
+   "apps": 31,
+   "starts": 25,
+   "min": 2225,
+   "g": 7,
+   "a": 5,
+   "cs": 0,
+   "xg": 7.56,
+   "xa": 7.16,
+   "pos": "FWD"
+  },
+  {
+   "name": "Leandro Trossard",
+   "apps": 31,
+   "starts": 21,
+   "min": 2006,
+   "g": 6,
+   "a": 6,
+   "cs": 0,
+   "xg": 5.47,
+   "xa": 3.57,
+   "pos": "FWD"
+  },
+  {
+   "name": "Eberechi Eze",
+   "apps": 32,
+   "starts": 21,
+   "min": 1816,
+   "g": 7,
+   "a": 2,
+   "cs": 0,
+   "xg": 4.77,
+   "xa": 2.66,
+   "pos": "MID"
+  },
+  {
+   "name": "Piero Hincapi\u00e9",
+   "apps": 25,
+   "starts": 20,
+   "min": 1792,
+   "g": 1,
+   "a": 2,
+   "cs": 5,
+   "xg": 0.36,
+   "xa": 1.63,
+   "pos": "DEF"
+  },
+  {
+   "name": "Riccardo Calafiori",
+   "apps": 26,
+   "starts": 22,
+   "min": 1707,
+   "g": 1,
+   "a": 2,
+   "cs": 13,
+   "xg": 3.33,
+   "xa": 0.76,
+   "pos": "DEF"
+  },
+  {
+   "name": "Martin \u00d8degaard",
+   "apps": 24,
+   "starts": 16,
+   "min": 1370,
+   "g": 1,
+   "a": 6,
+   "cs": 0,
+   "xg": 1.25,
+   "xa": 3.65,
+   "pos": "MID"
+  },
+  {
+   "name": "Noni Madueke",
+   "apps": 26,
+   "starts": 16,
+   "min": 1217,
+   "g": 3,
+   "a": 1,
+   "cs": 0,
+   "xg": 1.23,
+   "xa": 2.87,
+   "pos": "FWD"
+  },
+  {
+   "name": "Gabriel Martinelli",
+   "apps": 30,
+   "starts": 11,
+   "min": 1073,
+   "g": 1,
+   "a": 4,
+   "cs": 0,
+   "xg": 4.0,
+   "xa": 1.27,
+   "pos": "FWD"
+  },
+  {
+   "name": "Mikel Merino",
+   "apps": 22,
+   "starts": 10,
+   "min": 1027,
+   "g": 4,
+   "a": 3,
+   "cs": 0,
+   "xg": 3.16,
+   "xa": 1.45,
+   "pos": "MID"
+  },
+  {
+   "name": "Cristhian Mosquera",
+   "apps": 20,
+   "starts": 9,
+   "min": 989,
+   "g": 0,
+   "a": 0,
+   "cs": 3,
+   "xg": 0.1,
+   "xa": 0.63,
+   "pos": "DEF"
+  },
+  {
+   "name": "Ben White",
+   "apps": 12,
+   "starts": 9,
+   "min": 704,
+   "g": 0,
+   "a": 1,
+   "cs": 5,
+   "xg": 0.45,
+   "xa": 0.69,
+   "pos": "DEF"
+  },
+  {
+   "name": "Myles Lewis-Skelly",
+   "apps": 20,
+   "starts": 5,
+   "min": 698,
+   "g": 0,
+   "a": 0,
+   "cs": 0,
+   "xg": 0.1,
+   "xa": 0.2,
+   "pos": "MID"
+  },
+  {
+   "name": "Kai Havertz",
+   "apps": 12,
+   "starts": 7,
+   "min": 583,
+   "g": 2,
+   "a": 3,
+   "cs": 0,
+   "xg": 3.14,
+   "xa": 0.64,
+   "pos": "FWD"
+  },
+  {
+   "name": "Gabriel Jesus",
+   "apps": 14,
+   "starts": 3,
+   "min": 421,
+   "g": 3,
+   "a": 0,
+   "cs": 0,
+   "xg": 2.71,
+   "xa": 0.26,
+   "pos": "FWD"
+  },
+  {
+   "name": "Ethan Nwaneri",
+   "apps": 6,
+   "starts": 0,
+   "min": 165,
+   "g": 0,
+   "a": 0,
+   "cs": 0,
+   "xg": 0.23,
+   "xa": 0.08,
+   "pos": "MID"
+  },
+  {
+   "name": "Max Dowman",
+   "apps": 6,
+   "starts": 1,
+   "min": 153,
+   "g": 1,
+   "a": 0,
+   "cs": 0,
+   "xg": 1.19,
+   "xa": 0.3,
+   "pos": "MID"
+  },
+  {
+   "name": "Christian N\u00f8rgaard",
+   "apps": 7,
+   "starts": 1,
+   "min": 101,
+   "g": 0,
+   "a": 0,
+   "cs": 0,
+   "xg": 0.08,
+   "xa": 0.04,
+   "pos": "MID"
+  },
+  {
+   "name": "Kepa Arrizabalaga",
+   "apps": 1,
+   "starts": 1,
+   "min": 90,
+   "g": 0,
+   "a": 0,
+   "cs": 0,
+   "xg": 0.0,
+   "xa": 0.0,
+   "pos": "GK"
+  }
+ ],
+ "big_games": {
+  "matches": [
+   {
+    "mw": 1,
+    "opp": "MUN",
+    "venue": "Away",
+    "gf": 1,
+    "ga": 0,
+    "pts": 3,
+    "group": "Top 6"
+   },
+   {
+    "mw": 3,
+    "opp": "LIV",
+    "venue": "Away",
+    "gf": 0,
+    "ga": 1,
+    "pts": 0,
+    "group": "Top 6"
+   },
+   {
+    "mw": 5,
+    "opp": "MCI",
+    "venue": "Home",
+    "gf": 1,
+    "ga": 1,
+    "pts": 1,
+    "group": "Top 6"
+   },
+   {
+    "mw": 15,
+    "opp": "AVL",
+    "venue": "Away",
+    "gf": 1,
+    "ga": 2,
+    "pts": 0,
+    "group": "Top 6"
+   },
+   {
+    "mw": 19,
+    "opp": "AVL",
+    "venue": "Home",
+    "gf": 4,
+    "ga": 1,
+    "pts": 3,
+    "group": "Top 6"
+   },
+   {
+    "mw": 20,
+    "opp": "BOU",
+    "venue": "Away",
+    "gf": 3,
+    "ga": 2,
+    "pts": 3,
+    "group": "Top 6"
+   },
+   {
+    "mw": 21,
+    "opp": "LIV",
+    "venue": "Home",
+    "gf": 0,
+    "ga": 0,
+    "pts": 1,
+    "group": "Top 6"
+   },
+   {
+    "mw": 23,
+    "opp": "MUN",
+    "venue": "Home",
+    "gf": 2,
+    "ga": 3,
+    "pts": 0,
+    "group": "Top 6"
+   },
+   {
+    "mw": 32,
+    "opp": "BOU",
+    "venue": "Home",
+    "gf": 1,
+    "ga": 2,
+    "pts": 0,
+    "group": "Top 6"
+   },
+   {
+    "mw": 33,
+    "opp": "MCI",
+    "venue": "Away",
+    "gf": 1,
+    "ga": 2,
+    "pts": 0,
+    "group": "Top 6"
+   }
+  ],
+  "groups": {
+   "Top 6": {
+    "games": 10,
+    "pts": 11,
+    "gf": 14,
+    "ga": 14,
+    "ppg": 1.1
+   },
+   "Rest of league": {
+    "games": 28,
+    "pts": 74,
+    "gf": 57,
+    "ga": 13,
+    "ppg": 2.64
+   }
+  },
+  "top6_ppg_vs_rest": {
+   "ARS": 2.64,
+   "MCI": 2.18,
+   "MUN": 1.93,
+   "AVL": 1.64,
+   "LIV": 1.79,
+   "BOU": 1.68
+  }
+ },
+ "extra": {
+  "points_by_half": {
+   "1-19": 45,
+   "20-38": 40
+  },
+  "one_goal_wins": 14,
+  "clean_sheet_wins": 17,
+  "clean_sheets": 19
+ }
+}

@@ -1,0 +1,114 @@
+/// Dimension. One row per club (23 clubs across the two seasons) with its final 2025/26 position and group.
+table DimTeam
+	lineageTag: c21c5042-18f1-5a14-afee-715fe0cabf12
+
+	column TeamKey
+		dataType: string
+		lineageTag: 6a95ce7a-fa59-5ea1-a647-3482c614cb29
+		summarizeBy: none
+		sourceColumn: TeamKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		lineageTag: 0e92ff9a-344d-518b-9b94-ec7061a7f5e4
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullName
+		dataType: string
+		lineageTag: 1255b940-030c-5855-9f63-6bac22e364b0
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Colour
+		dataType: string
+		lineageTag: 6f98def8-29c5-5ac7-b783-547f9bd16e36
+		summarizeBy: none
+		sourceColumn: Colour
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinalPosition
+		dataType: int64
+		lineageTag: 22ba4756-b603-5b52-967c-7875190f50ad
+		summarizeBy: none
+		sourceColumn: FinalPosition
+
+		annotation SummarizationSetBy = Automatic
+
+	column PreviousPosition
+		dataType: int64
+		lineageTag: 62d7377c-2384-59c7-8abb-36c7c12b6bcb
+		summarizeBy: none
+		sourceColumn: PreviousPosition
+
+		annotation SummarizationSetBy = Automatic
+
+	column TableGroup
+		dataType: string
+		lineageTag: 28083ab5-c621-5d64-8bd6-5e61a1f9632e
+		summarizeBy: none
+		sourceColumn: TableGroup
+		sortByColumn: TableGroupOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column TableGroupOrder
+		dataType: int64
+		isHidden
+		lineageTag: 92dea7d8-0852-54d2-a3f7-3f892e8b7786
+		summarizeBy: none
+		sourceColumn: TableGroupOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsTop4
+		dataType: string
+		lineageTag: b136e3c4-1fd6-5879-abd3-b9aef0b04ac4
+		summarizeBy: none
+		sourceColumn: IsTop4
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsArsenal
+		dataType: string
+		lineageTag: bc03271e-5ba4-52fe-b7cb-abf18abfe4f0
+		summarizeBy: none
+		sourceColumn: IsArsenal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTeam = m
+		mode: import
+		source =
+				let
+				    Lookup = TeamLookup,
+				    FinalPositions = (season as text, columnName as text) as table =>
+				        let
+				            Rows = Table.SelectRows(Results_Long, each [Season] = season),
+				            Totals = Table.Group(Rows, {"TeamKey"}, {{"Pts", each List.Sum([Points]), Int64.Type}, {"GF", each List.Sum([GoalsFor]), Int64.Type}, {"GA", each List.Sum([GoalsAgainst]), Int64.Type}}),
+				            WithGD = Table.AddColumn(Totals, "GD", each [GF] - [GA], Int64.Type),
+				            // Premier League tie-breakers: points, then goal difference, then goals scored.
+				            Sorted = Table.Sort(WithGD, {{"Pts", Order.Descending}, {"GD", Order.Descending}, {"GF", Order.Descending}}),
+				            Ranked = Table.AddIndexColumn(Sorted, columnName, 1, 1, Int64.Type)
+				        in
+				            Table.SelectColumns(Ranked, {"TeamKey", columnName}),
+				    WithFinal = Table.ExpandTableColumn(Table.NestedJoin(Lookup, {"Code"}, FinalPositions("2025/26", "FinalPosition"), {"TeamKey"}, "F", JoinKind.LeftOuter), "F", {"FinalPosition"}),
+				    WithPrevious = Table.ExpandTableColumn(Table.NestedJoin(WithFinal, {"Code"}, FinalPositions("2024/25", "PreviousPosition"), {"TeamKey"}, "P", JoinKind.LeftOuter), "P", {"PreviousPosition"}),
+				    AddedGroup = Table.AddColumn(WithPrevious, "TableGroup", each if [FinalPosition] = null then "Not in 2025/26" else if [FinalPosition] <= 6 then "Top 6" else "Rest of league", type text),
+				    AddedGroupOrder = Table.AddColumn(AddedGroup, "TableGroupOrder", each if [TableGroup] = "Top 6" then 1 else if [TableGroup] = "Rest of league" then 2 else 3, Int64.Type),
+				    AddedTop4 = Table.AddColumn(AddedGroupOrder, "IsTop4", each if [FinalPosition] <> null and [FinalPosition] <= 4 then "Top 4" else "Not top 4", type text),
+				    AddedArsenal = Table.AddColumn(AddedTop4, "IsArsenal", each if [Code] = "ARS" then "Arsenal" else "Other clubs", type text),
+				    Renamed = Table.RenameColumns(AddedArsenal, {{"Code", "TeamKey"}, {"ShortName", "Team"}, {"FotMobName", "FullName"}}),
+				    Kept = Table.SelectColumns(Renamed, {"TeamKey", "Team", "FullName", "Colour", "FinalPosition", "PreviousPosition", "TableGroup", "TableGroupOrder", "IsTop4", "IsArsenal"})
+				in
+				    Kept
+
+	annotation PBI_ResultType = Table
+

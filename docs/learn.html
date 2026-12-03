@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn the basics · The Title Season</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .pitch { background: radial-gradient(130% 100% at 50% 0%, #2a7149, #1e5b3a 60%, #163f29); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); }
+  .pitch svg { width: 100%; height: auto; display: block; }
+  .pitch .ln { fill: none; stroke: rgba(255,255,255,.8); stroke-width: 1.6; }
+  .btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .btnrow button { border: 1.5px solid var(--ink); background: var(--card); padding: 9px 14px; border-radius: 999px; font: 600 14px var(--sans); cursor: pointer; }
+  .btnrow button.on, .btnrow button:hover { background: var(--ink); color: var(--paper); }
+  .pts-demo { display: flex; gap: 6px; flex-wrap: wrap; min-height: 44px; margin: 10px 0; }
+  .pts-demo span { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; color: #fff; font: 700 13px var(--sans); animation: pop .35s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes pop { from { transform: scale(.2); opacity: 0 } }
+  .xg-read { font: 900 64px/1 var(--serif); color: var(--red); }
+  .star { width: 100%; height: auto; }
+  .star .tbl-node rect { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; rx: 10; }
+  .star .tbl-node.fact rect { fill: #fbe3e1; stroke: var(--red); stroke-width: 2; }
+  .star .tbl-node text { font: 700 13px var(--sans); fill: var(--ink); }
+  .star .tbl-node text.s { font: 500 10.5px var(--sans); fill: var(--muted); }
+  .star .rel { stroke: var(--ink); stroke-width: 1.6; fill: none; stroke-dasharray: 5 5; animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -20; } }
+  .star .tbl-node { cursor: pointer; transition: opacity .2s; }
+  .ctx-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; font: 600 12px var(--sans); }
+  .ctx-grid div { padding: 6px 8px; border-radius: 6px; background: var(--paper-2); transition: all .35s; }
+  .ctx-grid div.on { background: var(--red); color: #fff; }
+  .ctx-grid div.h { background: var(--ink); color: var(--paper); }
+  .chart-pick td:first-child { font-weight: 700; }
+  .mini-svg { width: 64px; height: 40px; }
+</style>
+</head>
+<body>
+
+<section class="hero" style="padding-bottom:40px">
+  <div class="wrap narrow">
+    <div class="eyebrow">Stop 1 of 5</div>
+    <h1 style="font-size:clamp(40px,6vw,76px)">Learn the basics, from zero.</h1>
+    <p class="lede">Nobody in the team studied football analytics or Power BI before. That's fine. This page gives you exactly the
+      ideas you need, in the order you need them: <b>A. football</b>, <b>B. charts</b>, <b>C. Power BI</b>.</p>
+  </div>
+</section>
+
+<div class="wrap with-toc">
+  <aside class="toc">
+    <div class="h">A · Football</div>
+    <a href="#league">The league</a><a href="#points">Points &amp; the table</a><a href="#matchweek">Matchweek</a>
+    <a href="#homeaway">Home &amp; away</a><a href="#groups">Top 4 / top 6</a><a href="#goals">Goals &amp; clean sheets</a>
+    <a href="#setpieces">Set pieces</a><a href="#xg">Expected goals (xG)</a>
+    <div class="h">B · Charts</div>
+    <a href="#pick">Pick the right chart</a><a href="#titles">Titles that state findings</a>
+    <div class="h">C · Power BI</div>
+    <a href="#pbi">What Power BI is</a><a href="#pq">Power Query</a><a href="#star">Star schema</a>
+    <a href="#dax">DAX &amp; filter context</a><a href="#interact">Interactivity</a>
+  </aside>
+
+  <main>
+    <!-- ================= A. FOOTBALL ================= -->
+    <section id="league" style="padding-top:20px">
+      <div class="chapter"><div class="n">A</div><div><div class="eyebrow">Football in 5 minutes</div><h2>The Premier League</h2>
+        <p class="lede">England's top league. <b>20 clubs</b>. Every club plays every other club <b>twice</b>: once in its own stadium (home), once in the other's (away).</p></div></div>
+      <div class="grid-3">
+        <div class="card kpi reveal"><div class="v"><span data-count="20">0</span></div><div class="l">clubs</div></div>
+        <div class="card kpi reveal d1"><div class="v"><span data-count="38">0</span></div><div class="l">games per club (19 opponents × 2)</div></div>
+        <div class="card kpi reveal d2"><div class="v"><span data-count="380">0</span></div><div class="l">matches in a season (20 × 19)</div></div>
+      </div>
+      <p class="mt2">A <b>season</b> runs from August to May, so it is written with two years: <b>2025/26</b> = August 2025 to May 2026. Our project compares 2025/26 (Arsenal champions) with 2024/25 (Arsenal 2nd).</p>
+    </section>
+
+    <section id="points">
+      <h3>Points and the league table</h3>
+      <p>Each match gives points: <b>win = 3</b>, <b>draw = 1</b>, <b>loss = 0</b>. The club with the most points after 38 games is champion.
+        Click the buttons to "play" some games and watch the total:</p>
+      <div class="card">
+        <div class="btnrow"><button data-r="W">Win +3</button><button data-r="D">Draw +1</button><button data-r="L">Loss +0</button><button data-r="x">Reset</button><button data-r="ars">Play Arsenal's real season</button></div>
+        <div class="pts-demo" id="ptsDemo"></div>
+        <div style="display:flex;gap:30px;align-items:baseline"><div><span class="xg-read" id="ptsTotal">0</span> <span class="muted">points</span></div><div class="muted" id="ptsRec">0 games</div></div>
+      </div>
+      <p class="mt2">If two clubs have the same points, the table uses <b>goal difference</b> (goals scored minus goals conceded), then <b>goals scored</b>. We use exactly this order in Power Query (to find the final position) and in DAX (the <code>League Position</code> measure).</p>
+      <div class="note">Arsenal: 26 wins × 3 + 7 draws × 1 = <b>85 points</b>. Manchester City: 78. Gap: 7.</div>
+    </section>
+
+    <section id="matchweek">
+      <h3>"Matchweek" in our project</h3>
+      <p>Officially a "round" is a weekend of games. But games get postponed, so on any given date one club may have played 30 games and another 29.
+        The project brief therefore defines <b>Matchweek = each team's game number (1 to 38) in date order</b>. Arsenal's 10th game is "MW 10" even if City's 10th game happened on another day.</p>
+      <div class="say">We built Matchweek in Power Query: we grouped the rows by season and team, sorted each team's games by date, and added an index column that starts at 1.</div>
+    </section>
+
+    <section id="homeaway">
+      <h3>Home and away</h3>
+      <p>Clubs usually do better at home (their fans, their pitch, no travel). That's why the brief asks where Arsenal won their points.
+        In the raw data every match is <b>one row</b> with a HomeTeam and an AwayTeam. To analyse a team, we need <b>one row per team per match</b>; so every match becomes two rows: one with Venue = "Home", one with Venue = "Away". You'll see this "unpivot" animated on <a href="build.html#clean">How we built it</a>.</p>
+    </section>
+
+    <section id="groups">
+      <h3>Top 4 and top 6</h3>
+      <p>The brief defines them from the <b>final 2025/26 table</b>:</p>
+      <div class="grid-2">
+        <div class="card red"><h4>Top 4</h4><p class="mb0">Arsenal (85), Man City (78), Man United (71), Aston Villa (65). Used as the benchmark for attack and defence.</p></div>
+        <div class="card ink"><h4>Top 6</h4><p class="mb0">Top 4 + Liverpool (60) and Bournemouth (57). Used for the "big games" question.</p></div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <h3>Goals, goals against, clean sheets</h3>
+      <div class="grid-3">
+        <div class="card"><h4>Goals For (GF)</h4><p class="mb0">Goals a team scored. Arsenal: 71 (2nd most).</p></div>
+        <div class="card"><h4>Goals Against (GA)</h4><p class="mb0">Goals a team conceded (let in). Arsenal: 27 (fewest).</p></div>
+        <div class="card"><h4>Clean sheet</h4><p class="mb0">A game where the team conceded 0. Arsenal: 19 of 38. For a player: keeper or defender who played 60+ minutes of such a game.</p></div>
+      </div>
+      <p class="mt2"><b>Own goal</b>: a player accidentally puts the ball in his own net. It counts for the <i>other</i> team. (This mattered in our cleaning: FotMob lists an own goal under the scorer's team, so we flipped it.)</p>
+    </section>
+
+    <section id="setpieces">
+      <h3>Set pieces vs open play</h3>
+      <p>Play stops, then restarts from a fixed spot: that's a <b>set piece</b>. Everything else is <b>open play</b>. Teams rehearse set pieces on the training ground, so a team that scores many is well-coached at them. Pick one:</p>
+      <div class="btnrow" id="spButtons">
+        <button data-k="corner" class="on">Corner</button><button data-k="fk">Free kick</button><button data-k="throw">Long throw-in</button><button data-k="pen">Penalty</button><button data-k="open">Open play</button>
+      </div>
+      <div class="split">
+        <div class="pitch"><svg viewBox="0 0 420 280" id="spPitch">
+          <rect class="ln" x="10" y="10" width="400" height="260"/><line class="ln" x1="10" y1="140" x2="10" y2="140"/>
+          <line class="ln" x1="10" y1="10" x2="10" y2="270"/>
+          <rect class="ln" x="330" y="60" width="80" height="160"/><rect class="ln" x="380" y="105" width="30" height="70"/>
+          <rect x="410" y="118" width="8" height="44" fill="#fff" opacity=".9"/>
+          <circle class="ln" cx="350" cy="140" r="2" fill="#fff"/>
+          <path class="ln" d="M330 110 A40 40 0 0 0 330 170"/>
+          <line class="ln" x1="10" y1="140" x2="10" y2="140"/>
+          <g id="spLayer"></g>
+        </svg></div>
+        <div id="spText" class="card"></div>
+      </div>
+      <div class="note mt2">Arsenal scored <b>23 set-piece goals</b> (17 from corners): the most in the league. Penalties (4) are usually counted separately because they are a single kick, not a rehearsed routine.</div>
+    </section>
+
+    <section id="xg">
+      <h3>Expected goals (xG): how good were the chances?</h3>
+      <p>Goals are rare and lucky. So analysts give every <b>shot</b> a probability of becoming a goal, based on thousands of similar past shots
+        (distance, angle, header or foot, …). A shot worth <b>0.30 xG</b> goes in about 30% of the time. Add up all the shots in a season and you get the goals a team
+        <i>should</i> have scored: its <b>xG</b>. The same for chances it allowed: <b>xGA</b> (expected goals against).</p>
+      <div class="split">
+        <div class="pitch"><svg viewBox="0 0 420 280" id="xgPitch" class="shot">
+          <rect class="ln" x="10" y="10" width="400" height="260"/><line class="ln" x1="10" y1="10" x2="10" y2="270"/>
+          <rect class="ln" x="330" y="60" width="80" height="160"/><rect class="ln" x="380" y="105" width="30" height="70"/>
+          <rect x="410" y="118" width="8" height="44" fill="#fff" opacity=".9"/><circle cx="350" cy="140" r="2" fill="#fff"/>
+          <path class="ln" d="M330 110 A40 40 0 0 0 330 170"/>
+          <g id="xgShots"></g>
+          <text x="20" y="262" fill="#d9eadf" font-family="Inter" font-size="11">Click anywhere to take a shot →</text>
+        </svg></div>
+        <div class="card">
+          <div class="eyebrow">This shot is worth</div>
+          <div class="xg-read" id="xgVal">0.00</div><p class="muted" id="xgWhy">Click on the pitch.</p>
+          <div class="btnrow"><button id="xgHead">Header: off</button><button id="xgClear">Clear shots</button></div>
+          <p class="mb0"><b>Your xG total:</b> <span id="xgSum">0.00</span> from <span id="xgN">0</span> shots</p>
+          <p class="figure-cap">Toy model for learning (distance and angle only). The real model (FotMob/Opta) uses many more features.</p>
+        </div>
+      </div>
+      <div class="grid-2 mt2">
+        <div class="card"><h4>Goals − xG &gt; 0</h4><p class="mb0">Scored more than the chances were worth: sharp finishing (or luck). Arsenal: 71 − 65 = <b>+6</b>.</p></div>
+        <div class="card"><h4>xGA − Goals Against &gt; 0</h4><p class="mb0">Conceded less than the chances allowed: great goalkeeping (or luck). Arsenal: 28.2 − 27 = <b>+1.2</b>. The real story is that their xGA was so low in the first place.</p></div>
+      </div>
+      <div class="warn mt2">The brief mentions Understat for xG. Understat was offline when we collected the data ("we will come back soon"), and FBref no longer has xG, so we used <b>FotMob</b>, which publishes xG per match and per shot from the Opta model. Be ready to say this.</div>
+    </section>
+
+    <!-- ================= B. CHARTS ================= -->
+    <section id="pick">
+      <div class="chapter"><div class="n">B</div><div><div class="eyebrow">Data visualization</div><h2>Pick the chart from the question</h2>
+        <p class="lede">A chart is an answer to a question. First ask "what kind of question is this?", then the chart type follows.</p></div></div>
+      <div class="scroll-x"><table class="tbl chart-pick">
+        <tr><th>Question type</th><th>Chart</th><th>Where we used it</th></tr>
+        <tr><td>One headline number</td><td>KPI card</td><td>85 points, 27 conceded, 19 clean sheets (every page's top row)</td></tr>
+        <tr><td>Change over time</td><td>Line chart</td><td>Running points by matchweek (Q1), goals vs xG over the season (Q3)</td></tr>
+        <tr><td>Compare categories / rank</td><td>Bar or column chart</td><td>Goals conceded by club (Q2), set-piece goals by club (Q4), player goals (Q6)</td></tr>
+        <tr><td>Relationship between two numbers</td><td>Scatter plot</td><td>Goals scored vs conceded, xG vs xGA (Q2, Q3)</td></tr>
+        <tr><td>Part of a whole</td><td>Donut / treemap</td><td>Arsenal goals by type (Q4), minutes by position (Q6)</td></tr>
+        <tr><td>Exact values to look up</td><td>Table / matrix</td><td>Final table (Home), wins-draws-losses by season and venue (Q5)</td></tr>
+        <tr><td>Progress toward a maximum</td><td>Gauge</td><td>47 of 57 possible home points (Q5)</td></tr>
+        <tr><td>"Why is this number what it is?" break-down</td><td>Decomposition tree</td><td>Points dropped by opponent group → venue → opponent (Q7)</td></tr>
+      </table></div>
+      <p class="mt2">Rules we followed: one colour means one thing (<span style="color:var(--red);font-weight:700">red = Arsenal</span>, grey/black = others),
+        no 3D, no dual axes, sort bars by value, start bar axes at zero, and the same theme on every page.</p>
+    </section>
+
+    <section id="titles">
+      <h3>Titles that state the finding</h3>
+      <p>The brief requires: <i>"Each chart title must state the finding, not just the field name."</i></p>
+      <div class="grid-2">
+        <div class="card ink"><div class="tag">Field-name title ✗</div><h4 class="mt2">Goals Against by Team</h4><p class="muted mb0">Tells you what is plotted. The reader still has to find the point.</p></div>
+        <div class="card red"><div class="tag red">Finding title ✓</div><h4 class="mt2">Arsenal conceded 27: 8 fewer than any other club</h4><p class="muted mb0">Tells you what to see. The chart is the proof.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= C. POWER BI ================= -->
+    <section id="pbi">
+      <div class="chapter"><div class="n">C</div><div><div class="eyebrow">Power BI Desktop</div><h2>What Power BI is</h2>
+        <p class="lede">A free Microsoft app that takes raw data, cleans it, links tables, computes numbers and draws interactive charts. Everything is saved in one <code>.pbix</code> file.</p></div></div>
+      <ol class="steps">
+        <li><h4>Get data</h4><p>Home → Get data → Text/CSV. We loaded 7 CSV files.</p></li>
+        <li><h4>Transform (Power Query editor)</h4><p>Clean and reshape: fix types, remove columns, unpivot, merge, add columns. Every click is saved as an <b>Applied Step</b> written in the <b>M</b> language.</p></li>
+        <li><h4>Model (Model view)</h4><p>Draw relationships between tables: the <b>star schema</b>.</p></li>
+        <li><h4>Measures (DAX)</h4><p>Formulas like <code>Points = SUM(FactTeamMatch[Points])</code> that recalculate for whatever is filtered.</p></li>
+        <li><h4>Visuals (Report view)</h4><p>Drag fields onto charts, add slicers, buttons, drill-through, tooltips and bookmarks.</p></li>
+      </ol>
+      <div class="grid-4">
+        <div class="card"><h4>Report view</h4><p class="muted mb0">The canvas with pages and visuals.</p></div>
+        <div class="card"><h4>Table view</h4><p class="muted mb0">See the rows of each loaded table.</p></div>
+        <div class="card"><h4>Model view</h4><p class="muted mb0">Boxes (tables) and lines (relationships).</p></div>
+        <div class="card"><h4>Power Query</h4><p class="muted mb0">Home → Transform data. Cleaning happens here.</p></div>
+      </div>
+    </section>
+
+    <section id="pq">
+      <h3>Power Query: cleaning without code (but with code underneath)</h3>
+      <p>Power Query records each action as a step. You can click any step to see the data at that moment, rename steps, delete them, or open <b>Advanced Editor</b> to read the M code. The operations we used most:</p>
+      <div class="grid-3">
+        <div class="card"><h4>Promote headers</h4><p class="muted mb0">Use the first row as column names.</p></div>
+        <div class="card"><h4>Change type</h4><p class="muted mb0">Text → date (UK format dd/mm/yyyy), text → whole number / decimal.</p></div>
+        <div class="card"><h4>Choose / remove columns</h4><p class="muted mb0">Keep 16 of 130+ columns (betting odds removed).</p></div>
+        <div class="card"><h4>Filter rows</h4><p class="muted mb0">Remove blank rows.</p></div>
+        <div class="card"><h4>Append</h4><p class="muted mb0">Stack 2024/25 under 2025/26; stack home rows and away rows.</p></div>
+        <div class="card"><h4>Merge</h4><p class="muted mb0">Join two tables on a key, like a lookup: add xG to results.</p></div>
+        <div class="card"><h4>Group by</h4><p class="muted mb0">Per team: sort games, number them 1..38 (Matchweek).</p></div>
+        <div class="card"><h4>Add column</h4><p class="muted mb0">Points, Result, Margin, clean sheet flag…</p></div>
+        <div class="card"><h4>Replace values</h4><p class="muted mb0">Rating 0 → null (player not rated).</p></div>
+      </div>
+    </section>
+
+    <section id="star">
+      <h3>The star schema</h3>
+      <p>Split the data into two kinds of tables:</p>
+      <div class="grid-2">
+        <div class="card red"><h4>Fact tables (the centre)</h4><p class="mb0">One row per <b>event</b>, with numbers to add up: a team in a match, a goal, a player in a match. Many rows.</p></div>
+        <div class="card ink"><h4>Dimension tables (the points)</h4><p class="mb0">One row per <b>thing</b> we filter or group by: team, opponent, date, matchweek, season, player, goal type. Few rows, descriptive text.</p></div>
+      </div>
+      <p class="mt2">Each dimension connects to the fact with a <b>one-to-many</b> relationship (one team → many team-match rows). Filters flow from the "one" side to the "many" side.
+        Hover a table below:</p>
+      <div class="card"><svg class="star" viewBox="0 0 760 420" id="starSvg"></svg><p class="figure-cap" id="starCap">Our core star: the fact table FactTeamMatch in the middle, five dimensions around it.</p></div>
+      <div class="say mt2">We used a star schema because filters work simply and predictably: a slicer on a dimension filters the fact through one relationship. It also avoids repeating the team name on 1,520 rows.</div>
+    </section>
+
+    <section id="dax">
+      <h3>DAX and the idea of "filter context"</h3>
+      <p>A <b>measure</b> is a formula that is calculated <i>for each cell of a visual</i>, using only the rows that are visible to that cell. That set of rows is the <b>filter context</b>.
+        Click a team below: the same measure <code>Points = SUM(FactTeamMatch[Points])</code> gives a different answer because the filter changed.</p>
+      <div class="card">
+        <div class="btnrow" id="ctxButtons"><button data-t="ARS" class="on">Arsenal</button><button data-t="MCI">Man City</button><button data-t="ALL">No filter (all teams)</button></div>
+        <div class="ctx-grid" id="ctxGrid"></div>
+        <p class="mt2 mb0">Result: <code>Points</code> = <b id="ctxOut">…</b> &nbsp;<span class="muted" id="ctxNote"></span></p>
+      </div>
+      <div class="grid-2 mt2">
+        <div class="card"><h4>CALCULATE</h4><p class="mb0">Changes the filter context. <code>CALCULATE([Points], FactTeamMatch[Venue] = "Home")</code> = points, but only home games.</p></div>
+        <div class="card"><h4>Running total</h4><p class="mb0">For matchweek N, remove the matchweek filter and keep every week ≤ N: <code>FILTER(ALL(DimMatchweek[Matchweek]), [Matchweek] &lt;= N)</code>.</p></div>
+        <div class="card"><h4>RANKX</h4><p class="mb0">Ranks each item of a table by an expression: <code>RANKX(ALL(DimTeam), [Goals Against], , ASC)</code> = 1 for the best defence.</p></div>
+        <div class="card"><h4>Measure vs calculated column</h4><p class="mb0">A column is computed once per row when data loads (stored). A measure is computed at query time for the current filter (not stored). We put row logic (Points, Result) in Power Query and aggregations in measures.</p></div>
+      </div>
+    </section>
+
+    <section id="interact">
+      <h3>Interactivity: the five features the brief asks for</h3>
+      <div class="grid-2">
+        <div class="card reveal"><span class="tag red">≥ 3 required</span><h4 class="mt2">Slicers</h4><p class="mb0">An on-page filter the reader clicks (Season, Club, Venue, Position, Opponent group). Everything on the page updates.</p></div>
+        <div class="card reveal d1"><span class="tag red">≥ 1 required</span><h4 class="mt2">Drill-through</h4><p class="mb0">Right-click a bar (a player) → Drill through → opens a detail page filtered to that player. Our page: <i>Player profile</i>.</p></div>
+        <div class="card reveal"><span class="tag red">≥ 1 required</span><h4 class="mt2">Custom tooltip page</h4><p class="mb0">A small hidden page that pops up when you hover a data point. Ours: <i>Match tooltip</i> (opponent, score, xG, points).</p></div>
+        <div class="card reveal d1"><span class="tag red">required</span><h4 class="mt2">Buttons &amp; bookmarks</h4><p class="mb0">Buttons navigate between pages. A bookmark saves a view (filters + what is visible); a button can switch to it. Ours: "Arsenal vs City" and "Whole top 4" on the title race.</p></div>
+      </div>
+      <p class="mt2"><b>Cross-filtering</b> comes free: click a bar in one chart and the other visuals on the page filter to it.</p>
+      <div class="center mt3"><a class="btn" href="build.html">Next: how we built our report →</a></div>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="assets/site.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+/* ---- points demo ---- */
+(() => {
+  const box = document.getElementById("ptsDemo"), tot = document.getElementById("ptsTotal"), rec = document.getElementById("ptsRec");
+  let games = [];
+  const col = { W: "#DB0007", D: "#B08D3C", L: "#1B1A17" };
+  const render = () => {
+    box.innerHTML = games.map(g => `<span style="background:${col[g]}">${g}</span>`).join("");
+    const p = games.reduce((s, g) => s + (g === "W" ? 3 : g === "D" ? 1 : 0), 0);
+    tot.textContent = p;
+    const c = k => games.filter(g => g === k).length;
+    rec.textContent = `${games.length} games · ${c("W")} W, ${c("D")} D, ${c("L")} L`;
+  };
+  document.querySelectorAll("#points .btnrow button").forEach(b => b.onclick = () => {
+    const r = b.dataset.r;
+    if (r === "x") games = [];
+    else if (r === "ars") {
+      games = [];
+      loadData().then(d => d.race.arsenal_results.forEach((m, i) => setTimeout(() => { games.push(m.res); render(); }, i * 70)));
+    } else games.push(r);
+    render();
+  });
+})();
+
+/* ---- set pieces ---- */
+(() => {
+  const L = document.getElementById("spLayer"), T = document.getElementById("spText");
+  const info = {
+    corner: ["Corner kick", "The ball goes out over the goal line off a defender. The attacking team kicks it from the corner flag, usually into the crowded penalty box for a header. <b>Arsenal: 17 corner goals.</b>", "M410 12 Q360 40 352 128", [[352,128],[345,150],[360,110],[340,120]]],
+    fk: ["Free kick", "After a foul, the fouled team restarts from that spot. Direct (shot straight at goal) or indirect (a pass first). <b>Arsenal: 4 indirect + 0 direct.</b>", "M250 90 Q320 40 405 128", [[330,95],[335,110]]],
+    throw: ["Long throw-in", "When the ball goes out on the side line the team throws it back in with both hands. A long throw into the box works like a corner. <b>Arsenal: 2.</b>", "M330 12 Q350 60 365 135", [[360,130],[350,150]]],
+    pen: ["Penalty", "A foul inside the box gives a free shot from 11 metres, only the goalkeeper to beat. About 3 in 4 go in (xG ≈ 0.76). <b>Arsenal: 4.</b>", "M350 140 L408 132", []],
+    open: ["Open play", "Any goal from normal play: passing moves, crosses, dribbles, counter-attacks. <b>Arsenal: 40 (36 open play + 4 counter-attacks).</b>", "M60 220 L150 180 L240 200 L300 120 L360 150 L408 140", [[150,180],[240,200],[300,120],[360,150]]],
+  };
+  const show = k => {
+    const [t, txt, path, players] = info[k];
+    T.innerHTML = `<div class="eyebrow">Set piece</div><h3>${t}</h3><p class="mb0">${txt}</p>`;
+    if (k === "open") T.querySelector(".eyebrow").textContent = "Not a set piece";
+    L.innerHTML = players.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#DB0007" stroke="#fff" stroke-width="1.5"/>`).join("") +
+      `<path d="${path}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/>` +
+      `<circle r="6" fill="#fff"><animateMotion dur="1.6s" repeatCount="indefinite" path="${path}"/></circle>`;
+  };
+  document.querySelectorAll("#spButtons button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#spButtons button").forEach(x => x.classList.toggle("on", x === b)); show(b.dataset.k);
+  });
+  show("corner");
+})();
+
+/* ---- xG toy model ---- */
+(() => {
+  const svg = document.getElementById("xgPitch"), g = document.getElementById("xgShots");
+  let head = false, shots = [];
+  const goal = { x: 410, y: 140 }, scale = 105 / 400; // metres per px (pitch length ~105 m)
+  const xg = (x, y) => {
+    const dx = (goal.x - x) * scale, dy = (y - goal.y) * scale * 0.68 / 0.65;
+    const dist = Math.hypot(dx, dy);
+    const a = Math.atan2(7.32 * dx, dx * dx + dy * dy - (7.32 / 2) ** 2); // angle to both posts
+    const ang = a < 0 ? a + Math.PI : a;
+    let z = -1.1 - 0.11 * dist + 1.9 * ang - (head ? 0.9 : 0);
+    return Math.max(0.01, Math.min(0.95, 1 / (1 + Math.exp(-z))));
+  };
+  svg.addEventListener("click", ev => {
+    const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
+    const q = p.matrixTransform(svg.getScreenCTM().inverse());
+    if (q.x > 408) return;
+    const v = xg(q.x, q.y);
+    shots.push(v);
+    const r = 5 + v * 18;
+    g.insertAdjacentHTML("beforeend", `<line x1="${q.x}" y1="${q.y}" x2="410" y2="${140 + (Math.random() - .5) * 30}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><circle cx="${q.x}" cy="${q.y}" r="${r}" fill="${v > .3 ? "#DB0007" : "#E9C46A"}" fill-opacity=".85" stroke="#fff"><animate attributeName="r" from="0" to="${r}" dur=".35s"/></circle>`);
+    const dist = Math.round(Math.hypot((goal.x - q.x) * scale, (q.y - goal.y) * scale));
+    document.getElementById("xgVal").textContent = v.toFixed(2);
+    document.getElementById("xgWhy").textContent = `About ${dist} m from goal${head ? ", header" : ""}. Roughly ${Math.round(v * 100)} of 100 shots like this are goals.`;
+    document.getElementById("xgSum").textContent = shots.reduce((a, b) => a + b, 0).toFixed(2);
+    document.getElementById("xgN").textContent = shots.length;
+  });
+  document.getElementById("xgHead").onclick = e => { head = !head; e.target.textContent = "Header: " + (head ? "on" : "off"); e.target.classList.toggle("on", head); };
+  document.getElementById("xgClear").onclick = () => { shots = []; g.innerHTML = ""; document.getElementById("xgSum").textContent = "0.00"; document.getElementById("xgN").textContent = 0; };
+})();
+
+/* ---- star schema ---- */
+(() => {
+  const svg = d3.select("#starSvg");
+  const nodes = [
+    { id: "FactTeamMatch", x: 380, y: 210, fact: true, s: "1,520 rows · team × match", d: "One row per team per match, both seasons. Goals, points, shots, xG, matchweek." },
+    { id: "DimTeam", x: 130, y: 80, s: "23 clubs", d: "Club name, colour, final position, Top 6 group." },
+    { id: "DimOpponent", x: 630, y: 80, s: "23 clubs (as opponent)", d: "The same clubs playing the opponent role: lets us filter 'games vs the top 6'." },
+    { id: "DimDate", x: 100, y: 330, s: "699 days", d: "Calendar: year, month, weekday." },
+    { id: "DimMatchweek", x: 380, y: 375, s: "38 rows", d: "Game number 1-38. The x-axis of the title race." },
+    { id: "DimSeason", x: 660, y: 330, s: "2 rows", d: "2024/25 and 2025/26." },
+  ];
+  const c = nodes[0];
+  nodes.slice(1).forEach(n => svg.append("path").attr("class", "rel").attr("d", `M${n.x},${n.y} L${c.x},${c.y}`));
+  nodes.slice(1).forEach(n => {
+    const mx = (n.x + c.x) / 2, my = (n.y + c.y) / 2;
+    svg.append("text").attr("x", n.x + (c.x - n.x) * .18).attr("y", n.y + (c.y - n.y) * .18 - 6).attr("text-anchor", "middle").style("font", "800 14px Inter").style("fill", "#1B1A17").text("1");
+    svg.append("text").attr("x", n.x + (c.x - n.x) * .78).attr("y", n.y + (c.y - n.y) * .78 - 6).attr("text-anchor", "middle").style("font", "800 14px Inter").style("fill", "#DB0007").text("*");
+  });
+  const g = svg.selectAll("g.tbl-node").data(nodes).join("g").attr("class", d => "tbl-node" + (d.fact ? " fact" : "")).attr("transform", d => `translate(${d.x - 90},${d.y - 28})`);
+  g.append("rect").attr("width", 180).attr("height", 56).attr("rx", 10);
+  g.append("text").attr("x", 90).attr("y", 25).attr("text-anchor", "middle").text(d => d.id);
+  g.append("text").attr("class", "s").attr("x", 90).attr("y", 42).attr("text-anchor", "middle").text(d => d.s);
+  g.on("mouseenter", (e, d) => { document.getElementById("starCap").innerHTML = `<b>${d.id}</b> — ${d.d}`; g.style("opacity", x => x === d || x.fact || d.fact ? 1 : .35); })
+   .on("mouseleave", () => g.style("opacity", 1));
+  g.style("opacity", 0).transition().delay((d, i) => i * 150).duration(500).style("opacity", 1);
+})();
+
+/* ---- filter context demo ---- */
+loadData().then(d => {
+  const rows = d.race.arsenal_results.slice(0, 8).map(r => ({ t: "ARS", mw: r.mw, p: r.res === "W" ? 3 : r.res === "D" ? 1 : 0 }));
+  const cityPts = d.race.points.MCI.slice(0, 8).map((v, i, a) => v - (a[i - 1] || 0));
+  cityPts.forEach((p, i) => rows.push({ t: "MCI", mw: i + 1, p }));
+  const grid = document.getElementById("ctxGrid");
+  const draw = (sel) => {
+    grid.innerHTML = `<div class="h">Team</div><div class="h">Matchweek</div><div class="h">Points</div><div class="h">Visible?</div>` +
+      rows.map(r => { const on = sel === "ALL" || r.t === sel; return `<div class="${on ? "on" : ""}">${r.t}</div><div class="${on ? "on" : ""}">${r.mw}</div><div class="${on ? "on" : ""}">${r.p}</div><div class="${on ? "on" : ""}">${on ? "yes" : "no"}</div>`; }).join("");
+    const s = rows.filter(r => sel === "ALL" || r.t === sel).reduce((a, r) => a + r.p, 0);
+    document.getElementById("ctxOut").textContent = s;
+    document.getElementById("ctxNote").textContent = sel === "ALL" ? "(sum of every row: both teams)" : `(sum of the ${sel} rows only, first 8 games)`;
+  };
+  document.querySelectorAll("#ctxButtons button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#ctxButtons button").forEach(x => x.classList.toggle("on", x === b)); draw(b.dataset.t);
+  });
+  draw("ARS");
+});
+</script>
+</body>
+</html>

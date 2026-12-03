@@ -1,0 +1,147 @@
+/// Fact table. One row per goal in 2025/26 (FotMob shot map), with how the goal was created.
+table FactGoal
+	lineageTag: 4a47fb83-959a-54a6-979d-7e70df547a28
+
+	column GoalID
+		dataType: int64
+		isHidden
+		lineageTag: b43e48a6-7bc2-5328-9266-a5022a854346
+		summarizeBy: none
+		sourceColumn: GoalID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MatchID
+		dataType: int64
+		isHidden
+		lineageTag: 37a731a1-2373-5703-b633-1195301b4112
+		summarizeBy: none
+		sourceColumn: MatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		dataType: string
+		lineageTag: 70f4a81f-b071-5ba7-8d77-b1ff0d6ec0ea
+		summarizeBy: none
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 9fe2b651-56b6-5e16-b44c-e9620d527b92
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Matchweek
+		dataType: int64
+		lineageTag: 5c1affc9-de55-5496-bdf9-f847465f9677
+		summarizeBy: none
+		sourceColumn: Matchweek
+
+		annotation SummarizationSetBy = Automatic
+
+	column TeamKey
+		dataType: string
+		isHidden
+		lineageTag: fc5a34b7-596a-5959-9297-5025802efc29
+		summarizeBy: none
+		sourceColumn: TeamKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpponentKey
+		dataType: string
+		isHidden
+		lineageTag: 86daf2a7-8ea0-5c0b-b235-46475e6efb67
+		summarizeBy: none
+		sourceColumn: OpponentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Venue
+		dataType: string
+		lineageTag: 8c42b86d-a833-5a6b-8d4a-ff06fc868023
+		summarizeBy: none
+		sourceColumn: Venue
+
+		annotation SummarizationSetBy = Automatic
+
+	column Scorer
+		dataType: string
+		lineageTag: 4f14a5fa-b5b5-5467-b0d5-789bae777669
+		summarizeBy: none
+		sourceColumn: Scorer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minute
+		dataType: int64
+		lineageTag: ab3bba18-6b5a-5202-b1f5-94aa18e4d297
+		summarizeBy: none
+		sourceColumn: Minute
+
+		annotation SummarizationSetBy = Automatic
+
+	column SituationKey
+		dataType: string
+		isHidden
+		lineageTag: 7d6f6df9-a0e0-56f5-9c40-792f8de34cad
+		summarizeBy: none
+		sourceColumn: SituationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShotType
+		dataType: string
+		lineageTag: 0a949c65-37fb-53fb-aaea-09225118b1ea
+		summarizeBy: none
+		sourceColumn: ShotType
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOwnGoal
+		dataType: int64
+		lineageTag: d57d25c1-563e-567d-be8f-851e15d03136
+		summarizeBy: none
+		sourceColumn: IsOwnGoal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shot_xG
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6c46aad7-01a1-5db5-a027-66c74d493a52
+		summarizeBy: sum
+		sourceColumn: Shot_xG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactGoal = m
+		mode: import
+		source =
+				let
+				    Source = fnReadCsv("fotmob_goals_2526.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"MatchID", Int64.Type}, {"TeamId", Int64.Type}, {"Player", type text}, {"Minute", Int64.Type}, {"Situation", type text}, {"ShotType", type text}, {"IsOwnGoal", Int64.Type}}),
+				    TypedXg = Table.TransformColumnTypes(Typed, {{"Shot_xG", type number}}, "en-US"),
+				    MatchTeams = Table.SelectColumns(FotMob_Matches, {"MatchID", "HomeTeamId", "AwayTeamId"}),
+				    MergedMatch = Table.ExpandTableColumn(Table.NestedJoin(TypedXg, {"MatchID"}, MatchTeams, {"MatchID"}, "M", JoinKind.LeftOuter), "M", {"HomeTeamId", "AwayTeamId"}),
+				    // FotMob stores an own goal under the team of the player who scored it; the goal counts for the other team.
+				    AddedBenefitTeam = Table.AddColumn(MergedMatch, "BenefitTeamId", each if [IsOwnGoal] = 1 then (if [TeamId] = [HomeTeamId] then [AwayTeamId] else [HomeTeamId]) else [TeamId], Int64.Type),
+				    Codes = Table.SelectColumns(TeamLookup, {"FotMobTeamId", "Code"}),
+				    MappedTeam = Table.ExpandTableColumn(Table.NestedJoin(AddedBenefitTeam, {"BenefitTeamId"}, Codes, {"FotMobTeamId"}, "T", JoinKind.LeftOuter), "T", {"Code"}, {"TeamKey"}),
+				    AddedSituationKey = Table.AddColumn(MappedTeam, "SituationKey", each if [IsOwnGoal] = 1 then "OwnGoal" else [Situation], type text),
+				    TeamGames = Table.SelectColumns(Table.SelectRows(FactTeamMatch, each [MatchID] <> null), {"MatchID", "TeamKey", "Season", "Date", "Matchweek", "OpponentKey", "Venue"}),
+				    MergedGame = Table.ExpandTableColumn(Table.NestedJoin(AddedSituationKey, {"MatchID", "TeamKey"}, TeamGames, {"MatchID", "TeamKey"}, "G", JoinKind.LeftOuter), "G", {"Season", "Date", "Matchweek", "OpponentKey", "Venue"}),
+				    Renamed = Table.RenameColumns(MergedGame, {{"Player", "Scorer"}}),
+				    Kept = Table.SelectColumns(Renamed, {"MatchID", "Season", "Date", "Matchweek", "TeamKey", "OpponentKey", "Venue", "Scorer", "Minute", "SituationKey", "ShotType", "IsOwnGoal", "Shot_xG"}),
+				    AddedId = Table.AddIndexColumn(Kept, "GoalID", 1, 1, Int64.Type)
+				in
+				    AddedId
+
+	annotation PBI_ResultType = Table
+

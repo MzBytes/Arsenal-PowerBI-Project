@@ -1,0 +1,40 @@
+/// Dimension. The two seasons compared.
+table DimSeason
+	lineageTag: ea74e341-ac73-5c03-bc8d-b5291706ab3e
+
+	column Season
+		dataType: string
+		lineageTag: 93803feb-8127-58c9-aecc-35e77a48ab94
+		summarizeBy: none
+		sourceColumn: Season
+		sortByColumn: SeasonOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SeasonOrder
+		dataType: int64
+		isHidden
+		lineageTag: 8c633740-24ea-5746-bf59-4cb795619bed
+		summarizeBy: none
+		sourceColumn: SeasonOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column ArsenalFinish
+		dataType: string
+		lineageTag: 891a49a5-7d21-5551-afe1-f7af6ba19b3b
+		summarizeBy: none
+		sourceColumn: ArsenalFinish
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSeason = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Season = text, SeasonOrder = Int64.Type, ArsenalFinish = text], {{"2024/25", 1, "2nd (74 pts)"}, {"2025/26", 2, "Champions (85 pts)"}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report tour · The Title Season</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .page-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; align-items: start; padding: 50px 0; border-top: 1px solid var(--line); }
+  .page-row:first-of-type { border-top: 0; }
+  @media (max-width: 960px) { .page-row { grid-template-columns: 1fr; } }
+  .page-row .shot-wrap { position: sticky; top: 90px; }
+  .page-row img { border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); background: #fff; cursor: zoom-in; }
+  .vis-list { list-style: none; padding: 0; margin: 0; }
+  .vis-list li { padding: 8px 0; border-top: 1px dashed var(--line); font-size: 15px; }
+  .vis-list li b { font-family: var(--mono); font-size: 13px; background: var(--paper-2); padding: 2px 6px; border-radius: 5px; margin-right: 6px; }
+  .lightbox { position: fixed; inset: 0; background: rgba(20,19,17,.92); display: none; place-items: center; z-index: 300; padding: 30px; cursor: zoom-out; }
+  .lightbox.on { display: grid; }
+  .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; }
+  .req { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .req .card { padding: 16px 18px; }
+  .req .ok { color: #1e5b3a; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<section class="hero" style="padding-bottom:30px">
+  <div class="wrap narrow">
+    <div class="eyebrow">Stop 4 of 5</div>
+    <h1 style="font-size:clamp(40px,6vw,76px)">Report tour.</h1>
+    <p class="lede">Every page of <code>Football_DataVizProject_PowerBI.pbix</code>, what each visual is built from, and how it ticks the brief's boxes. Click a screenshot to enlarge it.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Brief checklist</div><h2>Requirements → where they are met</h2>
+    <div class="req mt2">
+      <div class="card"><span class="ok">✓</span> <b>Power Query cleaning</b><br><span class="muted">13 steps, Matchweek created in Power Query</span></div>
+      <div class="card"><span class="ok">✓</span> <b>Star schema</b> ≥1 fact, ≥2 dims<br><span class="muted">4 facts, 7 dimensions, 19 relationships</span></div>
+      <div class="card"><span class="ok">✓</span> <b>DAX incl. running totals &amp; rankings</b><br><span class="muted">86 measures: Running Points, League Position, Goals Against Rank…</span></div>
+      <div class="card"><span class="ok">✓</span> <b>≥ 5 pages, ≥ 20 visuals</b><br><span class="muted">11 pages, 78 data visuals</span></div>
+      <div class="card"><span class="ok">✓</span> <b>≥ 6 visual types</b><br><span class="muted">card, line, bar/column, scatter, table/matrix, treemap, gauge, decomposition tree, donut</span></div>
+      <div class="card"><span class="ok">✓</span> <b>Finding titles, one theme</b><br><span class="muted">"Arsenal conceded 27: 8 fewer…", theme Arsenal Story</span></div>
+      <div class="card"><span class="ok">✓</span> <b>≥ 3 slicers</b><br><span class="muted">Club, Season, Goal type, Venue, Position, Opponent group</span></div>
+      <div class="card"><span class="ok">✓</span> <b>Drill-through page</b><br><span class="muted">Player profile (DimPlayer[Player])</span></div>
+      <div class="card"><span class="ok">✓</span> <b>Custom tooltip page</b><br><span class="muted">Match tooltip on the title race</span></div>
+      <div class="card"><span class="ok">✓</span> <b>Buttons + bookmark</b><br><span class="muted">Navigation bar on every page; bookmarks "Arsenal vs City" / "Whole top 4"</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap" id="pages"></div>
+</section>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<script src="assets/site.js"></script>
+<script>
+const PAGES = [
+  ["home", "Home", "The question, the answer box, five KPI cards, the final table and buttons to every question.",
+    [["card ×5", "Points, Record W-D-L, Goals For, Goals Against, Clean Sheets (page filter Season = 2025/26)."], ["table", "Final table: DimTeam[FinalPosition], Team + measures P W D L GF GA GD Pts, sorted by Points."], ["buttons", "Page navigation to the 8 question pages."]]],
+  ["race", "1 · Title race", "Running points of the final top four, Arsenal's league position each week, and the two bookmarks.",
+    [["line", "DimMatchweek[Matchweek] × [Running Points], legend DimTeam[Team], visual filter IsTop4 = Top 4. Tooltip: Match tooltip page."], ["line", "[League Position] for Arsenal, Y axis inverted (1 at the top)."], ["card ×3", "[Weeks Top of the Table] = 32, [Top for Good from Matchweek] = 34, [Points] = 85."], ["slicer", "DimTeam[Team]."], ["bookmarks", "Arsenal vs City · Whole top 4."]]],
+  ["attack", "2 · Attack & defence", "Arsenal's attack was 2nd, their defence 1st by a distance.",
+    [["bar", "[Goals Against] by club, ascending, Arsenal in red."], ["scatter", "[Goals For] × [Goals Against] per club."], ["column ×2", "Arsenal vs [League Avg …] and [Top 4 Avg …] (AVERAGEX)."], ["card ×4", "Goals For / Against and their RANKX ranks."], ["slicer", "DimSeason[Season]."]]],
+  ["xg", "3 · Expected goals", "xG vs xGA for every club; Arsenal's goals and xG accumulating; finishing above/below xG.",
+    [["scatter", "[xG] × [xGA] per club."], ["line ×2", "[Running Goals For] vs [Running xG]; [Running Goals Against] vs [Running xGA] (Arsenal)."], ["bar", "[Goals minus xG] per club."], ["card ×4", "xG, Goals minus xG, xGA, Goals Prevented."]]],
+  ["setpieces", "4 · Set pieces", "How Arsenal's goals were created, and set-piece goals for every club.",
+    [["donut", "[Goals Scored (events)] by DimSituation[SituationGroup] (Arsenal)."], ["treemap", "Same by DimSituation[Situation]: Corner 17…"], ["bar", "[Set-Piece Goals] per club."], ["card ×4", "Set-piece goals, share, open-play goals, set-piece goals conceded."], ["slicer", "DimSituation[SituationGroup] (goal type)."]]],
+  ["homeaway", "5 · Home & away", "Points by venue for both seasons; the only page without the 2025/26 page filter.",
+    [["column", "[Points] by Venue, legend Season."], ["gauge", "[Home Points] with maximum [Max Home Points] = 57."], ["matrix", "Season × Venue: W, D, L, Pts."], ["column", "Points in each of the 38 games, coloured by venue."], ["slicer", "FactTeamMatch[Venue]."]]],
+  ["players", "6 · Key players", "Goals, assists, clean sheets and minutes. Right-click a player → Drill through → Player profile.",
+    [["bar ×3", "[Player Goals], [Player Assists], [Player Clean Sheets] by DimPlayer[Player]."], ["treemap", "[Minutes] by DimPlayer[PositionName]."], ["table", "Player, Apps, Mins, G, A, CS, sorted by minutes."], ["slicer", "DimPlayer[PositionName]."]]],
+  ["biggames", "7 · Big games", "Points per game against the top 6 vs the rest, results vs each top-6 club, where points were dropped.",
+    [["column", "[Points per Game] by DimOpponent[OpponentGroup]."], ["matrix", "Opponent × Venue showing the score (top 6 only)."], ["decomposition tree", "[Points Dropped] → OpponentGroup → Venue → Opponent."], ["column", "[PPG vs Rest] for the top-6 clubs."], ["slicer", "DimOpponent[OpponentGroup]."]]],
+  ["extra", "8 · Our questions", "Clean sheets, winning margins and points through the season.",
+    [["card ×2", "[Points from Clean Sheets] = 53, [Share of Points from Clean Sheets] = 62%."], ["column", "Games by FactTeamMatch[Margin] (built in Power Query)."], ["column", "[Points per Game] by DimDate[MonthYear]."], ["table", "All 38 games with score, result, xG and xGA."]]],
+  ["player", "Player profile (drill-through)", "Hidden page reached by right-click → Drill through on any visual that shows players.",
+    [["card ×6", "Apps, Minutes, Goals, Assists, Clean sheets, Avg rating for the chosen player."], ["line", "[Running Player Goals] by matchweek."], ["table", "His matches: FixtureLabel, minutes, G, A, xG, rating."], ["button", "Back to Key players."]]],
+  ["tooltip", "Match tooltip", "A 320×232 tooltip page shown when hovering Arsenal's league-position line on the title race.",
+    [["card ×5", "[Tooltip Match Text] (e.g. 'at Man City 1-2'), xG, xGA, Points, Running Points."]]],
+];
+document.getElementById("pages").innerHTML = PAGES.map(([k, t, d, vis]) => `
+  <div class="page-row reveal">
+    <div class="shot-wrap"><img src="assets/img/pbi-${k}.jpg" alt="Power BI page: ${t}" loading="lazy"></div>
+    <div><div class="eyebrow">Power BI page</div><h3>${t}</h3><p>${d}</p>
+      <ul class="vis-list">${vis.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ul></div>
+  </div>`).join("");
+document.querySelectorAll(".page-row").forEach(el => new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { el.classList.add("in"); o.disconnect(); } }), { threshold: .1 }).observe(el));
+const lb = document.getElementById("lb");
+document.addEventListener("click", e => { if (e.target.matches(".page-row img")) { lb.querySelector("img").src = e.target.src; lb.classList.add("on"); } });
+lb.onclick = () => lb.classList.remove("on");
+</script>
+</body>
+</html>

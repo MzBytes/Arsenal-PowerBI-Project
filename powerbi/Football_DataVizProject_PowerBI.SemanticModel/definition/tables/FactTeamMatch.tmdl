@@ -1,0 +1,285 @@
+/// Fact table. One row per team per match, both seasons (2 x 380 matches x 2 teams = 1,520 rows).
+table FactTeamMatch
+	lineageTag: 6f2975b1-b9f8-520f-8435-0fcff01a5b96
+
+	column TeamMatchKey
+		dataType: string
+		isHidden
+		lineageTag: 5d59823a-f6c4-57fa-a332-a835ddec94c9
+		summarizeBy: none
+		sourceColumn: TeamMatchKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MatchKey
+		dataType: string
+		isHidden
+		lineageTag: 4b0cb3dc-b11e-5288-a48c-383156158e3e
+		summarizeBy: none
+		sourceColumn: MatchKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MatchID
+		dataType: int64
+		isHidden
+		lineageTag: 53aef3b7-7fe1-58b9-a528-1aa4e22c4ef0
+		summarizeBy: none
+		sourceColumn: MatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		dataType: string
+		lineageTag: 8590932b-7ad2-5ac4-8428-45d6e14363eb
+		summarizeBy: none
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: c63ef1ee-4012-5c8f-9268-b6cb14efcfe8
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Time
+		dataType: string
+		lineageTag: 57cd6489-df50-5614-82ea-d994b6b4bad6
+		summarizeBy: none
+		sourceColumn: Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column Matchweek
+		dataType: int64
+		lineageTag: ca4fb5a6-6e4e-54dc-a975-7924d08aa288
+		summarizeBy: none
+		sourceColumn: Matchweek
+
+		annotation SummarizationSetBy = Automatic
+
+	column TeamKey
+		dataType: string
+		isHidden
+		lineageTag: 831a5cce-2b91-569d-9210-9edcfaaf6522
+		summarizeBy: none
+		sourceColumn: TeamKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpponentKey
+		dataType: string
+		isHidden
+		lineageTag: 2dc9a58e-bb39-55a5-91d3-b98744c054c7
+		summarizeBy: none
+		sourceColumn: OpponentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeKey
+		dataType: string
+		isHidden
+		lineageTag: ff48c415-89a6-57c7-bea0-e4556ba1b4b8
+		summarizeBy: none
+		sourceColumn: HomeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AwayKey
+		dataType: string
+		isHidden
+		lineageTag: d5d83865-84e8-5761-8c19-2435ea286f6a
+		summarizeBy: none
+		sourceColumn: AwayKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Venue
+		dataType: string
+		lineageTag: 06591835-8ffd-5d13-8a0e-7ec963d082f2
+		summarizeBy: none
+		sourceColumn: Venue
+
+		annotation SummarizationSetBy = Automatic
+
+	column Result
+		dataType: string
+		lineageTag: c7351d91-4ed8-5e78-b240-96f7f5d6de2f
+		summarizeBy: none
+		sourceColumn: Result
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score
+		dataType: string
+		lineageTag: d95f0213-8277-54ae-9604-fa8714156258
+		summarizeBy: none
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column FixtureLabel
+		dataType: string
+		lineageTag: 5abf1eac-4c2b-56fa-af2a-cbd61a22a1ec
+		summarizeBy: none
+		sourceColumn: FixtureLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Margin
+		dataType: string
+		lineageTag: 7d2378e5-781f-57e7-8cb4-dc55974f8ff5
+		summarizeBy: none
+		sourceColumn: Margin
+		sortByColumn: MarginOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column MarginOrder
+		dataType: int64
+		isHidden
+		lineageTag: e44cf55b-d5e9-57e6-911a-919145a1e2fa
+		summarizeBy: none
+		sourceColumn: MarginOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column GoalsFor
+		dataType: int64
+		lineageTag: bd4ad7d9-fa62-5af1-a5d4-385dbe6901a9
+		summarizeBy: sum
+		sourceColumn: GoalsFor
+
+		annotation SummarizationSetBy = Automatic
+
+	column GoalsAgainst
+		dataType: int64
+		lineageTag: 6d45df74-3f82-5126-ae44-760148f42b83
+		summarizeBy: sum
+		sourceColumn: GoalsAgainst
+
+		annotation SummarizationSetBy = Automatic
+
+	column Points
+		dataType: int64
+		lineageTag: 562886ae-b66a-587f-8635-5811ac78a3b2
+		summarizeBy: sum
+		sourceColumn: Points
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shots
+		dataType: int64
+		lineageTag: b4d9a834-f66b-5e31-90ac-40c177ed9c25
+		summarizeBy: sum
+		sourceColumn: Shots
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShotsAgainst
+		dataType: int64
+		lineageTag: 91ebf6f6-fd66-5db5-b3d0-70988306f422
+		summarizeBy: sum
+		sourceColumn: ShotsAgainst
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShotsOnTarget
+		dataType: int64
+		lineageTag: f6ce161e-db10-5d1b-a22f-4d280df448cd
+		summarizeBy: sum
+		sourceColumn: ShotsOnTarget
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShotsOnTargetAgainst
+		dataType: int64
+		lineageTag: 3cec436c-bc21-5d62-96d8-036a8e4e64cd
+		summarizeBy: sum
+		sourceColumn: ShotsOnTargetAgainst
+
+		annotation SummarizationSetBy = Automatic
+
+	column Corners
+		dataType: int64
+		lineageTag: 1baae70c-6166-5dd3-bf55-e4ef20aa36b6
+		summarizeBy: sum
+		sourceColumn: Corners
+
+		annotation SummarizationSetBy = Automatic
+
+	column YellowCards
+		dataType: int64
+		lineageTag: 78ac9eea-6a08-5ead-a83a-f43b29dc358d
+		summarizeBy: sum
+		sourceColumn: YellowCards
+
+		annotation SummarizationSetBy = Automatic
+
+	column RedCards
+		dataType: int64
+		lineageTag: 520e0655-4da9-5e19-bdf1-cf046da6a628
+		summarizeBy: sum
+		sourceColumn: RedCards
+
+		annotation SummarizationSetBy = Automatic
+
+	column xG
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0c0f8c20-3690-540b-818e-04821d4eb541
+		summarizeBy: sum
+		sourceColumn: xG
+
+		annotation SummarizationSetBy = Automatic
+
+	column xGA
+		dataType: double
+		formatString: 0.00
+		lineageTag: 2d8804ae-d799-5cca-a6fe-31654a341c4a
+		summarizeBy: sum
+		sourceColumn: xGA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Possession
+		dataType: int64
+		lineageTag: c4d70cde-5acf-5917-9a7a-ac4fcfbadf78
+		summarizeBy: sum
+		sourceColumn: Possession
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactTeamMatch = m
+		mode: import
+		source =
+				let
+				    Source = Results_Long,
+				    XgPerMatch = Table.SelectColumns(FotMob_Matches, {"Season", "HomeKey", "AwayKey", "MatchID", "Home_xG", "Away_xG", "HomePossession", "AwayPossession"}),
+				    // A home team meets each away team once per season, so Season + HomeKey + AwayKey identifies a match in both sources.
+				    MergedXg = Table.NestedJoin(Source, {"Season", "HomeKey", "AwayKey"}, XgPerMatch, {"Season", "HomeKey", "AwayKey"}, "FM", JoinKind.LeftOuter),
+				    ExpandedXg = Table.ExpandTableColumn(MergedXg, "FM", {"MatchID", "Home_xG", "Away_xG", "HomePossession", "AwayPossession"}),
+				    AddedXg = Table.AddColumn(ExpandedXg, "xG", each if [Venue] = "Home" then [Home_xG] else [Away_xG], type nullable number),
+				    AddedXga = Table.AddColumn(AddedXg, "xGA", each if [Venue] = "Home" then [Away_xG] else [Home_xG], type nullable number),
+				    AddedPossession = Table.AddColumn(AddedXga, "Possession", each if [Venue] = "Home" then [HomePossession] else [AwayPossession], Int64.Type),
+				    RemovedHelpers = Table.RemoveColumns(AddedPossession, {"Home_xG", "Away_xG", "HomePossession", "AwayPossession"}),
+				    AddedMatchKey = Table.AddColumn(RemovedHelpers, "MatchKey", each [Season] & "-" & [HomeKey] & "-" & [AwayKey], type text),
+				    AddedTeamMatchKey = Table.AddColumn(AddedMatchKey, "TeamMatchKey", each [MatchKey] & "-" & [TeamKey], type text),
+				    AddedScore = Table.AddColumn(AddedTeamMatchKey, "Score", each Text.From([GoalsFor]) & "-" & Text.From([GoalsAgainst]), type text),
+				    AddedFixture = Table.AddColumn(AddedScore, "FixtureLabel", each "MW" & Text.PadStart(Text.From([Matchweek]), 2, "0") & " " & (if [Venue] = "Home" then "vs " else "at ") & [OpponentKey], type text),
+				    AddedMargin = Table.AddColumn(AddedFixture, "Margin", each
+				        let d = [GoalsFor] - [GoalsAgainst] in
+				        if d >= 3 then "Won by 3+" else if d = 2 then "Won by 2" else if d = 1 then "Won by 1" else if d = 0 then "Draw" else if d = -1 then "Lost by 1" else "Lost by 2+", type text),
+				    AddedMarginOrder = Table.AddColumn(AddedMargin, "MarginOrder", each
+				        let d = [GoalsFor] - [GoalsAgainst] in
+				        if d >= 3 then 1 else if d = 2 then 2 else if d = 1 then 3 else if d = 0 then 4 else if d = -1 then 5 else 6, Int64.Type),
+				    Typed = Table.TransformColumnTypes(AddedMarginOrder, {{"MatchID", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

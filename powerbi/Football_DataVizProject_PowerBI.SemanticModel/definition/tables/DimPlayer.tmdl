@@ -1,0 +1,63 @@
+/// Dimension. One row per Arsenal player used in the 2025/26 league season.
+table DimPlayer
+	lineageTag: 9dfe1833-e46a-57ef-84a2-b11ee47b12a4
+
+	column PlayerID
+		dataType: int64
+		lineageTag: e103031a-52b4-55c9-8ea2-9a4ba7d82350
+		summarizeBy: none
+		sourceColumn: PlayerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Player
+		dataType: string
+		lineageTag: 337ee05f-4815-55d1-9708-e9d3a18d65fc
+		summarizeBy: none
+		sourceColumn: Player
+
+		annotation SummarizationSetBy = Automatic
+
+	column Position
+		dataType: string
+		lineageTag: 21666411-9c9e-5842-bc3f-ad6457f26ce9
+		summarizeBy: none
+		sourceColumn: Position
+		sortByColumn: PositionOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column PositionOrder
+		dataType: int64
+		isHidden
+		lineageTag: f030a8cb-0eee-53e8-a7b9-7408c2386d5c
+		summarizeBy: none
+		sourceColumn: PositionOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column PositionName
+		dataType: string
+		lineageTag: 5afea399-b368-56fd-8f90-023af2051a94
+		summarizeBy: none
+		sourceColumn: PositionName
+		sortByColumn: PositionOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPlayer = m
+		mode: import
+		source =
+				let
+				    Source = fnReadCsv("fotmob_arsenal_player_match.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"PlayerID", Int64.Type}, {"Player", type text}, {"Position", type text}}),
+				    Kept = Table.SelectColumns(Typed, {"PlayerID", "Player", "Position"}),
+				    // A player can be listed in different positions in different games: keep the one he played most often.
+				    Grouped = Table.Group(Kept, {"PlayerID"}, {{"Player", each List.First([Player]), type text}, {"Position", each List.Mode([Position]), type text}}),
+				    AddedOrder = Table.AddColumn(Grouped, "PositionOrder", each if [Position] = "GK" then 1 else if [Position] = "DEF" then 2 else if [Position] = "MID" then 3 else 4, Int64.Type),
+				    AddedName = Table.AddColumn(AddedOrder, "PositionName", each if [Position] = "GK" then "Goalkeeper" else if [Position] = "DEF" then "Defender" else if [Position] = "MID" then "Midfielder" else "Forward", type text)
+				in
+				    AddedName
+
+	annotation PBI_ResultType = Table
+

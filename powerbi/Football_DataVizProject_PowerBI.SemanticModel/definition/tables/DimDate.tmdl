@@ -1,0 +1,97 @@
+/// Dimension. Calendar from 1 Aug 2024 to 30 Jun 2026 (marked as the model's date table).
+table DimDate
+	lineageTag: a088a4a4-a4eb-5b52-b8c6-28d551f3f5ae
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: f9f2510d-c89d-5949-a107-b08c6dae8b3a
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		lineageTag: 1ebe34fd-8673-5591-80df-0f2c4672babf
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		isHidden
+		lineageTag: 63711c7a-d9f3-5abd-a776-75448d668235
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 9c843152-61a2-56b9-872b-bdffd14e5c13
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear
+		dataType: string
+		lineageTag: 8c42fcc9-a9f0-5977-8ee0-2792d68d3c3b
+		summarizeBy: none
+		sourceColumn: MonthYear
+		sortByColumn: MonthYearSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYearSort
+		dataType: int64
+		isHidden
+		lineageTag: 0328f3fe-7259-59bb-bffc-cb8d4077ff7e
+		summarizeBy: none
+		sourceColumn: MonthYearSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		dataType: string
+		lineageTag: e4d28514-57c8-5735-9ed9-ee6614d359f4
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: WeekdayNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayNumber
+		dataType: int64
+		isHidden
+		lineageTag: f3cf5592-e73e-5e43-ae13-c32cad4ec27a
+		summarizeBy: none
+		sourceColumn: WeekdayNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2024, 8, 1),
+				    EndDate = #date(2026, 6, 30),
+				    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+				    AsTable = Table.FromList(Dates, Splitter.SplitByNothing(), type table [Date = date]),
+				    AddedYear = Table.AddColumn(AsTable, "Year", each Date.Year([Date]), Int64.Type),
+				    AddedMonthNumber = Table.AddColumn(AddedYear, "MonthNumber", each Date.Month([Date]), Int64.Type),
+				    AddedMonth = Table.AddColumn(AddedMonthNumber, "Month", each Date.ToText([Date], "MMM", "en-GB"), type text),
+				    AddedMonthYear = Table.AddColumn(AddedMonth, "MonthYear", each Date.ToText([Date], "MMM yyyy", "en-GB"), type text),
+				    AddedMonthYearSort = Table.AddColumn(AddedMonthYear, "MonthYearSort", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type),
+				    AddedWeekday = Table.AddColumn(AddedMonthYearSort, "Weekday", each Date.ToText([Date], "ddd", "en-GB"), type text),
+				    AddedWeekdayNumber = Table.AddColumn(AddedWeekday, "WeekdayNumber", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type)
+				in
+				    AddedWeekdayNumber
+
+	annotation PBI_ResultType = Table
+

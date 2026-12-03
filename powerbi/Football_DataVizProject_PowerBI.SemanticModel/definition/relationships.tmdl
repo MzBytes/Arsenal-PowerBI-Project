@@ -1,0 +1,76 @@
+relationship 3d850c9c-c0d9-57ef-bfbc-9bcfc54682cf
+	fromColumn: FactTeamMatch.TeamKey
+	toColumn: DimTeam.TeamKey
+
+relationship 40f2d693-8d28-5f38-ae34-21d18d3d5fc7
+	fromColumn: FactTeamMatch.OpponentKey
+	toColumn: DimOpponent.OpponentKey
+
+relationship 430cf99a-089a-5b19-842c-5a4dc31ac623
+	fromColumn: FactTeamMatch.Date
+	toColumn: DimDate.Date
+
+relationship dda3cfe5-6d69-5266-b97d-b066e4e86fc3
+	fromColumn: FactTeamMatch.Matchweek
+	toColumn: DimMatchweek.Matchweek
+
+relationship 31b8c675-9268-5c61-a357-9be041f037b1
+	fromColumn: FactTeamMatch.Season
+	toColumn: DimSeason.Season
+
+relationship 6f21a2be-9cc1-5ab4-ac25-5b5e005860a2
+	fromColumn: FactGoal.TeamKey
+	toColumn: DimTeam.TeamKey
+
+relationship 3dd393c2-4161-5a38-8c0e-39a33afdf4d9
+	fromColumn: FactGoal.OpponentKey
+	toColumn: DimOpponent.OpponentKey
+
+relationship c5662a58-3caf-5098-bb00-ff364994f8d7
+	fromColumn: FactGoal.Date
+	toColumn: DimDate.Date
+
+relationship c393e3fd-26df-5af2-a4c7-dee1aa81d9b6
+	fromColumn: FactGoal.Matchweek
+	toColumn: DimMatchweek.Matchweek
+
+relationship 6b269539-e4c2-50b9-bba0-768d58905d87
+	fromColumn: FactGoal.Season
+	toColumn: DimSeason.Season
+
+relationship 6c665c5b-0d5a-5245-b253-c898c5dda80b
+	fromColumn: FactGoal.SituationKey
+	toColumn: DimSituation.SituationKey
+
+relationship 9d1f18f9-4309-5399-a4c4-d7dba61a6216
+	fromColumn: FactPlayerMatch.PlayerID
+	toColumn: DimPlayer.PlayerID
+
+relationship 33c2e6d5-327a-5456-8611-138ace2e0831
+	fromColumn: FactPlayerMatch.TeamKey
+	toColumn: DimTeam.TeamKey
+
+relationship 7fd600c6-573c-5be2-9305-fadfc50c95a2
+	fromColumn: FactPlayerMatch.OpponentKey
+	toColumn: DimOpponent.OpponentKey
+
+relationship 986f512d-84e0-53f6-b05f-74f7807f666f
+	fromColumn: FactPlayerMatch.Date
+	toColumn: DimDate.Date
+
+relationship 1407a8b3-8cae-5bc1-babc-5b2447f16c61
+	fromColumn: FactPlayerMatch.Matchweek
+	toColumn: DimMatchweek.Matchweek
+
+relationship 6a6c6cfb-38a5-554f-ab14-63d1a65b25ca
+	fromColumn: FactPlayerMatch.Season
+	toColumn: DimSeason.Season
+
+relationship bb3839d5-a5f8-5c56-9823-f388c876a000
+	fromColumn: FactTeamSeason.TeamKey
+	toColumn: DimTeam.TeamKey
+
+relationship 8b304289-a486-5bc5-962b-10bb66107d58
+	fromColumn: FactTeamSeason.Season
+	toColumn: DimSeason.Season
+

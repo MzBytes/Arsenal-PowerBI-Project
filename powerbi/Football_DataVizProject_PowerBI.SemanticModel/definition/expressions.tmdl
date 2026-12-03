@@ -1,0 +1,94 @@
+/// Folder that holds the raw CSV files. Change this one value if the project folder moves.
+expression DataFolder = "D:\College Projects\Arsenal-PowerBI-Project\data\raw\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: df27c706-ff09-4293-9c9d-f99243a090d5
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+/// Reads one CSV from DataFolder as UTF-8 and promotes the first row to headers.
+expression fnReadCsv =
+		(fileName as text) as table =>
+		let
+		    Source = Csv.Document(File.Contents(DataFolder & fileName), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		    PromotedHeaders
+	lineageTag: 5b6adaba-f3a3-4232-8b7e-f28a48f5efcb
+	queryGroup: Functions
+
+	annotation PBI_ResultType = Function
+
+/// Hand-made lookup that links the team names used by football-data.co.uk and by FotMob to one 3-letter code.
+expression TeamLookup =
+		let
+		    Source = fnReadCsv("team_lookup.csv"),
+		    Typed = Table.TransformColumnTypes(Source, {{"FootballDataName", type text}, {"FotMobName", type text}, {"FotMobTeamId", Int64.Type}, {"ShortName", type text}, {"Code", type text}, {"Colour", type text}}),
+		    Trimmed = Table.TransformColumns(Typed, {{"FootballDataName", Text.Trim, type text}, {"FotMobName", Text.Trim, type text}})
+		in
+		    Trimmed
+	lineageTag: d40f1158-a498-4dfa-a1a1-61ef1356fa3e
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// Both seasons of results from football-data.co.uk, turned from one row per match into one row per team per match, with the Matchweek column (each team's game number 1-38 in date order).
+expression Results_Long =
+		let
+		    LoadSeason = (fileName as text, season as text) as table =>
+		        let
+		            Raw = fnReadCsv(fileName),
+		            KeptColumns = Table.SelectColumns(Raw, {"Date", "Time", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "HS", "AS", "HST", "AST", "HC", "AC", "HY", "AY", "HR", "AR"}),
+		            RemovedBlankRows = Table.SelectRows(KeptColumns, each [HomeTeam] <> null and Text.Trim([HomeTeam]) <> ""),
+		            TypedDate = Table.TransformColumnTypes(RemovedBlankRows, {{"Date", type date}}, "en-GB"),
+		            TypedNumbers = Table.TransformColumnTypes(TypedDate, {{"FTHG", Int64.Type}, {"FTAG", Int64.Type}, {"HS", Int64.Type}, {"AS", Int64.Type}, {"HST", Int64.Type}, {"AST", Int64.Type}, {"HC", Int64.Type}, {"AC", Int64.Type}, {"HY", Int64.Type}, {"AY", Int64.Type}, {"HR", Int64.Type}, {"AR", Int64.Type}, {"Time", type text}, {"HomeTeam", type text}, {"AwayTeam", type text}}),
+		            AddedSeason = Table.AddColumn(TypedNumbers, "Season", each season, type text)
+		        in
+		            AddedSeason,
+		    Matches = Table.Combine({LoadSeason("E0_2526.csv", "2025/26"), LoadSeason("E0_2425.csv", "2024/25")}),
+		    KeepMatchTeams = Table.AddColumn(Table.AddColumn(Matches, "MatchHome", each [HomeTeam], type text), "MatchAway", each [AwayTeam], type text),
+		    HomeView = Table.AddColumn(
+		        Table.RenameColumns(
+		            Table.SelectColumns(KeepMatchTeams, {"Season", "Date", "Time", "MatchHome", "MatchAway", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "HS", "AS", "HST", "AST", "HC", "HY", "HR"}),
+		            {{"HomeTeam", "Team"}, {"AwayTeam", "Opponent"}, {"FTHG", "GoalsFor"}, {"FTAG", "GoalsAgainst"}, {"HS", "Shots"}, {"AS", "ShotsAgainst"}, {"HST", "ShotsOnTarget"}, {"AST", "ShotsOnTargetAgainst"}, {"HC", "Corners"}, {"HY", "YellowCards"}, {"HR", "RedCards"}}),
+		        "Venue", each "Home", type text),
+		    AwayView = Table.AddColumn(
+		        Table.RenameColumns(
+		            Table.SelectColumns(KeepMatchTeams, {"Season", "Date", "Time", "MatchHome", "MatchAway", "AwayTeam", "HomeTeam", "FTAG", "FTHG", "AS", "HS", "AST", "HST", "AC", "AY", "AR"}),
+		            {{"AwayTeam", "Team"}, {"HomeTeam", "Opponent"}, {"FTAG", "GoalsFor"}, {"FTHG", "GoalsAgainst"}, {"AS", "Shots"}, {"HS", "ShotsAgainst"}, {"AST", "ShotsOnTarget"}, {"HST", "ShotsOnTargetAgainst"}, {"AC", "Corners"}, {"AY", "YellowCards"}, {"AR", "RedCards"}}),
+		        "Venue", each "Away", type text),
+		    TeamRows = Table.Combine({HomeView, AwayView}),
+		    AddedPoints = Table.AddColumn(TeamRows, "Points", each if [GoalsFor] > [GoalsAgainst] then 3 else if [GoalsFor] = [GoalsAgainst] then 1 else 0, Int64.Type),
+		    AddedResult = Table.AddColumn(AddedPoints, "Result", each if [Points] = 3 then "W" else if [Points] = 1 then "D" else "L", type text),
+		    GroupedByTeam = Table.Group(AddedResult, {"Season", "Team"}, {{"Games", each Table.AddIndexColumn(Table.Sort(_, {{"Date", Order.Ascending}, {"Time", Order.Ascending}}), "Matchweek", 1, 1, Int64.Type), type table}}),
+		    ExpandedGames = Table.ExpandTableColumn(GroupedByTeam, "Games", {"Date", "Time", "MatchHome", "MatchAway", "Opponent", "Venue", "GoalsFor", "GoalsAgainst", "Shots", "ShotsAgainst", "ShotsOnTarget", "ShotsOnTargetAgainst", "Corners", "YellowCards", "RedCards", "Points", "Result", "Matchweek"}),
+		    Codes = Table.SelectColumns(TeamLookup, {"FootballDataName", "Code"}),
+		    MapTeam = Table.ExpandTableColumn(Table.NestedJoin(ExpandedGames, {"Team"}, Codes, {"FootballDataName"}, "T", JoinKind.LeftOuter), "T", {"Code"}, {"TeamKey"}),
+		    MapOpponent = Table.ExpandTableColumn(Table.NestedJoin(MapTeam, {"Opponent"}, Codes, {"FootballDataName"}, "O", JoinKind.LeftOuter), "O", {"Code"}, {"OpponentKey"}),
+		    MapHome = Table.ExpandTableColumn(Table.NestedJoin(MapOpponent, {"MatchHome"}, Codes, {"FootballDataName"}, "H", JoinKind.LeftOuter), "H", {"Code"}, {"HomeKey"}),
+		    MapAway = Table.ExpandTableColumn(Table.NestedJoin(MapHome, {"MatchAway"}, Codes, {"FootballDataName"}, "A", JoinKind.LeftOuter), "A", {"Code"}, {"AwayKey"}),
+		    RemovedNames = Table.RemoveColumns(MapAway, {"Team", "Opponent", "MatchHome", "MatchAway"}),
+		    Typed = Table.TransformColumnTypes(RemovedNames, {{"Date", type date}, {"Time", type text}, {"Venue", type text}, {"GoalsFor", Int64.Type}, {"GoalsAgainst", Int64.Type}, {"Shots", Int64.Type}, {"ShotsAgainst", Int64.Type}, {"ShotsOnTarget", Int64.Type}, {"ShotsOnTargetAgainst", Int64.Type}, {"Corners", Int64.Type}, {"YellowCards", Int64.Type}, {"RedCards", Int64.Type}, {"Points", Int64.Type}, {"Result", type text}, {"Matchweek", Int64.Type}, {"TeamKey", type text}, {"OpponentKey", type text}, {"HomeKey", type text}, {"AwayKey", type text}})
+		in
+		    Typed
+	lineageTag: 9f58d9c2-e960-4be4-8ee6-24f909ed151e
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+/// FotMob match pages for 2025/26: one row per match with expected goals (xG), shots and possession.
+expression FotMob_Matches =
+		let
+		    Source = fnReadCsv("fotmob_matches_2526.csv"),
+		    Typed = Table.TransformColumnTypes(Source, {{"MatchID", Int64.Type}, {"KickoffUTC", type datetimezone}, {"Round", Int64.Type}, {"HomeTeamId", Int64.Type}, {"HomeTeam", type text}, {"AwayTeamId", Int64.Type}, {"AwayTeam", type text}, {"Score", type text}, {"HomeShots", Int64.Type}, {"AwayShots", Int64.Type}, {"HomeShotsOnTarget", Int64.Type}, {"AwayShotsOnTarget", Int64.Type}, {"HomePossession", Int64.Type}, {"AwayPossession", Int64.Type}}),
+		    TypedXg = Table.TransformColumnTypes(Typed, {{"Home_xG", type number}, {"Away_xG", type number}}, "en-US"),
+		    Codes = Table.SelectColumns(TeamLookup, {"FotMobName", "Code"}),
+		    MapHome = Table.ExpandTableColumn(Table.NestedJoin(TypedXg, {"HomeTeam"}, Codes, {"FotMobName"}, "H", JoinKind.LeftOuter), "H", {"Code"}, {"HomeKey"}),
+		    MapAway = Table.ExpandTableColumn(Table.NestedJoin(MapHome, {"AwayTeam"}, Codes, {"FotMobName"}, "A", JoinKind.LeftOuter), "A", {"Code"}, {"AwayKey"}),
+		    AddedSeason = Table.AddColumn(MapAway, "Season", each "2025/26", type text)
+		in
+		    AddedSeason
+	lineageTag: d20343cc-6e27-406b-a50e-8424f6bb5966
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+

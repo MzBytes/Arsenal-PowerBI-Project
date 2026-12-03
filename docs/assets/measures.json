@@ -1,0 +1,604 @@
+[
+ {
+  "folder": "1 Results",
+  "name": "Matches Played",
+  "format": "0",
+  "dax": "COUNTROWS ( FactTeamMatch )",
+  "description": "Number of team-match rows in the current filter."
+ },
+ {
+  "folder": "1 Results",
+  "name": "Points",
+  "format": "0",
+  "dax": "SUM ( FactTeamMatch[Points] )",
+  "description": "3 for a win, 1 for a draw, 0 for a loss."
+ },
+ {
+  "folder": "1 Results",
+  "name": "Wins",
+  "format": "0",
+  "dax": "CALCULATE ( [Matches Played], FactTeamMatch[Result] = \"W\" ) + 0",
+  "description": ""
+ },
+ {
+  "folder": "1 Results",
+  "name": "Draws",
+  "format": "0",
+  "dax": "CALCULATE ( [Matches Played], FactTeamMatch[Result] = \"D\" ) + 0",
+  "description": ""
+ },
+ {
+  "folder": "1 Results",
+  "name": "Losses",
+  "format": "0",
+  "dax": "CALCULATE ( [Matches Played], FactTeamMatch[Result] = \"L\" ) + 0",
+  "description": ""
+ },
+ {
+  "folder": "1 Results",
+  "name": "Record W-D-L",
+  "format": null,
+  "dax": "[Wins] & \"-\" & [Draws] & \"-\" & [Losses]",
+  "description": "Text such as 26-7-5."
+ },
+ {
+  "folder": "1 Results",
+  "name": "Points per Game",
+  "format": "0.00",
+  "dax": "DIVIDE ( [Points], [Matches Played] )",
+  "description": ""
+ },
+ {
+  "folder": "1 Results",
+  "name": "Win Rate",
+  "format": "0%",
+  "dax": "DIVIDE ( [Wins], [Matches Played] )",
+  "description": ""
+ },
+ {
+  "folder": "1 Results",
+  "name": "Goals For",
+  "format": "0",
+  "dax": "SUM ( FactTeamMatch[GoalsFor] )",
+  "description": ""
+ },
+ {
+  "folder": "1 Results",
+  "name": "Goals Against",
+  "format": "0",
+  "dax": "SUM ( FactTeamMatch[GoalsAgainst] )",
+  "description": ""
+ },
+ {
+  "folder": "1 Results",
+  "name": "Goal Difference",
+  "format": "+0;-0;0",
+  "dax": "[Goals For] - [Goals Against]",
+  "description": ""
+ },
+ {
+  "folder": "1 Results",
+  "name": "Clean Sheets",
+  "format": "0",
+  "dax": "CALCULATE ( [Matches Played], FactTeamMatch[GoalsAgainst] = 0 ) + 0",
+  "description": "Matches in which the team conceded no goal."
+ },
+ {
+  "folder": "1 Results",
+  "name": "Goals For per Game",
+  "format": "0.00",
+  "dax": "DIVIDE ( [Goals For], [Matches Played] )",
+  "description": ""
+ },
+ {
+  "folder": "1 Results",
+  "name": "Goals Against per Game",
+  "format": "0.00",
+  "dax": "DIVIDE ( [Goals Against], [Matches Played] )",
+  "description": ""
+ },
+ {
+  "folder": "1 Results",
+  "name": "Shots per Game",
+  "format": "0.0",
+  "dax": "DIVIDE ( SUM ( FactTeamMatch[Shots] ), [Matches Played] )",
+  "description": ""
+ },
+ {
+  "folder": "1 Results",
+  "name": "Shots Against per Game",
+  "format": "0.0",
+  "dax": "DIVIDE ( SUM ( FactTeamMatch[ShotsAgainst] ), [Matches Played] )",
+  "description": ""
+ },
+ {
+  "folder": "2 Title race",
+  "name": "Running Points",
+  "format": "0",
+  "dax": "VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )\nRETURN\n    CALCULATE (\n        [Points],\n        FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek )\n    )",
+  "description": "Running total: points collected from matchweek 1 up to the matchweek on the axis."
+ },
+ {
+  "folder": "2 Title race",
+  "name": "Running Goal Difference",
+  "format": "+0;-0;0",
+  "dax": "VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )\nRETURN\n    CALCULATE (\n        [Goal Difference],\n        FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek )\n    )",
+  "description": ""
+ },
+ {
+  "folder": "2 Title race",
+  "name": "Running Goals For",
+  "format": "0",
+  "dax": "VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )\nRETURN\n    CALCULATE (\n        [Goals For],\n        FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek )\n    )",
+  "description": ""
+ },
+ {
+  "folder": "2 Title race",
+  "name": "League Position",
+  "format": "0",
+  "dax": "VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )\nVAR TeamsThisSeason =\n    FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [Matches Played] ) )\nRETURN\n    IF (\n        HASONEVALUE ( DimTeam[TeamKey] ) && NOT ISBLANK ( [Running Points] ),\n        RANKX (\n            TeamsThisSeason,\n            [Running Points] * 10000 + [Running Goal Difference] * 100 + [Running Goals For],\n            ,\n            DESC,\n            SKIP\n        )\n    )",
+  "description": "Ranking: the team's place in the table after its Nth game (points, then goal difference, then goals scored)."
+ },
+ {
+  "folder": "2 Title race",
+  "name": "Weeks Top of the Table",
+  "format": "0",
+  "dax": "COUNTROWS (\n    FILTER ( ALL ( DimMatchweek[Matchweek] ), [League Position] = 1 )\n)",
+  "description": "How many matchweeks the team was first."
+ },
+ {
+  "folder": "2 Title race",
+  "name": "Top for Good from Matchweek",
+  "format": "0",
+  "dax": "VAR LastWeekNotTop =\n    MAXX (\n        FILTER ( ALL ( DimMatchweek[Matchweek] ), [League Position] <> 1 ),\n        DimMatchweek[Matchweek]\n    )\nVAR FinalWeek = CALCULATE ( MAX ( FactTeamMatch[Matchweek] ), ALL ( DimMatchweek ) )\nVAR FinishedTop = CALCULATE ( [League Position], DimMatchweek[Matchweek] = FinalWeek )\nRETURN\n    IF ( FinishedTop = 1, LastWeekNotTop + 1 )",
+  "description": "First matchweek after which the team never left first place."
+ },
+ {
+  "folder": "2 Title race",
+  "name": "Points Gap to Arsenal",
+  "format": "+0;-0;0",
+  "dax": "VAR ArsenalPoints = CALCULATE ( [Running Points], DimTeam[TeamKey] = \"ARS\" )\nRETURN\n    IF ( NOT ISBLANK ( [Running Points] ), [Running Points] - ArsenalPoints )",
+  "description": "Negative = points behind Arsenal at that matchweek."
+ },
+ {
+  "folder": "3 Benchmarks",
+  "name": "League Avg Goals For",
+  "format": "0.0",
+  "dax": "AVERAGEX (\n    FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [Matches Played] ) ),\n    [Goals For]\n)",
+  "description": "Average goals scored per club in the selected season."
+ },
+ {
+  "folder": "3 Benchmarks",
+  "name": "League Avg Goals Against",
+  "format": "0.0",
+  "dax": "AVERAGEX (\n    FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [Matches Played] ) ),\n    [Goals Against]\n)",
+  "description": ""
+ },
+ {
+  "folder": "3 Benchmarks",
+  "name": "Top 4 Avg Goals For",
+  "format": "0.0",
+  "dax": "AVERAGEX (\n    FILTER ( ALL ( DimTeam ), DimTeam[IsTop4] = \"Top 4\" ),\n    [Goals For]\n)",
+  "description": "Average of the final 2025/26 top four: Arsenal, Man City, Man United, Aston Villa."
+ },
+ {
+  "folder": "3 Benchmarks",
+  "name": "Top 4 Avg Goals Against",
+  "format": "0.0",
+  "dax": "AVERAGEX (\n    FILTER ( ALL ( DimTeam ), DimTeam[IsTop4] = \"Top 4\" ),\n    [Goals Against]\n)",
+  "description": ""
+ },
+ {
+  "folder": "3 Benchmarks",
+  "name": "Goals For vs League Avg",
+  "format": "+0%;-0%;0%",
+  "dax": "DIVIDE ( [Goals For] - [League Avg Goals For], [League Avg Goals For] )",
+  "description": ""
+ },
+ {
+  "folder": "3 Benchmarks",
+  "name": "Goals Against vs League Avg",
+  "format": "+0%;-0%;0%",
+  "dax": "DIVIDE ( [Goals Against] - [League Avg Goals Against], [League Avg Goals Against] )",
+  "description": "Negative is good: fewer goals conceded than the average club."
+ },
+ {
+  "folder": "3 Benchmarks",
+  "name": "Goals Against Rank",
+  "format": "0",
+  "dax": "IF (\n    HASONEVALUE ( DimTeam[TeamKey] ) && NOT ISBLANK ( [Matches Played] ),\n    RANKX (\n        FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [Matches Played] ) ),\n        [Goals Against],\n        ,\n        ASC,\n        DENSE\n    )\n)",
+  "description": "1 = fewest goals conceded."
+ },
+ {
+  "folder": "3 Benchmarks",
+  "name": "Goals For Rank",
+  "format": "0",
+  "dax": "IF (\n    HASONEVALUE ( DimTeam[TeamKey] ) && NOT ISBLANK ( [Matches Played] ),\n    RANKX (\n        FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [Matches Played] ) ),\n        [Goals For],\n        ,\n        DESC,\n        DENSE\n    )\n)",
+  "description": "1 = most goals scored."
+ },
+ {
+  "folder": "4 Expected goals",
+  "name": "xG",
+  "format": "0.0",
+  "dax": "SUM ( FactTeamMatch[xG] )",
+  "description": "Expected goals: the sum of the chance quality of every shot (FotMob model)."
+ },
+ {
+  "folder": "4 Expected goals",
+  "name": "xGA",
+  "format": "0.0",
+  "dax": "SUM ( FactTeamMatch[xGA] )",
+  "description": "Expected goals against: chance quality the team allowed."
+ },
+ {
+  "folder": "4 Expected goals",
+  "name": "Goals For (xG matches)",
+  "format": "0",
+  "dax": "CALCULATE ( [Goals For], NOT ISBLANK ( FactTeamMatch[xG] ) )",
+  "description": "Goals only in matches that have xG data (2025/26)."
+ },
+ {
+  "folder": "4 Expected goals",
+  "name": "Goals Against (xG matches)",
+  "format": "0",
+  "dax": "CALCULATE ( [Goals Against], NOT ISBLANK ( FactTeamMatch[xGA] ) )",
+  "description": ""
+ },
+ {
+  "folder": "4 Expected goals",
+  "name": "Goals minus xG",
+  "format": "+0.0;-0.0;0.0",
+  "dax": "[Goals For (xG matches)] - [xG]",
+  "description": "Positive = scored more than the chances were worth (good finishing or luck)."
+ },
+ {
+  "folder": "4 Expected goals",
+  "name": "Goals Prevented (xGA minus GA)",
+  "format": "+0.0;-0.0;0.0",
+  "dax": "[xGA] - [Goals Against (xG matches)]",
+  "description": "Positive = conceded fewer than the chances allowed were worth."
+ },
+ {
+  "folder": "4 Expected goals",
+  "name": "xG Difference",
+  "format": "+0.0;-0.0;0.0",
+  "dax": "[xG] - [xGA]",
+  "description": ""
+ },
+ {
+  "folder": "4 Expected goals",
+  "name": "xG per Game",
+  "format": "0.00",
+  "dax": "DIVIDE ( [xG], CALCULATE ( [Matches Played], NOT ISBLANK ( FactTeamMatch[xG] ) ) )",
+  "description": ""
+ },
+ {
+  "folder": "4 Expected goals",
+  "name": "xGA per Game",
+  "format": "0.00",
+  "dax": "DIVIDE ( [xGA], CALCULATE ( [Matches Played], NOT ISBLANK ( FactTeamMatch[xGA] ) ) )",
+  "description": ""
+ },
+ {
+  "folder": "4 Expected goals",
+  "name": "Running xG",
+  "format": "0.0",
+  "dax": "VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )\nRETURN\n    CALCULATE ( [xG], FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek ) )",
+  "description": ""
+ },
+ {
+  "folder": "4 Expected goals",
+  "name": "Running xGA",
+  "format": "0.0",
+  "dax": "VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )\nRETURN\n    CALCULATE ( [xGA], FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek ) )",
+  "description": ""
+ },
+ {
+  "folder": "4 Expected goals",
+  "name": "Running Goals Against",
+  "format": "0",
+  "dax": "VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )\nRETURN\n    CALCULATE ( [Goals Against], FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek ) )",
+  "description": ""
+ },
+ {
+  "folder": "4 Expected goals",
+  "name": "xGA Rank",
+  "format": "0",
+  "dax": "IF (\n    HASONEVALUE ( DimTeam[TeamKey] ) && NOT ISBLANK ( [xGA] ),\n    RANKX ( FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [xGA] ) ), [xGA], , ASC, DENSE )\n)",
+  "description": "1 = allowed the least chance quality."
+ },
+ {
+  "folder": "5 Goal types",
+  "name": "Goals Scored (events)",
+  "format": "0",
+  "dax": "COUNTROWS ( FactGoal ) + 0",
+  "description": "Goals counted from the goal-by-goal table."
+ },
+ {
+  "folder": "5 Goal types",
+  "name": "Open-Play Goals",
+  "format": "0",
+  "dax": "CALCULATE ( [Goals Scored (events)], DimSituation[SituationGroup] = \"Open play\" )",
+  "description": ""
+ },
+ {
+  "folder": "5 Goal types",
+  "name": "Set-Piece Goals",
+  "format": "0",
+  "dax": "CALCULATE ( [Goals Scored (events)], DimSituation[SituationGroup] = \"Set piece\" )",
+  "description": "Corners, free kicks and throw-ins (penalties counted separately)."
+ },
+ {
+  "folder": "5 Goal types",
+  "name": "Penalty Goals",
+  "format": "0",
+  "dax": "CALCULATE ( [Goals Scored (events)], DimSituation[SituationGroup] = \"Penalty\" )",
+  "description": ""
+ },
+ {
+  "folder": "5 Goal types",
+  "name": "Own Goals For",
+  "format": "0",
+  "dax": "CALCULATE ( [Goals Scored (events)], DimSituation[SituationGroup] = \"Own goal\" )",
+  "description": ""
+ },
+ {
+  "folder": "5 Goal types",
+  "name": "Set-Piece Share",
+  "format": "0.0%",
+  "dax": "DIVIDE ( [Set-Piece Goals], [Goals Scored (events)] )",
+  "description": "Share of all goals that came from set pieces."
+ },
+ {
+  "folder": "5 Goal types",
+  "name": "Set-Piece Share incl. Penalties",
+  "format": "0.0%",
+  "dax": "DIVIDE ( [Set-Piece Goals] + [Penalty Goals], [Goals Scored (events)] )",
+  "description": ""
+ },
+ {
+  "folder": "5 Goal types",
+  "name": "Open-Play Share",
+  "format": "0.0%",
+  "dax": "DIVIDE ( [Open-Play Goals], [Goals Scored (events)] )",
+  "description": ""
+ },
+ {
+  "folder": "5 Goal types",
+  "name": "Corner Goals",
+  "format": "0",
+  "dax": "CALCULATE ( [Goals Scored (events)], DimSituation[SituationKey] = \"FromCorner\" )",
+  "description": ""
+ },
+ {
+  "folder": "5 Goal types",
+  "name": "Set-Piece Goals Conceded",
+  "format": "0",
+  "dax": "SUM ( FactTeamSeason[SetPieceGoalsConceded] )",
+  "description": "FotMob season total."
+ },
+ {
+  "folder": "5 Goal types",
+  "name": "Set-Piece Goals Rank",
+  "format": "0",
+  "dax": "IF (\n    HASONEVALUE ( DimTeam[TeamKey] ) && NOT ISBLANK ( [Matches Played] ),\n    RANKX ( FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [Matches Played] ) ), [Set-Piece Goals], , DESC, DENSE )\n)",
+  "description": ""
+ },
+ {
+  "folder": "6 Home and away",
+  "name": "Home Points",
+  "format": "0",
+  "dax": "CALCULATE ( [Points], FactTeamMatch[Venue] = \"Home\" )",
+  "description": ""
+ },
+ {
+  "folder": "6 Home and away",
+  "name": "Away Points",
+  "format": "0",
+  "dax": "CALCULATE ( [Points], FactTeamMatch[Venue] = \"Away\" )",
+  "description": ""
+ },
+ {
+  "folder": "6 Home and away",
+  "name": "Home Share of Points",
+  "format": "0%",
+  "dax": "DIVIDE ( [Home Points], [Points] )",
+  "description": ""
+ },
+ {
+  "folder": "6 Home and away",
+  "name": "Home Points per Game",
+  "format": "0.00",
+  "dax": "CALCULATE ( [Points per Game], FactTeamMatch[Venue] = \"Home\" )",
+  "description": ""
+ },
+ {
+  "folder": "6 Home and away",
+  "name": "Away Points per Game",
+  "format": "0.00",
+  "dax": "CALCULATE ( [Points per Game], FactTeamMatch[Venue] = \"Away\" )",
+  "description": ""
+ },
+ {
+  "folder": "6 Home and away",
+  "name": "Points vs Previous Season",
+  "format": "+0;-0;0",
+  "dax": "VAR ThisSeason = [Points]\nVAR LastSeason = CALCULATE ( [Points], DimSeason[Season] = \"2024/25\" )\nRETURN\n    IF ( SELECTEDVALUE ( DimSeason[Season] ) = \"2025/26\", ThisSeason - LastSeason )",
+  "description": ""
+ },
+ {
+  "folder": "6 Home and away",
+  "name": "Max Home Points",
+  "format": "0",
+  "dax": "19 * 3",
+  "description": "Maximum possible points from 19 home games (gauge target)."
+ },
+ {
+  "folder": "7 Big games",
+  "name": "Points vs Top 6",
+  "format": "0",
+  "dax": "CALCULATE ( [Points], DimOpponent[OpponentGroup] = \"Top 6\" )",
+  "description": ""
+ },
+ {
+  "folder": "7 Big games",
+  "name": "Points vs Rest",
+  "format": "0",
+  "dax": "CALCULATE ( [Points], DimOpponent[OpponentGroup] <> \"Top 6\" )",
+  "description": ""
+ },
+ {
+  "folder": "7 Big games",
+  "name": "PPG vs Top 6",
+  "format": "0.00",
+  "dax": "CALCULATE ( [Points per Game], DimOpponent[OpponentGroup] = \"Top 6\" )",
+  "description": ""
+ },
+ {
+  "folder": "7 Big games",
+  "name": "PPG vs Rest",
+  "format": "0.00",
+  "dax": "CALCULATE ( [Points per Game], DimOpponent[OpponentGroup] <> \"Top 6\" )",
+  "description": ""
+ },
+ {
+  "folder": "7 Big games",
+  "name": "Points from Clean Sheets",
+  "format": "0",
+  "dax": "CALCULATE ( [Points], FactTeamMatch[GoalsAgainst] = 0 )",
+  "description": ""
+ },
+ {
+  "folder": "7 Big games",
+  "name": "Share of Points from Clean Sheets",
+  "format": "0%",
+  "dax": "DIVIDE ( [Points from Clean Sheets], [Points] )",
+  "description": ""
+ },
+ {
+  "folder": "7 Big games",
+  "name": "Points Dropped",
+  "format": "0",
+  "dax": "[Matches Played] * 3 - [Points]",
+  "description": "Points that were available but not won."
+ },
+ {
+  "folder": "8 Players",
+  "name": "Appearances",
+  "format": "0",
+  "dax": "COUNTROWS ( FactPlayerMatch ) + 0",
+  "description": ""
+ },
+ {
+  "folder": "8 Players",
+  "name": "Starts",
+  "format": "0",
+  "dax": "SUM ( FactPlayerMatch[Started] )",
+  "description": ""
+ },
+ {
+  "folder": "8 Players",
+  "name": "Minutes",
+  "format": "#,0",
+  "dax": "SUM ( FactPlayerMatch[Minutes] )",
+  "description": ""
+ },
+ {
+  "folder": "8 Players",
+  "name": "Player Goals",
+  "format": "0",
+  "dax": "SUM ( FactPlayerMatch[Goals] )",
+  "description": ""
+ },
+ {
+  "folder": "8 Players",
+  "name": "Player Assists",
+  "format": "0",
+  "dax": "SUM ( FactPlayerMatch[Assists] )",
+  "description": ""
+ },
+ {
+  "folder": "8 Players",
+  "name": "Goal Contributions",
+  "format": "0",
+  "dax": "[Player Goals] + [Player Assists]",
+  "description": "Goals + assists."
+ },
+ {
+  "folder": "8 Players",
+  "name": "Player Clean Sheets",
+  "format": "0",
+  "dax": "SUM ( FactPlayerMatch[CleanSheet] )",
+  "description": "Goalkeepers and defenders who played 60+ minutes in a match with no goal conceded."
+ },
+ {
+  "folder": "8 Players",
+  "name": "Player xG",
+  "format": "0.0",
+  "dax": "SUM ( FactPlayerMatch[xG] )",
+  "description": ""
+ },
+ {
+  "folder": "8 Players",
+  "name": "Player xA",
+  "format": "0.0",
+  "dax": "SUM ( FactPlayerMatch[xA] )",
+  "description": ""
+ },
+ {
+  "folder": "8 Players",
+  "name": "Goals per 90",
+  "format": "0.00",
+  "dax": "DIVIDE ( [Player Goals] * 90, [Minutes] )",
+  "description": ""
+ },
+ {
+  "folder": "8 Players",
+  "name": "Average Rating",
+  "format": "0.00",
+  "dax": "AVERAGE ( FactPlayerMatch[Rating] )",
+  "description": "FotMob match rating (0-10), only matches where the player was rated."
+ },
+ {
+  "folder": "8 Players",
+  "name": "Share of Team Minutes",
+  "format": "0.0%",
+  "dax": "DIVIDE ( [Minutes], CALCULATE ( [Minutes], ALL ( DimPlayer ) ) )",
+  "description": ""
+ },
+ {
+  "folder": "8 Players",
+  "name": "Goals Rank",
+  "format": "0",
+  "dax": "IF (\n    HASONEVALUE ( DimPlayer[PlayerID] ),\n    RANKX ( ALL ( DimPlayer ), [Player Goals], , DESC, DENSE )\n)",
+  "description": "1 = Arsenal's top scorer."
+ },
+ {
+  "folder": "8 Players",
+  "name": "Running Player Goals",
+  "format": "0",
+  "dax": "VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )\nRETURN\n    CALCULATE ( [Player Goals], FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek ) )",
+  "description": ""
+ },
+ {
+  "folder": "9 Labels",
+  "name": "Selected Player Title",
+  "format": null,
+  "dax": "\"Player profile: \" & SELECTEDVALUE ( DimPlayer[Player], \"select a player\" )",
+  "description": ""
+ },
+ {
+  "folder": "9 Labels",
+  "name": "Match Score",
+  "format": null,
+  "dax": "CONCATENATEX ( FactTeamMatch, FactTeamMatch[Score], \", \" )",
+  "description": "The score(s) of the matches in the filter, as text (used in the big-games matrix)."
+ },
+ {
+  "folder": "9 Labels",
+  "name": "Tooltip Match Text",
+  "format": null,
+  "dax": "VAR Fixture = SELECTEDVALUE ( FactTeamMatch[FixtureLabel] )\nVAR Score = SELECTEDVALUE ( FactTeamMatch[Score] )\nRETURN\n    IF ( NOT ISBLANK ( Fixture ), Fixture & \"  \" & Score )",
+  "description": "For the tooltip page, e.g. 'MW33 at MCI  1-2'."
+ }
+]

@@ -1,0 +1,99 @@
+{
+  "name": "Arsenal Story",
+  "dataColors": [
+    "#DB0007",
+    "#1B1A17",
+    "#B08D3C",
+    "#6CABDD",
+    "#9A968C",
+    "#1F3A5F",
+    "#C9B79C",
+    "#E5524B"
+  ],
+  "good": "#1E5B3A",
+  "neutral": "#B08D3C",
+  "bad": "#DB0007",
+  "maximum": "#DB0007",
+  "center": "#E9E2D2",
+  "minimum": "#FFFFFF",
+  "background": "#F6F1E7",
+  "foreground": "#1B1A17",
+  "tableAccent": "#DB0007",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B1A17"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#1B1A17"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1B1A17"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#4A463E"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E4DCCB"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F6F1E7"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F6F1E7"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

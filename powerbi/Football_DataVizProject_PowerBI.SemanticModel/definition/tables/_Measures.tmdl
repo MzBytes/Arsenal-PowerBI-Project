@@ -1,0 +1,592 @@
+/// Home of every DAX measure, grouped by question in display folders.
+table _Measures
+	lineageTag: baf518b1-2d75-5701-a940-5bdfb4541cdb
+
+	/// Number of team-match rows in the current filter.
+	measure 'Matches Played' = COUNTROWS ( FactTeamMatch )
+		formatString: 0
+		displayFolder: 1 Results
+		lineageTag: 749db60b-dccc-5b2a-a822-cb6f256b288c
+
+	/// 3 for a win, 1 for a draw, 0 for a loss.
+	measure Points = SUM ( FactTeamMatch[Points] )
+		formatString: 0
+		displayFolder: 1 Results
+		lineageTag: ae9d26fe-7531-55b0-a398-7f73b50a7fc5
+
+	measure Wins = CALCULATE ( [Matches Played], FactTeamMatch[Result] = "W" ) + 0
+		formatString: 0
+		displayFolder: 1 Results
+		lineageTag: dad2fb1b-1b95-57ba-bf82-570ff04f07e8
+
+	measure Draws = CALCULATE ( [Matches Played], FactTeamMatch[Result] = "D" ) + 0
+		formatString: 0
+		displayFolder: 1 Results
+		lineageTag: 0b654eb8-4309-5319-99ea-ee4311ff5936
+
+	measure Losses = CALCULATE ( [Matches Played], FactTeamMatch[Result] = "L" ) + 0
+		formatString: 0
+		displayFolder: 1 Results
+		lineageTag: edd45384-532f-53b0-8dca-43dcff003bf6
+
+	/// Text such as 26-7-5.
+	measure 'Record W-D-L' = [Wins] & "-" & [Draws] & "-" & [Losses]
+		displayFolder: 1 Results
+		lineageTag: 40ed6f78-fc12-5a2c-9c16-d0e472d2d0b0
+
+	measure 'Points per Game' = DIVIDE ( [Points], [Matches Played] )
+		formatString: 0.00
+		displayFolder: 1 Results
+		lineageTag: 6213d639-5c5d-5888-8681-3f199deb2749
+
+	measure 'Win Rate' = DIVIDE ( [Wins], [Matches Played] )
+		formatString: 0%
+		displayFolder: 1 Results
+		lineageTag: 6271dc22-fdce-5cc3-83fd-93d2587910fc
+
+	measure 'Goals For' = SUM ( FactTeamMatch[GoalsFor] )
+		formatString: 0
+		displayFolder: 1 Results
+		lineageTag: 3a9045d5-8e4a-5d1b-baea-6bc26a50dac4
+
+	measure 'Goals Against' = SUM ( FactTeamMatch[GoalsAgainst] )
+		formatString: 0
+		displayFolder: 1 Results
+		lineageTag: 0d3bd318-3d44-5bfb-9be5-f5c5397c9d77
+
+	measure 'Goal Difference' = [Goals For] - [Goals Against]
+		formatString: +0;-0;0
+		displayFolder: 1 Results
+		lineageTag: 30987371-2409-5374-b752-c88041a54b59
+
+	/// Matches in which the team conceded no goal.
+	measure 'Clean Sheets' = CALCULATE ( [Matches Played], FactTeamMatch[GoalsAgainst] = 0 ) + 0
+		formatString: 0
+		displayFolder: 1 Results
+		lineageTag: 32699b92-0fef-5119-bd3d-69f2ded2b5e8
+
+	measure 'Goals For per Game' = DIVIDE ( [Goals For], [Matches Played] )
+		formatString: 0.00
+		displayFolder: 1 Results
+		lineageTag: cbd7e0fb-5c6c-5da3-8dc8-53e314c0b110
+
+	measure 'Goals Against per Game' = DIVIDE ( [Goals Against], [Matches Played] )
+		formatString: 0.00
+		displayFolder: 1 Results
+		lineageTag: 46e893db-92dc-5814-806e-f1b5a48ed6f3
+
+	measure 'Shots per Game' = DIVIDE ( SUM ( FactTeamMatch[Shots] ), [Matches Played] )
+		formatString: 0.0
+		displayFolder: 1 Results
+		lineageTag: ce7a5b54-53bd-5503-a63a-ffaf934dbb42
+
+	measure 'Shots Against per Game' = DIVIDE ( SUM ( FactTeamMatch[ShotsAgainst] ), [Matches Played] )
+		formatString: 0.0
+		displayFolder: 1 Results
+		lineageTag: c46acfce-7bb4-5810-880f-5ef7b9fdf3ab
+
+	/// Running total: points collected from matchweek 1 up to the matchweek on the axis.
+	measure 'Running Points' =
+			VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )
+			RETURN
+			    CALCULATE (
+			        [Points],
+			        FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek )
+			    )
+		formatString: 0
+		displayFolder: 2 Title race
+		lineageTag: 8790f466-76fc-541c-a56c-2919f8ed053d
+
+	measure 'Running Goal Difference' =
+			VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )
+			RETURN
+			    CALCULATE (
+			        [Goal Difference],
+			        FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek )
+			    )
+		formatString: +0;-0;0
+		displayFolder: 2 Title race
+		lineageTag: 6b806da4-45f3-546e-9c9b-d483dc6fd08d
+
+	measure 'Running Goals For' =
+			VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )
+			RETURN
+			    CALCULATE (
+			        [Goals For],
+			        FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek )
+			    )
+		formatString: 0
+		displayFolder: 2 Title race
+		lineageTag: 59b83ea3-47a6-5b59-95c0-bc4a2856e0ed
+
+	/// Ranking: the team's place in the table after its Nth game (points, then goal difference, then goals scored).
+	measure 'League Position' =
+			VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )
+			VAR TeamsThisSeason =
+			    FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [Matches Played] ) )
+			RETURN
+			    IF (
+			        HASONEVALUE ( DimTeam[TeamKey] ) && NOT ISBLANK ( [Running Points] ),
+			        RANKX (
+			            TeamsThisSeason,
+			            [Running Points] * 10000 + [Running Goal Difference] * 100 + [Running Goals For],
+			            ,
+			            DESC,
+			            SKIP
+			        )
+			    )
+		formatString: 0
+		displayFolder: 2 Title race
+		lineageTag: 69b0c1c9-b3b2-5078-ad43-b5093ea994f1
+
+	/// How many matchweeks the team was first.
+	measure 'Weeks Top of the Table' =
+			COUNTROWS (
+			    FILTER ( ALL ( DimMatchweek[Matchweek] ), [League Position] = 1 )
+			)
+		formatString: 0
+		displayFolder: 2 Title race
+		lineageTag: 485bcbb2-3c44-516f-b787-3f8f48cd45ab
+
+	/// First matchweek after which the team never left first place.
+	measure 'Top for Good from Matchweek' =
+			VAR LastWeekNotTop =
+			    MAXX (
+			        FILTER ( ALL ( DimMatchweek[Matchweek] ), [League Position] <> 1 ),
+			        DimMatchweek[Matchweek]
+			    )
+			VAR FinalWeek = CALCULATE ( MAX ( FactTeamMatch[Matchweek] ), ALL ( DimMatchweek ) )
+			VAR FinishedTop = CALCULATE ( [League Position], DimMatchweek[Matchweek] = FinalWeek )
+			RETURN
+			    IF ( FinishedTop = 1, LastWeekNotTop + 1 )
+		formatString: 0
+		displayFolder: 2 Title race
+		lineageTag: f5ccda07-c068-57ae-aea0-6c399ad52514
+
+	/// Negative = points behind Arsenal at that matchweek.
+	measure 'Points Gap to Arsenal' =
+			VAR ArsenalPoints = CALCULATE ( [Running Points], DimTeam[TeamKey] = "ARS" )
+			RETURN
+			    IF ( NOT ISBLANK ( [Running Points] ), [Running Points] - ArsenalPoints )
+		formatString: +0;-0;0
+		displayFolder: 2 Title race
+		lineageTag: ea50502a-61ff-5243-b0c3-052292466efa
+
+	/// Average goals scored per club in the selected season.
+	measure 'League Avg Goals For' =
+			AVERAGEX (
+			    FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [Matches Played] ) ),
+			    [Goals For]
+			)
+		formatString: 0.0
+		displayFolder: 3 Benchmarks
+		lineageTag: 255515b8-9db9-59cc-93fa-183c8792830f
+
+	measure 'League Avg Goals Against' =
+			AVERAGEX (
+			    FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [Matches Played] ) ),
+			    [Goals Against]
+			)
+		formatString: 0.0
+		displayFolder: 3 Benchmarks
+		lineageTag: b9409e4f-c128-55ad-a87f-bbb1ce592651
+
+	/// Average of the final 2025/26 top four: Arsenal, Man City, Man United, Aston Villa.
+	measure 'Top 4 Avg Goals For' =
+			AVERAGEX (
+			    FILTER ( ALL ( DimTeam ), DimTeam[IsTop4] = "Top 4" ),
+			    [Goals For]
+			)
+		formatString: 0.0
+		displayFolder: 3 Benchmarks
+		lineageTag: 1e8a4a14-f4b8-557a-9154-80d5c26ff87d
+
+	measure 'Top 4 Avg Goals Against' =
+			AVERAGEX (
+			    FILTER ( ALL ( DimTeam ), DimTeam[IsTop4] = "Top 4" ),
+			    [Goals Against]
+			)
+		formatString: 0.0
+		displayFolder: 3 Benchmarks
+		lineageTag: be107435-1162-5a8c-a441-62b918f474a4
+
+	measure 'Goals For vs League Avg' = DIVIDE ( [Goals For] - [League Avg Goals For], [League Avg Goals For] )
+		formatString: +0%;-0%;0%
+		displayFolder: 3 Benchmarks
+		lineageTag: 650986e9-72cf-5571-b2a9-542e79f6ed4c
+
+	/// Negative is good: fewer goals conceded than the average club.
+	measure 'Goals Against vs League Avg' = DIVIDE ( [Goals Against] - [League Avg Goals Against], [League Avg Goals Against] )
+		formatString: +0%;-0%;0%
+		displayFolder: 3 Benchmarks
+		lineageTag: 874485e3-3a0c-5409-af64-5e796cbac0cf
+
+	/// 1 = fewest goals conceded.
+	measure 'Goals Against Rank' =
+			IF (
+			    HASONEVALUE ( DimTeam[TeamKey] ) && NOT ISBLANK ( [Matches Played] ),
+			    RANKX (
+			        FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [Matches Played] ) ),
+			        [Goals Against],
+			        ,
+			        ASC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		displayFolder: 3 Benchmarks
+		lineageTag: 0436207c-6f7c-5b5c-9bd6-8a5bf0f3f2e4
+
+	/// 1 = most goals scored.
+	measure 'Goals For Rank' =
+			IF (
+			    HASONEVALUE ( DimTeam[TeamKey] ) && NOT ISBLANK ( [Matches Played] ),
+			    RANKX (
+			        FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [Matches Played] ) ),
+			        [Goals For],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		displayFolder: 3 Benchmarks
+		lineageTag: 76ff412a-9da8-5574-a6e2-61ab3043bfff
+
+	/// Expected goals: the sum of the chance quality of every shot (FotMob model).
+	measure xG = SUM ( FactTeamMatch[xG] )
+		formatString: 0.0
+		displayFolder: 4 Expected goals
+		lineageTag: 0d22bbaf-e771-592c-9f63-c6b38fa73c58
+
+	/// Expected goals against: chance quality the team allowed.
+	measure xGA = SUM ( FactTeamMatch[xGA] )
+		formatString: 0.0
+		displayFolder: 4 Expected goals
+		lineageTag: ee5c9daf-8a4d-5783-b1f5-c7a468ef6b79
+
+	/// Goals only in matches that have xG data (2025/26).
+	measure 'Goals For (xG matches)' = CALCULATE ( [Goals For], NOT ISBLANK ( FactTeamMatch[xG] ) )
+		formatString: 0
+		displayFolder: 4 Expected goals
+		lineageTag: ce84ce0c-5f5d-5e97-a85e-19f09d1c4e21
+
+	measure 'Goals Against (xG matches)' = CALCULATE ( [Goals Against], NOT ISBLANK ( FactTeamMatch[xGA] ) )
+		formatString: 0
+		displayFolder: 4 Expected goals
+		lineageTag: 08b48bf5-d70e-525f-8bad-87841bfc1ab3
+
+	/// Positive = scored more than the chances were worth (good finishing or luck).
+	measure 'Goals minus xG' = [Goals For (xG matches)] - [xG]
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 4 Expected goals
+		lineageTag: 5ef9f66c-eb74-5764-aad2-95022f84a785
+
+	/// Positive = conceded fewer than the chances allowed were worth.
+	measure 'Goals Prevented (xGA minus GA)' = [xGA] - [Goals Against (xG matches)]
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 4 Expected goals
+		lineageTag: 8fcddb40-d8c2-571f-8e57-f85178ca6501
+
+	measure 'xG Difference' = [xG] - [xGA]
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 4 Expected goals
+		lineageTag: 9596a703-d3a2-5e59-97f8-11236fc1977c
+
+	measure 'xG per Game' = DIVIDE ( [xG], CALCULATE ( [Matches Played], NOT ISBLANK ( FactTeamMatch[xG] ) ) )
+		formatString: 0.00
+		displayFolder: 4 Expected goals
+		lineageTag: a3c8f4c3-fa38-54e1-b6f4-01ce17a50d91
+
+	measure 'xGA per Game' = DIVIDE ( [xGA], CALCULATE ( [Matches Played], NOT ISBLANK ( FactTeamMatch[xGA] ) ) )
+		formatString: 0.00
+		displayFolder: 4 Expected goals
+		lineageTag: 26d11014-559f-56a4-8c68-cc75940d0824
+
+	measure 'Running xG' =
+			VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )
+			RETURN
+			    CALCULATE ( [xG], FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek ) )
+		formatString: 0.0
+		displayFolder: 4 Expected goals
+		lineageTag: c3ce8f4f-6d19-580d-8c79-da5b7601ec71
+
+	measure 'Running xGA' =
+			VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )
+			RETURN
+			    CALCULATE ( [xGA], FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek ) )
+		formatString: 0.0
+		displayFolder: 4 Expected goals
+		lineageTag: 25d805f2-9b28-51dd-a90a-2b1de15e3e66
+
+	measure 'Running Goals Against' =
+			VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )
+			RETURN
+			    CALCULATE ( [Goals Against], FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek ) )
+		formatString: 0
+		displayFolder: 4 Expected goals
+		lineageTag: 2ba43a76-9db6-57d0-b731-8d88842b3501
+
+	/// 1 = allowed the least chance quality.
+	measure 'xGA Rank' =
+			IF (
+			    HASONEVALUE ( DimTeam[TeamKey] ) && NOT ISBLANK ( [xGA] ),
+			    RANKX ( FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [xGA] ) ), [xGA], , ASC, DENSE )
+			)
+		formatString: 0
+		displayFolder: 4 Expected goals
+		lineageTag: 936d3398-077c-5439-bce6-6181444bd4a7
+
+	/// Goals counted from the goal-by-goal table.
+	measure 'Goals Scored (events)' = COUNTROWS ( FactGoal ) + 0
+		formatString: 0
+		displayFolder: 5 Goal types
+		lineageTag: 8cc50b39-4f43-5246-93f3-da1bf0826d04
+
+	measure 'Open-Play Goals' = CALCULATE ( [Goals Scored (events)], DimSituation[SituationGroup] = "Open play" )
+		formatString: 0
+		displayFolder: 5 Goal types
+		lineageTag: ccc69fb7-3fa8-57e7-a007-57b8d467bd5f
+
+	/// Corners, free kicks and throw-ins (penalties counted separately).
+	measure 'Set-Piece Goals' = CALCULATE ( [Goals Scored (events)], DimSituation[SituationGroup] = "Set piece" )
+		formatString: 0
+		displayFolder: 5 Goal types
+		lineageTag: 4d5bc429-7bfb-5216-9fbf-9c5106ec3a11
+
+	measure 'Penalty Goals' = CALCULATE ( [Goals Scored (events)], DimSituation[SituationGroup] = "Penalty" )
+		formatString: 0
+		displayFolder: 5 Goal types
+		lineageTag: a5d1526a-c1df-5cb7-93d6-c2f5d3d8879f
+
+	measure 'Own Goals For' = CALCULATE ( [Goals Scored (events)], DimSituation[SituationGroup] = "Own goal" )
+		formatString: 0
+		displayFolder: 5 Goal types
+		lineageTag: 2661eb93-ab17-57a4-81bf-752157cb3479
+
+	/// Share of all goals that came from set pieces.
+	measure 'Set-Piece Share' = DIVIDE ( [Set-Piece Goals], [Goals Scored (events)] )
+		formatString: 0.0%
+		displayFolder: 5 Goal types
+		lineageTag: 7e37df72-5449-5948-b297-2522cea3f4c0
+
+	measure 'Set-Piece Share incl. Penalties' = DIVIDE ( [Set-Piece Goals] + [Penalty Goals], [Goals Scored (events)] )
+		formatString: 0.0%
+		displayFolder: 5 Goal types
+		lineageTag: 7e0669c6-f781-5bee-a4fb-65305adbaf7a
+
+	measure 'Open-Play Share' = DIVIDE ( [Open-Play Goals], [Goals Scored (events)] )
+		formatString: 0.0%
+		displayFolder: 5 Goal types
+		lineageTag: 2123707f-ca8a-5bec-873d-be9cbaa94fc3
+
+	measure 'Corner Goals' = CALCULATE ( [Goals Scored (events)], DimSituation[SituationKey] = "FromCorner" )
+		formatString: 0
+		displayFolder: 5 Goal types
+		lineageTag: 5bda8e2f-6912-5f7e-b749-ab0a77b2dab6
+
+	/// FotMob season total.
+	measure 'Set-Piece Goals Conceded' = SUM ( FactTeamSeason[SetPieceGoalsConceded] )
+		formatString: 0
+		displayFolder: 5 Goal types
+		lineageTag: 7b0353bf-e54c-556b-b81d-d1cba3527f3b
+
+	measure 'Set-Piece Goals Rank' =
+			IF (
+			    HASONEVALUE ( DimTeam[TeamKey] ) && NOT ISBLANK ( [Matches Played] ),
+			    RANKX ( FILTER ( ALL ( DimTeam ), NOT ISBLANK ( [Matches Played] ) ), [Set-Piece Goals], , DESC, DENSE )
+			)
+		formatString: 0
+		displayFolder: 5 Goal types
+		lineageTag: 9a11374b-e769-5f3e-ba28-24dd1c411e6b
+
+	measure 'Home Points' = CALCULATE ( [Points], FactTeamMatch[Venue] = "Home" )
+		formatString: 0
+		displayFolder: 6 Home and away
+		lineageTag: f6b75221-c570-563f-906f-d88eb9eadfaa
+
+	measure 'Away Points' = CALCULATE ( [Points], FactTeamMatch[Venue] = "Away" )
+		formatString: 0
+		displayFolder: 6 Home and away
+		lineageTag: 48bb8278-6c53-571a-b83e-9db1107ccf45
+
+	measure 'Home Share of Points' = DIVIDE ( [Home Points], [Points] )
+		formatString: 0%
+		displayFolder: 6 Home and away
+		lineageTag: 8d5fea78-2476-5a52-9b34-b1041a7da0fe
+
+	measure 'Home Points per Game' = CALCULATE ( [Points per Game], FactTeamMatch[Venue] = "Home" )
+		formatString: 0.00
+		displayFolder: 6 Home and away
+		lineageTag: 01e1944a-cc45-5fd6-9299-18eae1929674
+
+	measure 'Away Points per Game' = CALCULATE ( [Points per Game], FactTeamMatch[Venue] = "Away" )
+		formatString: 0.00
+		displayFolder: 6 Home and away
+		lineageTag: 17a1b81d-34e5-508a-bb18-54e3d24f51f7
+
+	measure 'Points vs Previous Season' =
+			VAR ThisSeason = [Points]
+			VAR LastSeason = CALCULATE ( [Points], DimSeason[Season] = "2024/25" )
+			RETURN
+			    IF ( SELECTEDVALUE ( DimSeason[Season] ) = "2025/26", ThisSeason - LastSeason )
+		formatString: +0;-0;0
+		displayFolder: 6 Home and away
+		lineageTag: 4385eb1a-fd94-5ce8-a2d8-520b4ac30d04
+
+	/// Maximum possible points from 19 home games (gauge target).
+	measure 'Max Home Points' = 19 * 3
+		formatString: 0
+		displayFolder: 6 Home and away
+		lineageTag: e0df3b65-b0f9-5f0d-adbd-cc5cbc7692bc
+
+	measure 'Points vs Top 6' = CALCULATE ( [Points], DimOpponent[OpponentGroup] = "Top 6" )
+		formatString: 0
+		displayFolder: 7 Big games
+		lineageTag: ebfa719d-c688-5c56-bb88-4dc36182491d
+
+	measure 'Points vs Rest' = CALCULATE ( [Points], DimOpponent[OpponentGroup] <> "Top 6" )
+		formatString: 0
+		displayFolder: 7 Big games
+		lineageTag: 568b1be8-c1d1-5ec5-8e12-5f02fffb3c4d
+
+	measure 'PPG vs Top 6' = CALCULATE ( [Points per Game], DimOpponent[OpponentGroup] = "Top 6" )
+		formatString: 0.00
+		displayFolder: 7 Big games
+		lineageTag: 3d0aca8a-ea3c-5e0c-9f68-425e23ccb0d7
+
+	measure 'PPG vs Rest' = CALCULATE ( [Points per Game], DimOpponent[OpponentGroup] <> "Top 6" )
+		formatString: 0.00
+		displayFolder: 7 Big games
+		lineageTag: 42920346-fcd9-5744-b038-1796896e81f4
+
+	measure 'Points from Clean Sheets' = CALCULATE ( [Points], FactTeamMatch[GoalsAgainst] = 0 )
+		formatString: 0
+		displayFolder: 7 Big games
+		lineageTag: b6d70233-7dc9-545a-af4e-cfebf4136402
+
+	measure 'Share of Points from Clean Sheets' = DIVIDE ( [Points from Clean Sheets], [Points] )
+		formatString: 0%
+		displayFolder: 7 Big games
+		lineageTag: 087fe66b-2852-5ba2-9df0-7362ac25be7f
+
+	/// Points that were available but not won.
+	measure 'Points Dropped' = [Matches Played] * 3 - [Points]
+		formatString: 0
+		displayFolder: 7 Big games
+		lineageTag: aca1bcc9-ceba-5260-b566-af8a3da33f3b
+
+	measure Appearances = COUNTROWS ( FactPlayerMatch ) + 0
+		formatString: 0
+		displayFolder: 8 Players
+		lineageTag: 369fc328-65d2-5d03-b43d-ae0d4e3a1bce
+
+	measure Starts = SUM ( FactPlayerMatch[Started] )
+		formatString: 0
+		displayFolder: 8 Players
+		lineageTag: dd9c5d8c-2255-5f52-bacb-938ac875a24a
+
+	measure Minutes = SUM ( FactPlayerMatch[Minutes] )
+		formatString: #,0
+		displayFolder: 8 Players
+		lineageTag: 5d9dae4c-cdd7-569b-ad41-c1acfc77044c
+
+	measure 'Player Goals' = SUM ( FactPlayerMatch[Goals] )
+		formatString: 0
+		displayFolder: 8 Players
+		lineageTag: 9f3e5687-a1f1-5f78-b850-d5fc9bac837a
+
+	measure 'Player Assists' = SUM ( FactPlayerMatch[Assists] )
+		formatString: 0
+		displayFolder: 8 Players
+		lineageTag: 01be04dd-9150-5960-9e5d-391475459896
+
+	/// Goals + assists.
+	measure 'Goal Contributions' = [Player Goals] + [Player Assists]
+		formatString: 0
+		displayFolder: 8 Players
+		lineageTag: 8013cae3-ddff-5e75-8c8c-d722eff22cec
+
+	/// Goalkeepers and defenders who played 60+ minutes in a match with no goal conceded.
+	measure 'Player Clean Sheets' = SUM ( FactPlayerMatch[CleanSheet] )
+		formatString: 0
+		displayFolder: 8 Players
+		lineageTag: 34afec91-6696-5ce8-aa11-571ec84e80c4
+
+	measure 'Player xG' = SUM ( FactPlayerMatch[xG] )
+		formatString: 0.0
+		displayFolder: 8 Players
+		lineageTag: f0b8b96c-d17e-54ad-816c-2ee14f6d2402
+
+	measure 'Player xA' = SUM ( FactPlayerMatch[xA] )
+		formatString: 0.0
+		displayFolder: 8 Players
+		lineageTag: 64de6daa-d70c-5fec-9b94-9397a78e93ba
+
+	measure 'Goals per 90' = DIVIDE ( [Player Goals] * 90, [Minutes] )
+		formatString: 0.00
+		displayFolder: 8 Players
+		lineageTag: 1f1535a4-e300-5ea4-8404-754c936f912f
+
+	/// FotMob match rating (0-10), only matches where the player was rated.
+	measure 'Average Rating' = AVERAGE ( FactPlayerMatch[Rating] )
+		formatString: 0.00
+		displayFolder: 8 Players
+		lineageTag: b8044459-b0f7-5a26-a207-00c3d3a25c10
+
+	measure 'Share of Team Minutes' = DIVIDE ( [Minutes], CALCULATE ( [Minutes], ALL ( DimPlayer ) ) )
+		formatString: 0.0%
+		displayFolder: 8 Players
+		lineageTag: 97e91ef5-87f0-5043-8ca1-6bf861790fc2
+
+	/// 1 = Arsenal's top scorer.
+	measure 'Goals Rank' =
+			IF (
+			    HASONEVALUE ( DimPlayer[PlayerID] ),
+			    RANKX ( ALL ( DimPlayer ), [Player Goals], , DESC, DENSE )
+			)
+		formatString: 0
+		displayFolder: 8 Players
+		lineageTag: 8c029d73-b767-58b2-9757-69b0db511350
+
+	measure 'Running Player Goals' =
+			VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )
+			RETURN
+			    CALCULATE ( [Player Goals], FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek ) )
+		formatString: 0
+		displayFolder: 8 Players
+		lineageTag: 3ea60414-b89e-5313-885e-652127fa962a
+
+	measure 'Selected Player Title' = "Player profile: " & SELECTEDVALUE ( DimPlayer[Player], "select a player" )
+		displayFolder: 9 Labels
+		lineageTag: 87db3b5c-1b51-58f1-a2e9-0c26077f008d
+
+	/// For the tooltip page, e.g. 'MW33 at MCI  1-2'.
+	measure 'Tooltip Match Text' =
+			VAR Fixture = SELECTEDVALUE ( FactTeamMatch[FixtureLabel] )
+			VAR Score = SELECTEDVALUE ( FactTeamMatch[Score] )
+			RETURN
+			    IF ( NOT ISBLANK ( Fixture ), Fixture & "  " & Score )
+		displayFolder: 9 Labels
+		lineageTag: 3fad7774-93ff-5515-8cfe-be1a3c4c7c4a
+
+	/// The score(s) of the matches in the filter, as text (used in the big-games matrix).
+	measure 'Match Score' = CONCATENATEX ( FactTeamMatch, FactTeamMatch[Score], ", " )
+		displayFolder: 9 Labels
+		lineageTag: 50be6972-ed58-5c9d-8492-651eb3193d44
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 7fe08125-e172-5443-a613-a1bd1baf31ab
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Placeholder = text], {})
+
+	annotation PBI_ResultType = Table
+

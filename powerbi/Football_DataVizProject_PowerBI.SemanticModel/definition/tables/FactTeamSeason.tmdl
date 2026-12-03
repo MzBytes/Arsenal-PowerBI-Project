@@ -1,0 +1,154 @@
+/// Fact table. One row per team per season with FotMob season totals (xG, set-piece goals, clean sheets ...).
+table FactTeamSeason
+	lineageTag: 928bd9f7-7cc9-5369-8d21-9be1f2831abf
+
+	column TeamKey
+		dataType: string
+		isHidden
+		lineageTag: 410e8158-d4a8-5b8f-9dd7-3a589db9160d
+		summarizeBy: none
+		sourceColumn: TeamKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		dataType: string
+		lineageTag: f08803b2-5eb2-5845-8e6c-20e47aea7f40
+		summarizeBy: none
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = Automatic
+
+	column SeasonxG
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8634d95e-dd5f-58bd-af37-d204123546ca
+		summarizeBy: sum
+		sourceColumn: SeasonxG
+
+		annotation SummarizationSetBy = Automatic
+
+	column SeasonxGA
+		dataType: double
+		formatString: 0.0
+		lineageTag: f1cbf838-f1bc-5890-af52-8ba24697fa36
+		summarizeBy: sum
+		sourceColumn: SeasonxGA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SetPieceGoals
+		dataType: int64
+		lineageTag: 1b40259e-0e24-5a1f-be4c-d4f549e8eedc
+		summarizeBy: sum
+		sourceColumn: SetPieceGoals
+
+		annotation SummarizationSetBy = Automatic
+
+	column SetPiecexG
+		dataType: double
+		formatString: 0.0
+		lineageTag: c393e8ff-6eb2-58f9-b950-56d9341efcae
+		summarizeBy: sum
+		sourceColumn: SetPiecexG
+
+		annotation SummarizationSetBy = Automatic
+
+	column SetPieceGoalsConceded
+		dataType: int64
+		lineageTag: c242d829-cffa-5dcd-93df-d5423d068beb
+		summarizeBy: sum
+		sourceColumn: SetPieceGoalsConceded
+
+		annotation SummarizationSetBy = Automatic
+
+	column CleanSheets
+		dataType: int64
+		lineageTag: 8ade69f6-f366-55b7-add8-de5244052e41
+		summarizeBy: sum
+		sourceColumn: CleanSheets
+
+		annotation SummarizationSetBy = Automatic
+
+	column PossessionPct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8c143ef3-b3c8-55a2-b5d9-bdcfc1f97b96
+		summarizeBy: average
+		sourceColumn: PossessionPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column BigChances
+		dataType: int64
+		lineageTag: ea173abc-af90-529c-af6f-ebc63a719044
+		summarizeBy: sum
+		sourceColumn: BigChances
+
+		annotation SummarizationSetBy = Automatic
+
+	column BigChancesMissed
+		dataType: int64
+		lineageTag: 9c06eee0-0c33-58ee-8571-0d394a4b1201
+		summarizeBy: sum
+		sourceColumn: BigChancesMissed
+
+		annotation SummarizationSetBy = Automatic
+
+	column PenaltiesWon
+		dataType: int64
+		lineageTag: 0e04a47c-7b29-5eb7-912e-c7168759da1c
+		summarizeBy: sum
+		sourceColumn: PenaltiesWon
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShotsOnTargetPerMatch
+		dataType: double
+		formatString: 0.0
+		lineageTag: 34e8afd6-5744-54d7-beee-f0137f93cd8b
+		summarizeBy: average
+		sourceColumn: ShotsOnTargetPerMatch
+
+		annotation SummarizationSetBy = Automatic
+
+	column TouchesOppBox
+		dataType: int64
+		lineageTag: 8f5ef843-ba5d-544d-b194-c0db90be5181
+		summarizeBy: sum
+		sourceColumn: TouchesOppBox
+
+		annotation SummarizationSetBy = Automatic
+
+	column Corners
+		dataType: int64
+		lineageTag: f8dfb839-0a84-58da-b314-68a32dc8de4f
+		summarizeBy: sum
+		sourceColumn: Corners
+
+		annotation SummarizationSetBy = Automatic
+
+	column YellowCards
+		dataType: int64
+		lineageTag: b2e7f7ff-2d56-5262-a5ad-1a58b950df10
+		summarizeBy: sum
+		sourceColumn: YellowCards
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactTeamSeason = m
+		mode: import
+		source =
+				let
+				    Source = fnReadCsv("fotmob_team_season_stats.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"Season", type text}, {"FotMobTeamId", Int64.Type}, {"Team", type text}, {"SetPieceGoals", Int64.Type}, {"SetPieceGoalsConceded", Int64.Type}, {"CleanSheets", Int64.Type}, {"BigChances", Int64.Type}, {"BigChancesMissed", Int64.Type}, {"PenaltiesWon", Int64.Type}, {"TouchesOppBox", Int64.Type}, {"Corners", Int64.Type}, {"YellowCards", Int64.Type}}),
+				    TypedDecimals = Table.TransformColumnTypes(Typed, {{"xG", type number}, {"xGA", type number}, {"SetPieceXG", type number}, {"PossessionPct", type number}, {"ShotsOnTargetPerMatch", type number}}, "en-US"),
+				    Codes = Table.SelectColumns(TeamLookup, {"FotMobTeamId", "Code"}),
+				    Mapped = Table.ExpandTableColumn(Table.NestedJoin(TypedDecimals, {"FotMobTeamId"}, Codes, {"FotMobTeamId"}, "T", JoinKind.LeftOuter), "T", {"Code"}, {"TeamKey"}),
+				    Renamed = Table.RenameColumns(Mapped, {{"xG", "SeasonxG"}, {"xGA", "SeasonxGA"}, {"SetPieceXG", "SetPiecexG"}}),
+				    Removed = Table.RemoveColumns(Renamed, {"FotMobTeamId", "Team"})
+				in
+				    Removed
+
+	annotation PBI_ResultType = Table
+
