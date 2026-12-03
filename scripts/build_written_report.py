@@ -117,11 +117,11 @@ figure {{ margin: 6pt 0; }} figure img {{ border: 1px solid #ddd3bf; }} figcapti
 
 <h2>4. Data model</h2>
 <p>A star schema with <b>4 fact tables</b> (FactTeamMatch: team × match; FactGoal: goal; FactPlayerMatch: Arsenal player × match; FactTeamSeason: club × season) and <b>7 dimension tables</b> (DimTeam, DimOpponent, DimDate, DimMatchweek, DimSeason, DimPlayer, DimSituation), linked by 19 one-to-many relationships with single filter direction. DimOpponent is a role-playing copy of DimTeam so that Arsenal's games can be filtered by the opponent's group (top 6 / rest). All measures live in a separate <code>_Measures</code> table.</p>
-{img("pbi-model.jpg", "Model view in Power BI Desktop")}
+{img("pbi-model.png", "Model view in Power BI Desktop")}
 {model_svg()}
 
 <h2>5. Report pages</h2>
-<p>11 pages: Home, eight question pages, a drill-through page (Player profile) and a tooltip page (Match tooltip); <b>78 data visuals</b> of 12 types (card, line, clustered bar, clustered column, scatter, table, matrix, donut, treemap, gauge, decomposition tree, slicer). Every page uses the same theme ("Arsenal Story": cream background, red for Arsenal only) and the same layout: question header, navigation buttons, KPI cards and an answer box, then charts whose titles state the finding. Interactivity: six slicers (Club, Season, Goal type, Venue, Position, Opponent group), drill-through to the Player profile, a custom tooltip page on Arsenal's league-position line, navigation buttons on every page and bookmarks "Arsenal vs City" / "Whole top 4" on the title race.</p>
+<p>9 pages: Home and the eight question pages; <b>64 data visuals</b> of 12 types (card, line, clustered bar, clustered column, scatter, table, matrix, donut, treemap, gauge, decomposition tree, slicer). Every page uses the same theme ("Arsenal Story": cream background, red for Arsenal only) and the same layout: question header, navigation buttons, KPI cards and an answer box, then charts whose titles state the finding. Interactivity: six slicers (Club, Season, Goal type, Venue, Position, Opponent group), drill-through into page 7 Big games (right-click an opponent, e.g. on page 8; only the opponent is passed), a custom tooltip on Arsenal's league-position line (match, points, xG, xGA), navigation buttons on every page and bookmarks "Arsenal vs City" / "Whole top 4" on the title race.</p>
 <div class="two">{img("pbi-home.jpg", "Home page")}{img("pbi-race.jpg", "Page 1 - Title race")}</div>
 
 <h2>6. Main findings</h2>

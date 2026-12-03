@@ -96,11 +96,6 @@
             }
           }
         }
-      ],
-      "general": [
-        {
-          "properties": {}
-        }
       ]
     },
     "visualContainerObjects": {
@@ -161,23 +156,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "75bec2f9e2d1ae02fa7f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimTeam"
-              }
-            },
-            "Property": "Team"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

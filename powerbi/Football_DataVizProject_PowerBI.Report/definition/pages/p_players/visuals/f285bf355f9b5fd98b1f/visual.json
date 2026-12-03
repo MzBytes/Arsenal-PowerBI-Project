@@ -360,36 +360,7 @@
               }
             }
           ]
-        },
-        "howCreated": "User"
-      },
-      {
-        "name": "c44be0c9c7e9e1e453ca",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimPlayer"
-              }
-            },
-            "Property": "Player"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "42af6c97993a4de82e2e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Player Goals"
-          }
-        },
-        "type": "Advanced"
+        }
       }
     ]
   }

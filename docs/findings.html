@@ -56,7 +56,7 @@
       <li><b>Line chart</b>: axis <code>DimMatchweek[Matchweek]</code>, value <code>[Running Points]</code>, legend <code>DimTeam[Team]</code>, visual filter <code>IsTop4 = "Top 4"</code>.</li>
       <li><b>Line chart</b> of <code>[League Position]</code> (RANKX) for Arsenal with the y-axis inverted so 1st is at the top.</li>
       <li>Cards: <code>[Weeks Top of the Table]</code>, <code>[Top for Good from Matchweek]</code>. Slicer: Club. <b>Bookmarks</b> "Arsenal vs City" / "Whole top 4" switch the legend (the buttons above copy that).</li>
-      <li>Hovering Arsenal's position line (or the race line) shows the <b>Match tooltip page</b>.</li></ul></div>
+      <li><b>Custom tooltip</b>: hovering Arsenal's position line shows the match, points, points so far, xG and xGA (fields in the chart's Tooltips well).</li></ul></div>
   </section>
 
   <section id="q2">
@@ -124,7 +124,7 @@
       <div class="chart"><h4>Assists were shared around</h4><div id="pa"></div></div>
     </div>
     <div class="pbi mt2"><ul><li>Three <b>bar charts</b> (goals, assists, clean sheets), a <b>treemap</b> of minutes by position and a <b>table</b> of every player. Slicer: Position.</li>
-      <li><b>Drill-through</b>: right-click a player → Drill through → <i>Player profile</i> (cards, running goals line, his match-by-match table).</li>
+      <li>The table lists every player with apps, minutes, goals, assists and clean sheets; the Position slicer filters the whole page.</li>
       <li>Clean sheet rule (ours, stated in the report): goalkeeper or defender, 60+ minutes, team conceded 0.</li></ul></div>
   </section>
 
@@ -137,7 +137,8 @@
     </div>
     <div class="pbi mt2"><ul><li><b>Column chart</b> <code>[Points per Game]</code> by <code>DimOpponent[OpponentGroup]</code> (possible only because of the role-playing DimOpponent table).</li>
       <li><b>Matrix</b> opponent × venue showing the score. <b>Decomposition tree</b> of <code>[Points Dropped]</code> → opponent group → venue → opponent.</li>
-      <li>Column chart <code>[PPG vs Rest]</code> for the six best clubs. Slicer: Opponent group.</li></ul></div>
+      <li>Column chart <code>[PPG vs Rest]</code> for the six best clubs. Slicer: Opponent group.</li>
+      <li><b>Drill-through target</b>: right-click an opponent anywhere (e.g. page 8 table) → Drill through → this page, filtered to that club.</li></ul></div>
   </section>
 
   <section id="q8">

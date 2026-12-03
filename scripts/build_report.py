@@ -211,7 +211,7 @@ def series_colors(field, mapping, default=None):
 
 
 def line(x, y, w, h, title, cat, values, series=None, filters=None, colors=None, subtitle=None, y_reverse=False, labels=False,
-         tooltip_page=None):
+         tooltips=None):
     objs = {"lineStyles": [{"properties": {"strokeWidth": lit(3)}}],
             "categoryAxis": [{"properties": {"showAxisTitle": lit(True), "gridlineShow": lit(False)}}],
             "valueAxis": [{"properties": {"showAxisTitle": lit(True), "gridlineStyle": lit("dotted")}}],
@@ -222,12 +222,8 @@ def line(x, y, w, h, title, cat, values, series=None, filters=None, colors=None,
         objs["labels"] = [{"properties": {"show": lit(True)}}]
     if colors:
         objs["dataPoint"] = colors
-    q = roles(Category=[cat], Y=values, Series=[series] if series else None)
-    cont = None
-    if tooltip_page:
-        cont = {"visualTooltip": [{"properties": {"show": lit(True), "type": lit("ReportPage"), "section": lit(tooltip_page),
-                                                  "showChartSpecificTooltips": lit(False)}}]}
-    return visual("lineChart", P(x, y, w, h, 500), q, objects=objs, title=title, subtitle=subtitle, filters=filters, container=cont)
+    q = roles(Category=[cat], Y=values, Series=[series] if series else None, Tooltips=tooltips)
+    return visual("lineChart", P(x, y, w, h, 500), q, objects=objs, title=title, subtitle=subtitle, filters=filters)
 
 
 def bar(x, y, w, h, title, cat, values, kind="clusteredBarChart", series=None, filters=None, sort=None, colors=None,
@@ -324,9 +320,9 @@ TEAM_COLOURS = {"Arsenal": RED, "Man City": SKY, "Man United": INK, "Aston Villa
 PAGES = [
     ("home", "Home"), ("race", "1 Title race"), ("attack", "2 Attack & defence"), ("xg", "3 Expected goals"),
     ("setpieces", "4 Set pieces"), ("homeaway", "5 Home & away"), ("players", "6 Key players"),
-    ("biggames", "7 Big games"), ("extra", "8 Our questions"), ("player", "Player profile"), ("tooltip", "Match tooltip"),
+    ("biggames", "7 Big games"), ("extra", "8 Our questions"),
 ]
-NAV = [p for p in PAGES if p[0] not in ("player", "tooltip")]
+NAV = list(PAGES)
 
 
 def header(page_key, title, question):
@@ -376,9 +372,9 @@ def page_home():
         vs.append(nav_button(760 + (i % 2) * 244, y + (i // 2) * 42, 236, 34, label, pid(key)))
     vs.append(textbox(760, 528, 480, 177, [
         ("HOW TO USE THIS REPORT", 8, RED, True),
-        ("Click a button to open a question. Every page has slicers (filters) at the top right. Right-click a player "
-         "on page 6 and choose Drill through to open his profile. Hover over Arsenal's position line on page 1 to see the match "
-         "behind each week.", 10, INK, False),
+        ("Click a button to open a question. Every page has slicers (filters) at the top right. Right-click an opponent's "
+         "name in the games table on page 8 and choose Drill through > 7 Big games to see Arsenal's record against that club. "
+         "Hover over Arsenal's position line on page 1 to see the match behind each week.", 10, INK, False),
         ("Data: football-data.co.uk (results), FotMob (xG, goal types, player stats).", 8, "#5E5A50", False)], bg="#FFFFFF"))
     return vs
 
@@ -395,13 +391,13 @@ def page_race():
         line(24, 196, 800, 512, "Arsenal pulled clear in the autumn and held on in the spring",
              F_MW, [(mea("Running Points"), "Points so far")], series=(F_TEAM, "Club"),
              filters=[TOP4("TopFour")], colors=series_colors(F_TEAM, TEAM_COLOURS),
-             subtitle="Running total of points after each matchweek (game number 1-38), final top four",
-             tooltip_page=pid("tooltip")),
+             subtitle="Running total of points after each matchweek (game number 1-38), final top four"),
         line(836, 196, 420, 512, "Arsenal were 1st in every week but one from MW 7",
              F_MW, [(mea("League Position"), "League position")], filters=[ONLY_ARS("OnlyArs")],
              colors=[{"properties": {"fill": color(RED)}}], y_reverse=True,
              subtitle="Arsenal's place after each game (1 = top). Hover a week to see the match",
-             tooltip_page=pid("tooltip")),
+             tooltips=[(mea("Tooltip Match Text"), "Match"), (mea("Points"), "Points won"), (mea("Running Points"), "Points so far"),
+                       (mea("xG"), "xG"), (mea("xGA"), "xGA")]),
     ]
     return vs
 
@@ -518,7 +514,7 @@ def page_players():
         slicer(1040, 104, 216, 70, F_POS, "Position"),
         answer_box(24, 104, 1004, 82, "Gyokeres scored 14 (twice anyone else). Odegaard and Trossard made 6 assists each. "
                    "Raya kept 19 clean sheets and played every minute but one game; Rice (3,099) and Zubimendi (3,001) "
-                   "were the outfield ever-presents. Right-click a player > Drill through > Player profile."),
+                   "were the outfield ever-presents."),
         bar(24, 196, 300, 512, "Gyokeres scored twice as many league goals as anyone else", F_PLAYER,
             [(mea("Player Goals"), "Goals")], sort=(mea("Player Goals"), "Descending"), single_color=RED, filters=pf),
         bar(336, 196, 300, 512, "Assists were shared: no player made more than 6", F_PLAYER,
@@ -584,40 +580,9 @@ def page_extra():
     return vs
 
 
-def page_player():
-    vs = [shape(0, 0, W, 64, INK),
-          visual("card", P(24, 8, 760, 50, 2000), roles(Values=[(mea("Selected Player Title"), "Player")]), objects={
-              "labels": [{"properties": {"color": color("#FFFFFF"), "fontSize": lit(16.0)}}],
-              "categoryLabels": [{"properties": {"show": lit(False)}}]},
-              container={"background": [{"properties": {"show": lit(False)}}]}),
-          nav_button(1100, 18, 150, 30, "Back to Key players", pid("players"))]
-    x = 24
-    for m, label in [("Appearances", "Appearances"), ("Minutes", "Minutes"), ("Player Goals", "Goals"),
-                     ("Player Assists", "Assists"), ("Player Clean Sheets", "Clean sheets"), ("Average Rating", "Avg rating")]:
-        vs.append(card(x, 80, 196, 80, m, label, RED if m == "Player Goals" else INK))
-        x += 206
-    vs.append(line(24, 176, 600, 530, "How his goals added up over the season", F_MW,
-                   [(mea("Running Player Goals"), "Goals so far")], colors=[{"properties": {"fill": color(RED)}}]))
-    vs.append(table(636, 176, 620, 530, "Every league match he played",
-                    [(col("FactPlayerMatch", "FixtureLabel"), "Match"), (agg("FactPlayerMatch", "Minutes"), "Mins"),
-                     (agg("FactPlayerMatch", "Goals"), "G"), (agg("FactPlayerMatch", "Assists"), "A"),
-                     (agg("FactPlayerMatch", "xG"), "xG"), (agg("FactPlayerMatch", "Rating", 1), "Rating")]))
-    return vs
-
-
-def page_tooltip():
-    return [
-        visual("card", P(8, 8, 304, 60, 10), roles(Values=[(mea("Tooltip Match Text"), "Match")]), objects={
-            "labels": [{"properties": {"color": color(INK), "fontSize": lit(16.0)}}],
-            "categoryLabels": [{"properties": {"show": lit(False)}}]}),
-        card(8, 76, 148, 70, "xG", "xG", INK, ars=False), card(164, 76, 148, 70, "xGA", "xGA", RED, ars=False),
-        card(8, 154, 148, 70, "Points", "Points won", RED, ars=False), card(164, 154, 148, 70, "Running Points", "Points so far", INK, ars=False),
-    ]
-
-
 BUILDERS = {"home": page_home, "race": page_race, "attack": page_attack, "xg": page_xg, "setpieces": page_setpieces,
             "homeaway": page_homeaway, "players": page_players, "biggames": page_biggames, "extra": page_extra,
-            "player": page_player, "tooltip": page_tooltip}
+}
 
 
 def page_json(key, display):
@@ -626,19 +591,12 @@ def page_json(key, display):
          "objects": {"background": [{"properties": {"color": color(PAPER), "transparency": lit(0.0)}}],
                      "outspace": [{"properties": {"color": color(PAPER)}}]}}
     filters = [] if key in ("homeaway", "attack") else [dict(SEASON_2526)]
-    if key == "player":
-        p["pageBinding"] = {"name": "PlayerDrill", "type": "Drillthrough",
-                            "parameters": [{"name": "PlayerParam", "boundFilter": "PlayerDrillFilter",
-                                            "fieldExpr": F_PLAYER}]}
-        filters.append({"name": "PlayerDrillFilter", "field": F_PLAYER, "type": "Categorical", "howCreated": "Drillthrough"})
-    if key == "tooltip":
-        p["height"], p["width"] = 232, 320
-        p["displayOption"] = "ActualSize"
-        p["visibility"] = "HiddenInViewMode"
-        p["type"] = "Tooltip"
-        p["pageBinding"] = {"name": "TooltipBinding", "type": "Tooltip", "parameters": []}
-    if key == "player":
-        p["visibility"] = "HiddenInViewMode"
+    if key == "biggames":
+        # Drill-through target: right-click an opponent anywhere (e.g. the games table on page 8) > Drill through > 7 Big games
+        p["pageBinding"] = {"name": "OpponentDrill", "type": "Drillthrough",
+                            "parameters": [{"name": "OpponentParam", "boundFilter": "OpponentDrillFilter", "fieldExpr": F_OPP}],
+                            "acceptsFilterContext": "None"}  # only the opponent is passed ("Keep all filters" off)
+        filters.append({"name": "OpponentDrillFilter", "field": F_OPP, "type": "Categorical", "howCreated": "Drillthrough"})
     if filters:
         p["filterConfig"] = {"filters": filters}
     return p

@@ -39,14 +39,23 @@
       <div class="card"><span class="ok">✓</span> <b>Power Query cleaning</b><br><span class="muted">13 steps, Matchweek created in Power Query</span></div>
       <div class="card"><span class="ok">✓</span> <b>Star schema</b> ≥1 fact, ≥2 dims<br><span class="muted">4 facts, 7 dimensions, 19 relationships</span></div>
       <div class="card"><span class="ok">✓</span> <b>DAX incl. running totals &amp; rankings</b><br><span class="muted">86 measures: Running Points, League Position, Goals Against Rank…</span></div>
-      <div class="card"><span class="ok">✓</span> <b>≥ 5 pages, ≥ 20 visuals</b><br><span class="muted">11 pages, 78 data visuals</span></div>
+      <div class="card"><span class="ok">✓</span> <b>≥ 5 pages, ≥ 20 visuals</b><br><span class="muted">9 pages, 64 data visuals</span></div>
       <div class="card"><span class="ok">✓</span> <b>≥ 6 visual types</b><br><span class="muted">card, line, bar/column, scatter, table/matrix, treemap, gauge, decomposition tree, donut</span></div>
       <div class="card"><span class="ok">✓</span> <b>Finding titles, one theme</b><br><span class="muted">"Arsenal conceded 27: 8 fewer…", theme Arsenal Story</span></div>
       <div class="card"><span class="ok">✓</span> <b>≥ 3 slicers</b><br><span class="muted">Club, Season, Goal type, Venue, Position, Opponent group</span></div>
-      <div class="card"><span class="ok">✓</span> <b>Drill-through page</b><br><span class="muted">Player profile (DimPlayer[Player])</span></div>
-      <div class="card"><span class="ok">✓</span> <b>Custom tooltip page</b><br><span class="muted">Match tooltip on the title race</span></div>
+      <div class="card"><span class="ok">✓</span> <b>Drill-through</b><br><span class="muted">Page 7 Big games, by DimOpponent[Opponent]</span></div>
+      <div class="card"><span class="ok">✓</span> <b>Custom tooltip</b><br><span class="muted">Arsenal's position line on page 1</span></div>
       <div class="card"><span class="ok">✓</span> <b>Buttons + bookmark</b><br><span class="muted">Navigation bar on every page; bookmarks "Arsenal vs City" / "Whole top 4"</span></div>
     </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap split">
+    <div><div class="eyebrow">Interactivity inside the main pages</div><h3>Custom tooltip and drill-through</h3>
+      <p><b>Custom tooltip:</b> hover a week on Arsenal's position line (page 1). The fields we added to the chart's Tooltips well show the match, the points won, the running total, xG and xGA.</p>
+      <p class="mb0"><b>Drill-through:</b> on page 8, right-click an opponent in the games table → Drill through → <i>7 Big games</i>. The page then shows only the games against that club (Keep all filters is off).</p></div>
+    <img class="screen" src="assets/img/pbi-tooltip.jpg" alt="Custom tooltip on Arsenal's position line" loading="lazy">
   </div>
 </section>
 
@@ -62,7 +71,7 @@ const PAGES = [
   ["home", "Home", "The question, the answer box, five KPI cards, the final table and buttons to every question.",
     [["card ×5", "Points, Record W-D-L, Goals For, Goals Against, Clean Sheets (page filter Season = 2025/26)."], ["table", "Final table: DimTeam[FinalPosition], Team + measures P W D L GF GA GD Pts, sorted by Points."], ["buttons", "Page navigation to the 8 question pages."]]],
   ["race", "1 · Title race", "Running points of the final top four, Arsenal's league position each week, and the two bookmarks.",
-    [["line", "DimMatchweek[Matchweek] × [Running Points], legend DimTeam[Team], visual filter IsTop4 = Top 4. Tooltip: Match tooltip page."], ["line", "[League Position] for Arsenal, Y axis inverted (1 at the top)."], ["card ×3", "[Weeks Top of the Table] = 32, [Top for Good from Matchweek] = 34, [Points] = 85."], ["slicer", "DimTeam[Team]."], ["bookmarks", "Arsenal vs City · Whole top 4."]]],
+    [["line", "DimMatchweek[Matchweek] × [Running Points], legend DimTeam[Team], visual filter IsTop4 = Top 4."], ["line", "[League Position] for Arsenal, Y axis inverted (1 at the top). Custom tooltip: Tooltip Match Text, Points, Running Points, xG, xGA."], ["card ×3", "[Weeks Top of the Table] = 32, [Top for Good from Matchweek] = 34, [Points] = 85."], ["slicer", "DimTeam[Team]."], ["bookmarks", "Arsenal vs City · Whole top 4."]]],
   ["attack", "2 · Attack & defence", "Arsenal's attack was 2nd, their defence 1st by a distance.",
     [["bar", "[Goals Against] by club, ascending, Arsenal in red."], ["scatter", "[Goals For] × [Goals Against] per club."], ["column ×2", "Arsenal vs [League Avg …] and [Top 4 Avg …] (AVERAGEX)."], ["card ×4", "Goals For / Against and their RANKX ranks."], ["slicer", "DimSeason[Season]."]]],
   ["xg", "3 · Expected goals", "xG vs xGA for every club; Arsenal's goals and xG accumulating; finishing above/below xG.",
@@ -71,16 +80,12 @@ const PAGES = [
     [["donut", "[Goals Scored (events)] by DimSituation[SituationGroup] (Arsenal)."], ["treemap", "Same by DimSituation[Situation]: Corner 17…"], ["bar", "[Set-Piece Goals] per club."], ["card ×4", "Set-piece goals, share, open-play goals, set-piece goals conceded."], ["slicer", "DimSituation[SituationGroup] (goal type)."]]],
   ["homeaway", "5 · Home & away", "Points by venue for both seasons; the only page without the 2025/26 page filter.",
     [["column", "[Points] by Venue, legend Season."], ["gauge", "[Home Points] with maximum [Max Home Points] = 57."], ["matrix", "Season × Venue: W, D, L, Pts."], ["column", "Points in each of the 38 games, coloured by venue."], ["slicer", "FactTeamMatch[Venue]."]]],
-  ["players", "6 · Key players", "Goals, assists, clean sheets and minutes. Right-click a player → Drill through → Player profile.",
+  ["players", "6 · Key players", "Goals, assists, clean sheets and minutes for every player.",
     [["bar ×3", "[Player Goals], [Player Assists], [Player Clean Sheets] by DimPlayer[Player]."], ["treemap", "[Minutes] by DimPlayer[PositionName]."], ["table", "Player, Apps, Mins, G, A, CS, sorted by minutes."], ["slicer", "DimPlayer[PositionName]."]]],
-  ["biggames", "7 · Big games", "Points per game against the top 6 vs the rest, results vs each top-6 club, where points were dropped.",
-    [["column", "[Points per Game] by DimOpponent[OpponentGroup]."], ["matrix", "Opponent × Venue showing the score (top 6 only)."], ["decomposition tree", "[Points Dropped] → OpponentGroup → Venue → Opponent."], ["column", "[PPG vs Rest] for the top-6 clubs."], ["slicer", "DimOpponent[OpponentGroup]."]]],
+  ["biggames", "7 · Big games", "Points per game against the top 6 vs the rest, results vs each top-6 club, where points were dropped. Also the drill-through target: right-click an opponent on page 8 → Drill through.",
+    [["column", "[Points per Game] by DimOpponent[OpponentGroup]."], ["matrix", "Opponent × Venue showing the score (top 6 only)."], ["decomposition tree", "[Points Dropped] → OpponentGroup → Venue → Opponent."], ["column", "[PPG vs Rest] for the top-6 clubs."], ["slicer", "DimOpponent[OpponentGroup]."], ["drill-through", "Field DimOpponent[Opponent], Keep all filters off."]]],
   ["extra", "8 · Our questions", "Clean sheets, winning margins and points through the season.",
     [["card ×2", "[Points from Clean Sheets] = 53, [Share of Points from Clean Sheets] = 62%."], ["column", "Games by FactTeamMatch[Margin] (built in Power Query)."], ["column", "[Points per Game] by DimDate[MonthYear]."], ["table", "All 38 games with score, result, xG and xGA."]]],
-  ["player", "Player profile (drill-through)", "Hidden page reached by right-click → Drill through on any visual that shows players.",
-    [["card ×6", "Apps, Minutes, Goals, Assists, Clean sheets, Avg rating for the chosen player."], ["line", "[Running Player Goals] by matchweek."], ["table", "His matches: FixtureLabel, minutes, G, A, xG, rating."], ["button", "Back to Key players."]]],
-  ["tooltip", "Match tooltip", "A 320×232 tooltip page shown when hovering Arsenal's league-position line on the title race.",
-    [["card ×5", "[Tooltip Match Text] (e.g. 'at Man City 1-2'), xG, xGA, Points, Running Points."]]],
 ];
 document.getElementById("pages").innerHTML = PAGES.map(([k, t, d, vis]) => `
   <div class="page-row reveal">

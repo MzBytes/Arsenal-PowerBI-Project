@@ -56,7 +56,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'2 Attack/defence'"
+                  "Value": "'2 Attack & defence'"
                 }
               }
             },

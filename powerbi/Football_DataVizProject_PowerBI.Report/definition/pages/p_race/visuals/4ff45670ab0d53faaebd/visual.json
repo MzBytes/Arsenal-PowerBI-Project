@@ -32,6 +32,85 @@
             }
           ]
         },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tooltip Match Text"
+                }
+              },
+              "queryRef": "_Measures.Tooltip Match Text",
+              "nativeQueryRef": "Tooltip Match Text",
+              "displayName": "Match"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Points"
+                }
+              },
+              "queryRef": "_Measures.Points",
+              "nativeQueryRef": "Points",
+              "displayName": "Points won"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Running Points"
+                }
+              },
+              "queryRef": "_Measures.Running Points",
+              "nativeQueryRef": "Running Points",
+              "displayName": "Points so far"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "xG"
+                }
+              },
+              "queryRef": "_Measures.xG",
+              "nativeQueryRef": "xG",
+              "displayName": "xG"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "xGA"
+                }
+              },
+              "queryRef": "_Measures.xGA",
+              "nativeQueryRef": "xGA",
+              "displayName": "xGA"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -365,40 +444,6 @@
             }
           }
         }
-      ],
-      "visualTooltip": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "type": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Canvas'"
-                }
-              }
-            },
-            "section": {
-              "expr": {
-                "Literal": {
-                  "Value": "'p_tooltip'"
-                }
-              }
-            },
-            "showChartSpecificTooltips": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
       ]
     },
     "drillFilterOtherVisuals": true
@@ -456,36 +501,7 @@
               }
             }
           ]
-        },
-        "howCreated": "User"
-      },
-      {
-        "name": "d0cee52a53143d1041c2",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimMatchweek"
-              }
-            },
-            "Property": "Matchweek"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "2aae141bc87c4e9df7d6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "League Position"
-          }
-        },
-        "type": "Advanced"
+        }
       }
     ]
   }

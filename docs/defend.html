@@ -50,7 +50,7 @@
       <div class="card gold"><div class="member"><div class="badge m3">3</div><div><h4>DAX, xG and set pieces</h4>
         <ul class="script"><li>Measures table: <code>Running Points</code> (running total) and <code>League Position</code> / <code>Goals Against Rank</code> (RANKX).</li><li>Page 3: what xG is; 71 vs 65, 27 vs 28.</li><li>Page 4: 23 set-piece goals, 32%.</li></ul></div></div></div>
       <div class="card" style="border-top:4px solid #1F3A5F"><div class="member"><div class="badge m4">4</div><div><h4>Home &amp; away, players, interactivity</h4>
-        <ul class="script"><li>Page 5: +8 at home vs 2024/25, gauge 47/57.</li><li>Page 6: Gyökeres, Ødegaard/Trossard, Raya; <b>right-click → Drill through</b> to the Player profile.</li><li>Hover Arsenal's position line on the title race → the <b>Match tooltip</b> page.</li></ul></div></div></div>
+        <ul class="script"><li>Page 5: +8 at home vs 2024/25, gauge 47/57.</li><li>Page 6: Gyökeres, Ødegaard/Trossard, Raya.</li><li>Interactivity: hover Arsenal's position line (page 1) for the <b>custom tooltip</b>; on page 8 right-click an opponent → <b>Drill through → 7 Big games</b>.</li></ul></div></div></div>
       <div class="card" style="border-top:4px solid #6E695E"><div class="member"><div class="badge m5">5</div><div><h4>Big games, our questions, conclusion and limits</h4>
         <ul class="script"><li>Page 7: 1.1 ppg vs top 6, 2.64 vs the rest; decomposition tree.</li><li>Page 8: clean sheets = 62% of points, 14 one-goal wins.</li><li>The verdict and the limits (correlation ≠ cause, xG model, small samples).</li></ul></div></div></div>
       <div class="card"><h4>Opening line (Member 1)</h4><div class="say">Arsenal won the 2025/26 league with 85 points. Our report shows they won it mainly with defence: they conceded only 27 goals and allowed the fewest chances in the league, scored the most set-piece goals, and dropped almost no points at home or against teams outside the top six.</div></div>
@@ -84,7 +84,7 @@
       <li>☐ If refresh fails: Transform data → Edit parameters → <code>DataFolder</code> = your path to <code>data\raw\</code>.</li>
       <li>☐ Each member did every live-change drill once.</li>
       <li>☐ Everyone can say the six numbers: 85 · 27 · 23 · 47 · 1.1 vs 2.64 · MW 34.</li>
-      <li>☐ Everyone can define: fact, dimension, star schema, measure, filter context, CALCULATE, RANKX, running total, xG, set piece, drill-through, tooltip page, bookmark.</li>
+      <li>☐ Everyone can define: fact, dimension, star schema, measure, filter context, CALCULATE, RANKX, running total, xG, set piece, drill-through, custom tooltip, bookmark.</li>
       <li>☐ Report PDF (5–7 pages) and file name <code>Football_DataVizProject_PowerBI.pbix</code> checked.</li>
     </ul>
   </section>
@@ -107,8 +107,8 @@ const DRILLS = [
   ["Edit a Power Query step", "e.g. change the clean-sheet rule to 45 minutes.", ["Home → <b>Transform data</b> → query <code>FactPlayerMatch</code>.", "Click step <code>AddedCleanSheet</code> → edit 60 to 45 in the formula bar.", "<b>Close &amp; Apply</b>."]],
   ["Add a column in Power Query", "e.g. a 'Big win' flag.", ["Transform data → query FactTeamMatch → <b>Add Column</b> → <b>Custom column</b>.", "Formula: <code>if [GoalsFor] - [GoalsAgainst] &gt;= 3 then \"Big win\" else \"Other\"</code>.", "Close &amp; Apply, then use it in a chart."]],
   ["Create a bookmark", "", ["Set the page the way you want (filters, visible visuals).", "<b>View</b> → <b>Bookmarks</b> → <b>Add</b> → rename it.", "Insert → Buttons → Blank → Format → <b>Action</b> on → Type Bookmark → choose it. (Ctrl+click a button in Desktop.)"]],
-  ["Set up drill-through", "", ["Open the target page → Visualizations → <b>Build</b> → <b>Drill through</b> well → drag <code>DimPlayer[Player]</code>.", "Power BI adds a Back button. On any visual showing players: right-click → Drill through → that page."]],
-  ["Use a tooltip page", "", ["Tooltip page: Format page → <b>Page information</b> → Allow use as tooltip = On; canvas size Tooltip.", "On the chart: Format visual → General → <b>Tooltips</b> → Type <b>Report page</b> → Page = Match tooltip."]],
+  ["Set up drill-through", "e.g. make page 6 a drill-through target for players.", ["Open the target page, click empty canvas → Visualizations → <b>Build</b> → <b>Drill through</b> well → drag <code>DimPlayer[Player]</code>.", "Turn <b>Keep all filters</b> off so only the player is passed.", "On any visual showing players: right-click → Drill through → that page. (Ours: page 7 with DimOpponent[Opponent].)"]],
+  ["Customise a tooltip", "e.g. add xG to the hover of a chart.", ["Select the visual → Visualizations → <b>Build</b> → drag a measure (e.g. <code>[xG]</code>) into the <b>Tooltips</b> well.", "Hover a data point: the new field appears. Ours: Arsenal's position line shows Match, Points won, Points so far, xG, xGA.", "(A separate report-page tooltip is also possible: Format page → Page information → Allow use as tooltip.)"]],
   ["Edit a relationship", "", ["<b>Model view</b> → double-click the line between two tables.", "Check columns, cardinality (Many to one) and cross-filter direction (Single)."]],
   ["Point the data to a new folder", "", ["Home → Transform data → <b>Edit parameters</b> → DataFolder → paste the new path ending in <code>\\</code>.", "Apply changes → Refresh."]],
   ["Add a new page with navigation", "", ["New page (+) → name it.", "Insert → Buttons → <b>Navigator</b> → Page navigator (auto buttons), or a Blank button with Action = Page navigation."]],
@@ -161,8 +161,8 @@ const Q = [
   ["Visuals", "What does the decomposition tree show?", "Points dropped broken down step by step: by opponent group, then venue, then opponent. It shows that most dropped points came against the top 6."],
   // interactivity
   ["Interactivity", "Where are your slicers?", "Title race: Club. Attack & defence: Season (defaults to 2025/26). Set pieces: Goal type. Home & away: Venue. Key players: Position. Big games: Opponent group."],
-  ["Interactivity", "How does the drill-through work?", "Player profile has DimPlayer[Player] as its drill-through field. Right-click a player in any visual → Drill through → Player profile opens filtered to him, with a back button."],
-  ["Interactivity", "What is your tooltip page?", "'Match tooltip', a small page (320×232) set as a tooltip. Hovering a week on Arsenal's position line (title race page) shows the match: opponent, score, xG, xGA, points."],
+  ["Interactivity", "How does the drill-through work?", "Page 7 Big games is also a drill-through target with DimOpponent[Opponent] as its field. Right-click an opponent (e.g. in the games table on page 8) → Drill through → 7 Big games shows only the games against that club. Keep all filters is off, so only the opponent is passed."],
+  ["Interactivity", "Where is your custom tooltip?", "On page 1, Arsenal's league-position line. We added fields to its Tooltips well (Tooltip Match Text, Points, Running Points, xG, xGA), so hovering a week shows e.g. 'MW23 vs MUN 2-3', 0 points, 50 so far, xG 1.2, xGA 0.7. We kept every feature inside the 8 main pages instead of adding extra pages."],
   ["Interactivity", "Which bookmarks do you have?", "On the title race: 'Arsenal vs City' (two lines) and 'Whole top 4'. Buttons switch between them."],
   ["Interactivity", "How do users move between pages?", "Navigation buttons on every page (header bar) and a menu on the Home page; buttons use Action = Page navigation."],
   // football findings
@@ -202,7 +202,7 @@ const FLASH = [["Arsenal's points", "85 (26 W, 7 D, 5 L), 7 more than Man City (
   ["Set-piece goals", "23 (17 corners, 4 free kicks, 2 throw-ins) = 32% of 71. Most in the league."], ["Top for good from", "Matchweek 34. Top in 32 of 38 weeks; only lost 1st at MW 33."],
   ["Home vs away", "Home 47 (15-2-2), away 38 (11-5-3). 2024/25: 39 home, 35 away."], ["Against the top 6", "11 points from 10 games (3-2-5), 1.10 per game. Vs the rest 2.64."],
   ["Top scorer / assists", "Gyökeres 14 goals. Ødegaard & Trossard 6 assists."], ["Clean sheets", "19 team clean sheets; Raya 19, Gabriel 17, Saliba 15."],
-  ["Most minutes", "Raya 3,330, Rice 3,099, Zubimendi 3,001."], ["Model size", "4 facts, 7 dimensions, 19 relationships, 86 measures, 11 pages."]];
+  ["Most minutes", "Raya 3,330, Rice 3,099, Zubimendi 3,001."], ["Model size", "4 facts, 7 dimensions, 19 relationships, 86 measures, 9 pages."]];
 document.getElementById("flashGrid").innerHTML = FLASH.map(([q, a]) => `<div class="flash"><div class="in"><div class="face front"><div class="hint">Question</div><div class="q">${q}</div><div class="muted" style="font-size:13px">click to flip</div></div><div class="face back"><div class="hint">Answer</div><p style="margin-top:auto;margin-bottom:auto;font:600 19px/1.4 Fraunces,serif">${a}</p></div></div></div>`).join("");
 document.querySelectorAll(".flash").forEach(c => c.addEventListener("click", () => c.classList.toggle("flip")));
 </script>

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
   "pageOrder": [
     "p_home",
     "p_race",
@@ -9,9 +9,7 @@
     "p_homeaway",
     "p_players",
     "p_biggames",
-    "p_extra",
-    "p_player",
-    "p_tooltip"
+    "p_extra"
   ],
-  "activePageName": "p_race"
+  "activePageName": "p_home"
 }

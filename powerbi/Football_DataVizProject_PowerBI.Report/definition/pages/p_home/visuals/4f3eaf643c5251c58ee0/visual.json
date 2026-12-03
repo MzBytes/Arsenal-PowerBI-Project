@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Click a button to open a question. Every page has slicers (filters) at the top right. Right-click a player on page 6 and choose Drill through to open his profile. Hover over Arsenal's position line on page 1 to see the match behind each week.",
+                    "value": "Click a button to open a question. Every page has slicers (filters) at the top right. Right-click an opponent's name in the games table on page 8 and choose Drill through > 7 Big games to see Arsenal's record against that club. Hover over Arsenal's position line on page 1 to see the match behind each week.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1B1A17",

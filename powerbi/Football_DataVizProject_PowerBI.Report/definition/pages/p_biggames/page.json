@@ -48,6 +48,27 @@
       }
     ]
   },
+  "pageBinding": {
+    "name": "OpponentDrill",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "OpponentParam",
+        "boundFilter": "OpponentDrillFilter",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimOpponent"
+              }
+            },
+            "Property": "Opponent"
+          }
+        }
+      }
+    ],
+    "acceptsFilterContext": "None"
+  },
   "filterConfig": {
     "filters": [
       {
@@ -102,6 +123,21 @@
             }
           ]
         }
+      },
+      {
+        "name": "OpponentDrillFilter",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimOpponent"
+              }
+            },
+            "Property": "Opponent"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
       }
     ]
   }
