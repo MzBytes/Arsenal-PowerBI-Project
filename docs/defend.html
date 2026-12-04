@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Defend it · The Title Season</title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <style>
   .timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin: 26px 0 10px; border-radius: 12px; overflow: hidden; }
   .timeline div { padding: 12px; color: #fff; font: 700 13px/1.3 var(--sans); }
@@ -91,7 +91,7 @@
   </main>
 </div>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=3"></script>
 <script>
 const DRILLS = [
   ["Change a chart's type", "e.g. turn the 'set pieces by club' bar chart into a column chart.", ["Click the visual once to select it.", "In <b>Visualizations</b>, click the new chart icon (clustered column).", "Fields stay in place; check the title still fits."]],
@@ -202,7 +202,7 @@ const FLASH = [["Arsenal's points", "85 (26 W, 7 D, 5 L), 7 more than Man City (
   ["Set-piece goals", "23 (17 corners, 4 free kicks, 2 throw-ins) = 32% of 71. Most in the league."], ["Top for good from", "Matchweek 34. Top in 32 of 38 weeks; only lost 1st at MW 33."],
   ["Home vs away", "Home 47 (15-2-2), away 38 (11-5-3). 2024/25: 39 home, 35 away."], ["Against the top 6", "11 points from 10 games (3-2-5), 1.10 per game. Vs the rest 2.64."],
   ["Top scorer / assists", "Gyökeres 14 goals. Ødegaard & Trossard 6 assists."], ["Clean sheets", "19 team clean sheets; Raya 19, Gabriel 17, Saliba 15."],
-  ["Most minutes", "Raya 3,330, Rice 3,099, Zubimendi 3,001."], ["Model size", "4 facts, 7 dimensions, 19 relationships, 86 measures, 9 pages."]];
+  ["Most minutes", "Raya 3,330, Rice 3,099, Zubimendi 3,001."], ["Model size", "4 facts, 7 dimensions, 19 relationships, 85 measures, 9 pages."]];
 document.getElementById("flashGrid").innerHTML = FLASH.map(([q, a]) => `<div class="flash"><div class="in"><div class="face front"><div class="hint">Question</div><div class="q">${q}</div><div class="muted" style="font-size:13px">click to flip</div></div><div class="face back"><div class="hint">Answer</div><p style="margin-top:auto;margin-bottom:auto;font:600 19px/1.4 Fraunces,serif">${a}</p></div></div></div>`).join("");
 document.querySelectorAll(".flash").forEach(c => c.addEventListener("click", () => c.classList.toggle("flip")));
 </script>

@@ -192,10 +192,10 @@ function groupedColumns(el, cats, series, { fmt = d3.format("d"), yMax } = {}) {
 function resultStrip(el, data, colorBy = "res") {
   const res = data.race.arsenal_results;
   el.innerHTML = "";
-  const wrap = d3.select(el).append("div").style("display", "grid").style("grid-template-columns", "repeat(19, 1fr)").style("gap", "6px");
+  const wrap = d3.select(el).append("div").style("display", "grid").style("grid-template-columns", "repeat(10, 1fr)").style("gap", "8px");
   wrap.selectAll("div").data(res).join("div")
     .style("aspect-ratio", "1").style("border-radius", "8px").style("display", "grid").style("place-items", "center")
-    .style("font", "700 11px Inter").style("color", "#fff").style("cursor", "default")
+    .style("font", "700 14px Inter").style("color", "#fff").style("cursor", "default")
     .style("background", d => colorBy === "venue" ? (d.venue === "Home" ? C.red : C.ink) : d.res === "W" ? C.red : d.res === "D" ? C.gold : C.ink)
     .style("opacity", 0).style("transform", "scale(.6)")
     .text(d => d.res)

@@ -293,3 +293,5 @@ footer a { color: #f3ede1; }
 .figure-cap { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .screen { border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); background: #fff; }
 @keyframes pop { from { transform: scale(.85); opacity: 0 } }
+.with-toc > main { min-width: 0; }
+.measure pre, pre { white-space: pre-wrap; word-break: break-word; }

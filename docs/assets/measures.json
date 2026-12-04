@@ -582,13 +582,6 @@
  },
  {
   "folder": "9 Labels",
-  "name": "Selected Player Title",
-  "format": null,
-  "dax": "\"Player profile: \" & SELECTEDVALUE ( DimPlayer[Player], \"select a player\" )",
-  "description": ""
- },
- {
-  "folder": "9 Labels",
   "name": "Match Score",
   "format": null,
   "dax": "CONCATENATEX ( FactTeamMatch, FactTeamMatch[Score], \", \" )",

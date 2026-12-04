@@ -16,7 +16,7 @@ the top six (1.10 points per game) but almost never slipped against the other fo
 
 | File | What |
 |---|---|
-| [`Football_DataVizProject_PowerBI.pbix`](Football_DataVizProject_PowerBI.pbix) | The Power BI report to submit (9 pages, model and 86 measures) |
+| [`Football_DataVizProject_PowerBI.pbix`](Football_DataVizProject_PowerBI.pbix) | The Power BI report to submit (9 pages, model and 85 measures) |
 | [`report/Football_DataVizProject_Report.pdf`](report/Football_DataVizProject_Report.pdf) | Written report: question, sources, cleaning steps, data model, DAX measures, findings, limits |
 | [`powerbi/`](powerbi/) | The same report as a Power BI Project (`.pbip`): the model in TMDL and the pages in PBIR, readable text |
 | [`docs/`](docs/) | The study-guide website (GitHub Pages) |
@@ -29,10 +29,10 @@ the top six (1.10 points per game) but almost never slipped against the other fo
 |---|---|
 | Import and clean data with Power Query, Matchweek created in Power Query | `Results_Long` query (home/away unpivot, Group by + index = Matchweek), 13 steps listed in the written report |
 | Star schema, ≥ 1 fact and ≥ 2 dimensions | 4 facts (FactTeamMatch, FactGoal, FactPlayerMatch, FactTeamSeason), 7 dimensions, 19 one-to-many relationships |
-| DAX incl. running totals and rankings | `Running Points`, `Running xG`, `League Position` (RANKX), `Goals Against Rank`, … (86 measures) |
+| DAX incl. running totals and rankings | `Running Points`, `Running xG`, `League Position` (RANKX), `Goals Against Rank`, … (85 measures) |
 | ≥ 5 pages, ≥ 20 visuals, ≥ 6 visual types | 9 pages (Home + 8 questions), 64 data visuals, 12 types (card, line, bar, column, scatter, table, matrix, donut, treemap, gauge, decomposition tree, slicer) |
 | Titles state the finding, one theme | e.g. "Arsenal conceded 27: 8 fewer than any other club"; theme `Arsenal Story` |
-| ≥ 3 slicers, drill-through, tooltip page, buttons, bookmark | Club / Season / Goal-type / Venue / Position / Opponent-group slicers; drill-through into page 7 Big games (by opponent); custom tooltip on Arsenal's position line (page 1); navigation bar; bookmarks "Arsenal vs City" and "Whole top 4" |
+| ≥ 3 slicers, drill-through, custom tooltip, buttons, bookmark | Club / Season / Goal-type / Venue / Position / Opponent-group slicers; drill-through into page 7 Big games (by opponent); custom tooltip on Arsenal's position line (page 1); navigation bar; bookmarks "Arsenal vs City" and "Whole top 4" |
 
 ## Data sources
 

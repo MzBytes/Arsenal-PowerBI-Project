@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How we built it · The Title Season</title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <style>
   .unpivot { display: grid; grid-template-columns: 1fr 80px 1fr; gap: 10px; align-items: center; }
   @media (max-width: 800px) { .unpivot { grid-template-columns: 1fr; } }
@@ -125,7 +125,7 @@ ExpandedGames = <span class="f">Table.ExpandTableColumn</span>(GroupedByTeam, <s
     <div class="card model"><svg viewBox="0 0 980 560" id="modelSvg"></svg><p class="figure-cap" id="modelCap">Red = fact tables (events, numbers). White = dimensions (things we filter by).</p></div>
     <div class="grid-2 mt2">
       <div class="card"><h4>Why <i>DimOpponent</i> is a copy of DimTeam</h4><p class="mb0">FactTeamMatch has two club columns (TeamKey, OpponentKey). One table can't have two active relationships to the same fact, so we made a second copy for the opponent role. That's what lets us slice "Arsenal's games vs the top 6". This is called a <b>role-playing dimension</b>.</p></div>
-      <div class="card"><h4>Why a separate <i>_Measures</i> table</h4><p class="mb0">An empty table whose only job is to hold all 86 measures in display folders (1 Results … 9 Labels), so they are easy to find.</p></div>
+      <div class="card"><h4>Why a separate <i>_Measures</i> table</h4><p class="mb0">An empty table whose only job is to hold all 85 measures in display folders (1 Results … 9 Labels), so they are easy to find.</p></div>
       <div class="card"><h4>Why DimMatchweek</h4><p class="mb0">The running totals need a "matchweek axis" that we can remove filters from (<code>ALL(DimMatchweek[Matchweek])</code>). Keeping it in a dimension is cleaner than using the fact column.</p></div>
       <div class="card"><h4>Grain (what one row is)</h4><p class="mb0">FactTeamMatch: team × match. FactGoal: goal. FactPlayerMatch: player × match. FactTeamSeason: team × season. Always say the grain when asked about a table.</p></div>
     </div>
@@ -133,7 +133,7 @@ ExpandedGames = <span class="f">Table.ExpandTableColumn</span>(GroupedByTeam, <s
 
   <section id="measures">
     <div class="eyebrow">Step 4</div><h2>All DAX measures</h2>
-    <p class="lede">86 measures in 9 folders. Search by name or word ("running", "RANKX", "set piece").</p>
+    <p class="lede">85 measures in 9 folders. Search by name or word ("running", "RANKX", "set piece").</p>
     <div class="grid-3">
       <div class="card red"><h4>Running total</h4><pre style="font-size:12px">Running Points =
 <span class="k">VAR</span> CurrentWeek = <span class="f">MAX</span>(DimMatchweek[Matchweek])
@@ -189,7 +189,7 @@ ExpandedGames = <span class="f">Table.ExpandTableColumn</span>(GroupedByTeam, <s
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=3"></script>
 <script>
 /* ---- unpivot animation ---- */
 (() => {

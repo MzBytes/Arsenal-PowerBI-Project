@@ -557,10 +557,6 @@ table _Measures
 		displayFolder: 8 Players
 		lineageTag: 3ea60414-b89e-5313-885e-652127fa962a
 
-	measure 'Selected Player Title' = "Player profile: " & SELECTEDVALUE ( DimPlayer[Player], "select a player" )
-		displayFolder: 9 Labels
-		lineageTag: 87db3b5c-1b51-58f1-a2e9-0c26077f008d
-
 	/// For the tooltip page, e.g. 'MW33 at MCI  1-2'.
 	measure 'Tooltip Match Text' =
 			VAR Fixture = SELECTEDVALUE ( FactTeamMatch[FixtureLabel] )

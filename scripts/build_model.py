@@ -514,7 +514,6 @@ VAR CurrentWeek = MAX ( DimMatchweek[Matchweek] )
 RETURN
     CALCULATE ( [Player Goals], FILTER ( ALL ( DimMatchweek[Matchweek] ), DimMatchweek[Matchweek] <= CurrentWeek ) )""", ""),
     # ---- labels used in titles and the tooltip ----
-    ("9 Labels", "Selected Player Title", None, '"Player profile: " & SELECTEDVALUE ( DimPlayer[Player], "select a player" )', ""),
     ("9 Labels", "Match Score", None, 'CONCATENATEX ( FactTeamMatch, FactTeamMatch[Score], ", " )', "The score(s) of the matches in the filter, as text (used in the big-games matrix)."),
     ("9 Labels", "Tooltip Match Text", None, """
 VAR Fixture = SELECTEDVALUE ( FactTeamMatch[FixtureLabel] )

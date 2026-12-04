@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "22d8b4a25104556f9d08",
   "position": {
     "x": 868,
     "y": 196,
     "z": 500,
-    "width": 388,
     "height": 300,
+    "width": 388,
     "tabOrder": 18
   },
   "visual": {
@@ -47,6 +47,7 @@
               },
               "queryRef": "DimOpponent.OpponentGroup",
               "nativeQueryRef": "OpponentGroup",
+              "active": true,
               "displayName": "Opponent group"
             },
             {
@@ -62,6 +63,7 @@
               },
               "queryRef": "FactTeamMatch.Venue",
               "nativeQueryRef": "Venue",
+              "active": false,
               "displayName": "Venue"
             },
             {
@@ -77,11 +79,56 @@
               },
               "queryRef": "DimOpponent.Opponent",
               "nativeQueryRef": "Opponent",
+              "active": false,
               "displayName": "Opponent"
             }
           ]
         }
       }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "ExplainBy"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "DimOpponent.OpponentGroup"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "FactTeamMatch.Venue"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "DimOpponent.Opponent"
+            ],
+            "isCollapsed": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "tree": [
+        {
+          "properties": {
+            "effectiveBarsPerLevel": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
